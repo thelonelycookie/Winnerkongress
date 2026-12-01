@@ -1,60 +1,111 @@
-/* Kurier-Leiste: wischbare Leiste oben mit allen Kurieren des Geschichtskurses.
-   Daten kommen aus js/kuriere.js (erzeugt aus kuriere.json). Die Seite nennt ihren Kurier
-   über <body data-kurier="…">. Ohne JavaScript fehlt nur die Leiste. */
+/* Kurier-Leiste als Karussell: Der Kurier in der Mitte ist groß, die Nachbarn werden kleiner,
+   blasser und rücken nach außen. Wischen dreht das Karussell, Antippen öffnet den Kurier.
+   Daten aus js/kuriere.js (erzeugt aus kuriere.json); die Seite nennt ihren Kurier über
+   <body data-kurier="…">. Ohne JavaScript fehlt nur die Leiste. */
 (function () {
   'use strict';
   const liste = window.KURIERE || [];
   const skript = document.currentScript;
   if (!liste.length || !skript) return;
 
-  // Basisadresse der Website = Ordner über /js/ (funktioniert lokal und unter GitHub Pages)
   const basis = new URL('../', skript.src);
   const aktuell = document.body.dataset.kurier;
-
-  const helm = '<svg class="kl-helm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0z"/><path d="M11 6.2h2V15h-2z" fill-opacity=".35"/><rect x="2.5" y="15" width="19" height="2.4" rx="1.2"/></svg>';
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const nav = document.createElement('nav');
   nav.className = 'kurier-leiste';
   nav.setAttribute('aria-label', 'Kuriere – Themen des Geschichtskurses');
-  nav.innerHTML = '<span class="kl-label" aria-hidden="true">Kuriere</span><div class="kl-track"></div>';
+  nav.innerHTML =
+    '<button class="kl-pfeil kl-pfeil--links" type="button" aria-label="Vorheriger Kurier">‹</button>' +
+    '<div class="kl-track"></div>' +
+    '<button class="kl-pfeil kl-pfeil--rechts" type="button" aria-label="Nächster Kurier">›</button>';
   const track = nav.querySelector('.kl-track');
 
   liste.forEach((k) => {
     const a = document.createElement('a');
-    a.className = 'kl-item' + (k.status === 'baustelle' ? ' kl-item--bau' : '');
+    a.className = 'kl-item';
     a.dataset.id = k.id;
     a.href = new URL(k.pfad, basis).href;
-    const name = k.kurz || k.zeitung || k.thema;
-    a.innerHTML = '<span class="kl-jahr">' + k.jahr + '</span><span class="kl-name' +
-      (k.status === 'fertig' ? ' kl-name--zeitung' : '') + '">' + name + '</span>' +
-      (k.status === 'baustelle' ? helm : '');
-    a.title = k.thema + ' (' + k.zeitraum + ')' + (k.status === 'baustelle' ? ' – Baustelle' : '');
+    a.innerHTML = '<span class="kl-jahr">' + esc(k.jahr) + '</span><span class="kl-name' +
+      (k.zeitung ? ' kl-name--zeitung' : '') + '">' + esc(k.kurz || k.zeitung || k.thema) + '</span>';
+    a.title = k.thema + ' (' + k.zeitraum + ')';
     if (k.id === aktuell) a.setAttribute('aria-current', 'page');
     track.appendChild(a);
   });
 
   document.body.prepend(nav);
   document.body.classList.add('hat-kurier-leiste');
+  const items = [...track.children];
 
-  // aktiven Kurier in die Mitte der Leiste holen
-  const aktiv = track.querySelector('[aria-current]');
-  if (aktiv) track.scrollLeft = aktiv.offsetLeft - (track.clientWidth - aktiv.offsetWidth) / 2;
+  /* ---------- Karussell ---------- */
+  const reduziert = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const breit = () => window.innerWidth >= 760;
+  function fokus() {
+    const mitte = track.scrollLeft + track.clientWidth / 2;
+    const halb = track.clientWidth / 2;
+    const groß = breit() ? 1.42 : 1.32;
+    const klein = breit() ? 0.84 : 0.78;
+    let best = null, bestD = Infinity;
+    items.forEach((a) => {
+      const c = a.offsetLeft + a.offsetWidth / 2;
+      const d = (c - mitte) / halb;               // -1 … 1 innerhalb der Leiste
+      const t = Math.min(Math.abs(d), 1);
+      const k = Math.min(t / 0.55, 1);            // 0 = Mitte, 1 = Rand
+      const s = groß - (groß - klein) * (1 - (1 - k) * (1 - k));
+      // Nachbarn weichen dem großen Kurier aus
+      const platz = (items[0].offsetWidth * (groß - 1)) / 2 + 10;
+      const x = Math.sign(d) * platz * Math.sin(Math.PI * Math.min(t / 0.9, 1));
+      a.style.transform = 'translateX(' + x.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+      a.style.opacity = (1 - 0.55 * k).toFixed(2);
+      a.style.zIndex = String(100 - Math.round(t * 100));
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = a; }
+    });
+    items.forEach((a) => a.classList.toggle('kl-fokus', a === best));
+  }
+  function zentrieren(a, sanft) {
+    const ziel = a.offsetLeft + a.offsetWidth / 2 - track.clientWidth / 2;
+    track.scrollTo({ left: ziel, behavior: sanft && !reduziert ? 'smooth' : 'auto' });
+  }
+  let rafF = 0;
+  track.addEventListener('scroll', () => { if (!rafF) rafF = requestAnimationFrame(() => { rafF = 0; fokus(); }); }, { passive: true });
+  window.addEventListener('resize', () => { const a = track.querySelector('.kl-fokus') || track.querySelector('[aria-current]'); if (a) zentrieren(a, false); fokus(); });
 
-  // beim Runterscrollen ausblenden, beim Hochscrollen wieder zeigen
+  const start = track.querySelector('[aria-current]') || items[0];
+  zentrieren(start, false);
+  fokus();
+  // nach dem Laden der Schriften stimmen die Breiten – noch einmal mittig ausrichten
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zentrieren(track.querySelector('.kl-fokus') || start, false); fokus(); });
+
+  // Pfeile (nur auf Geräten mit Maus sichtbar)
+  const schritt = (r) => {
+    const i = items.indexOf(track.querySelector('.kl-fokus'));
+    const n = items[Math.max(0, Math.min(items.length - 1, i + r))];
+    if (n) zentrieren(n, true);
+  };
+  nav.querySelector('.kl-pfeil--links').addEventListener('click', () => schritt(-1));
+  nav.querySelector('.kl-pfeil--rechts').addEventListener('click', () => schritt(1));
+  // Ein Kurier, der nur halb sichtbar ist, wird beim ersten Antippen in die Mitte geholt
+  items.forEach((a) => a.addEventListener('click', (e) => {
+    if (!a.classList.contains('kl-fokus')) { e.preventDefault(); zentrieren(a, true); }
+  }));
+  // Tastatur: Fokus holt den Eintrag in die Mitte
+  items.forEach((a) => a.addEventListener('focus', () => zentrieren(a, true)));
+
+  /* ---------- beim Runterscrollen ausblenden, beim Hochscrollen zeigen ---------- */
   let letztesY = window.scrollY;
   let tick = false;
+  const nahOben = (y) => y < (window.KURIER_START_Y || 0) + 80;
   window.addEventListener('scroll', () => {
     if (tick) return;
     tick = true;
     requestAnimationFrame(() => {
       const y = window.scrollY;
       const d = y - letztesY;
-      if (y < 80 || d < -6) nav.classList.remove('kl-weg');
+      if (nahOben(y) || d < -6) nav.classList.remove('kl-weg');
       else if (d > 6) nav.classList.add('kl-weg');
-      if (Math.abs(d) > 6 || y < 80) letztesY = y;
+      if (Math.abs(d) > 6 || nahOben(y)) letztesY = y;
       tick = false;
     });
   }, { passive: true });
-  // Tastatur: Fokus in der Leiste zeigt sie immer
   nav.addEventListener('focusin', () => nav.classList.remove('kl-weg'));
 })();

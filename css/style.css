@@ -487,7 +487,7 @@ body::after { background-image: var(--noise); opacity: .55; }
 .imprint-mast { font-family: var(--fraktur); font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; padding-bottom: .4rem; border-bottom: 4px double var(--ink); }
 .imprint-label { margin-top: 1rem; font: 700 .74rem var(--mono); letter-spacing: .3em; text-transform: uppercase; }
 .imprint-by { margin-top: 1.4rem; font-style: italic; color: var(--ink-soft); }
-.imprint-names { margin-top: .3rem; font: 900 clamp(2.1rem, 8.5vw, 3.4rem)/1.02 var(--bodoni); letter-spacing: -.02em; }
+.imprint-names { margin-top: 1.3rem; font: 900 clamp(2.1rem, 8.5vw, 3.4rem)/1.02 var(--bodoni); letter-spacing: -.02em; }
 .imprint-names span { display: block; font: italic 500 .5em/1.4 var(--bodoni); color: var(--red); }
 .download {
   position: relative; display: inline-flex; align-items: center; gap: .9rem; margin-top: 1.8rem; padding: 1rem 1.3rem 1rem 1.1rem; text-align: left; text-decoration: none;
@@ -501,7 +501,15 @@ body::after { background-image: var(--noise); opacity: .55; }
 .download-icon { position: relative; width: 30px; height: 22px; flex: none; border: 1.5px solid var(--ink); background: #e6d3a6; }
 .download-icon::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 13px; background: linear-gradient(to bottom right, transparent 49%, var(--ink) 49%, var(--ink) 52%, transparent 52%) left / 50% 100% no-repeat, linear-gradient(to bottom left, transparent 49%, var(--ink) 49%, var(--ink) 52%, transparent 52%) right / 50% 100% no-repeat; }
 .download-icon::after { content: ""; position: absolute; left: 50%; top: 8px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--stamp); }
-.imprint-sources { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--ink-faint); font-size: .8rem; line-height: 1.5; color: var(--ink-soft); text-align: left; display: flex; flex-direction: column; gap: .6rem; }
+.imprint-sources { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--ink-faint); font-size: .8rem; line-height: 1.5; color: var(--ink-soft); text-align: left; }
+.imprint-sources summary {
+  cursor: pointer; list-style: none; text-align: center; font: 700 .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft);
+}
+.imprint-sources summary::-webkit-details-marker { display: none; }
+.imprint-sources summary::after { content: " +"; color: var(--red); }
+.imprint-sources[open] summary::after { content: " –"; }
+.imprint-sources summary:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.imprint-sources p { margin-top: .6rem; }
 .imprint-sources b { font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .imprint-sources code { font-family: var(--mono); font-size: .9em; }
 

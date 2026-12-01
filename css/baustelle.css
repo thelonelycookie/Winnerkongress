@@ -3,7 +3,7 @@
    ===================================================================== */
 .baustelle {
   position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden;
-  padding: calc(var(--kl-h, 46px) + 4.2rem) 1rem 3.6rem;
+  padding: calc(var(--kl-h, 60px) + 4.2rem) 1rem 3.6rem;
 }
 
 /* Absperrband oben und unten */
@@ -17,7 +17,7 @@
   font: 800 .8rem/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .3em; text-transform: uppercase; white-space: nowrap;
   color: #17140f; background: #f2c300; padding: .25rem .7rem;
 }
-.bs-band--oben { top: calc(var(--kl-h, 46px) + .9rem); transform: rotate(-2.2deg); }
+.bs-band--oben { top: calc(var(--kl-h, 60px) + .9rem); transform: rotate(-2.2deg); }
 .bs-band--unten { bottom: 1.2rem; transform: rotate(1.6deg); }
 
 .bs-buehne { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2.4rem; width: 100%; }
@@ -53,14 +53,11 @@
 .bs-warn svg { width: 3.2rem; height: auto; flex: none; }
 .bs-achtung { font-weight: 800; font-size: clamp(1.6rem, 8vw, 2.4rem); line-height: 1; letter-spacing: .14em; text-transform: uppercase; }
 .bs-baustelle { font-weight: 800; font-size: clamp(2.9rem, 15.5vw, 5.6rem); line-height: .9; letter-spacing: .02em; text-transform: uppercase; margin-top: .2rem; }
-.bs-trenner { height: 5px; margin: 1rem -1.5rem .9rem; background: #141210; }
-.bs-text { font-weight: 600; font-size: 1.05rem; letter-spacing: .04em; }
-.bs-thema { font-weight: 800; font-size: clamp(1.7rem, 8vw, 2.4rem); line-height: 1.05; margin-top: .15rem; }
-.bs-zeit { font: 700 1rem "Courier Prime", monospace; letter-spacing: .08em; margin-top: .3rem; }
+.bs-trenner { height: 5px; margin: 1rem -1.5rem 1rem; background: #141210; }
+.bs-thema { font-weight: 800; font-size: clamp(1.7rem, 8vw, 2.5rem); line-height: 1.05; }
 .bs-gebot-reihe { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.1rem; }
 .bs-gebot { width: 4.6rem; height: 4.6rem; flex: none; }
 .bs-helmpflicht { font-weight: 800; font-size: clamp(2rem, 10vw, 3rem); line-height: 1; letter-spacing: .02em; }
-.bs-klein { margin-top: 1.1rem; font: 600 .78rem/1.3 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 
 .bs-pfosten { display: flex; gap: min(36vw, 13rem); margin-top: -2px; }
 .bs-pfosten i {

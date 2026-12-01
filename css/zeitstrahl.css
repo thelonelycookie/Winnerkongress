@@ -1,0 +1,87 @@
+/* =====================================================================
+   Zeitstrahl aller Kuriere – liegt über der Titelseite
+   ===================================================================== */
+.zeitstrahl {
+  position: relative; z-index: 1;
+  padding: calc(var(--kl-h, 58px) + clamp(2rem, 6vh, 3.5rem)) var(--pad, 1.25rem) clamp(2.5rem, 7vh, 4rem);
+  color: #e9e1cd;
+}
+.zeitstrahl::after { /* Trennlinie zur Titelseite */
+  content: ""; position: absolute; left: var(--pad, 1.25rem); right: var(--pad, 1.25rem); bottom: 0; height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(233, 225, 205, .35) 0 8px, transparent 8px 16px);
+}
+.zs-inner { max-width: 74rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: clamp(1.6rem, 4vh, 2.6rem); }
+.zs-kopf { text-align: center; }
+.zs-kicker {
+  display: inline-flex; align-items: center; gap: .8rem; color: #b3a88f;
+  font: 400 .74rem/1 "Courier Prime", monospace; letter-spacing: .2em; text-transform: uppercase;
+}
+.zs-kicker::before, .zs-kicker::after { content: ""; width: 1.6rem; height: 1px; background: currentColor; opacity: .6; }
+.zs-titel { margin-top: .5rem; font: 700 clamp(2.2rem, 7vw, 4rem)/1 "Bodoni", "Bodoni Moda", Georgia, serif; letter-spacing: -.015em; }
+.zs-unter { margin-top: .6rem; font: italic 400 1rem/1.4 "Old Standard", Georgia, serif; color: #b3a88f; }
+
+/* ---------- Linie: Handy senkrecht ---------- */
+.zs-linie { position: relative; width: min(100%, 26rem); margin: 0; padding: 0 0 0 2.2rem; list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.zs-linie::before { content: ""; position: absolute; left: .7rem; top: .4rem; bottom: .4rem; width: 2px; background: linear-gradient(#5d5546, #b3a88f 20%, #b3a88f 80%, #5d5546); }
+.zs-station { position: relative; }
+.zs-item { position: relative; display: block; text-decoration: none; color: inherit; }
+.zs-punkt {
+  position: absolute; left: -1.95rem; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: #1a1815; border: 2px solid #b3a88f; transition: transform .2s;
+}
+.zs-karte {
+  display: grid; grid-template-columns: 3.4rem 1fr; grid-template-rows: auto auto; column-gap: .7rem; align-items: baseline;
+  padding: .55rem .8rem; border: 1px solid rgba(233, 225, 205, .18); background: rgba(26, 24, 21, .55);
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+.zs-jahr { grid-row: 1 / span 2; font: 700 1.05rem "Courier Prime", monospace; color: #e8c46a; }
+.zs-name { font: 700 1.08rem/1.15 "Bodoni", "Bodoni Moda", Georgia, serif; }
+.zs-zeit { font: 400 .72rem "Courier Prime", monospace; color: #b3a88f; letter-spacing: .04em; }
+.zs-item:hover .zs-karte, .zs-item:focus-visible .zs-karte { background: rgba(60, 54, 46, .7); border-color: rgba(233, 225, 205, .45); }
+.zs-item:focus-visible { outline: 2px solid #e8c46a; outline-offset: 3px; }
+.zs-item:hover .zs-punkt { transform: scale(1.3); }
+.zs-item--aktuell .zs-karte { background: #efe7d4; color: #17140f; border-color: #efe7d4; box-shadow: 0 8px 22px rgba(0, 0, 0, .45); }
+.zs-item--aktuell .zs-jahr { color: #a8261d; }
+.zs-item--aktuell .zs-zeit { color: #4b4337; }
+.zs-item--aktuell .zs-punkt { width: 18px; height: 18px; margin-top: -9px; left: -2.15rem; background: #a8261d; border: 3px solid #efe7d4; box-shadow: 0 0 0 3px rgba(168, 38, 29, .35); }
+
+/* ---------- Linie: Tablet/Laptop waagerecht, Stationen abwechselnd oben/unten ---------- */
+@media (min-width: 760px) {
+  .zs-linie {
+    width: 100%; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 11), 1fr);
+    height: clamp(15rem, 34vh, 19rem); gap: 0;
+  }
+  .zs-linie::before { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, #b3a88f 6%, #b3a88f 94%, transparent); }
+  .zs-station { position: relative; height: 100%; }
+  .zs-item { position: absolute; left: 50%; top: 0; bottom: 50%; width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .zs-station--unten .zs-item { top: 50%; bottom: 0; justify-content: flex-start; }
+  .zs-item::before { /* Verbindung Karte–Linie */
+    content: ""; width: 1px; height: clamp(1.2rem, 4vh, 2.2rem); background: rgba(233, 225, 205, .35); order: 2;
+  }
+  .zs-station--unten .zs-item::before { order: 0; }
+  .zs-punkt { position: absolute; left: -6px; top: auto; bottom: -6px; margin: 0; }
+  .zs-station--unten .zs-punkt { top: -6px; bottom: auto; }
+  .zs-item--aktuell .zs-punkt { left: -9px; bottom: -9px; margin: 0; }
+  .zs-station--unten .zs-item--aktuell .zs-punkt { top: -9px; bottom: auto; }
+  .zs-karte {
+    order: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem;
+    width: max-content; max-width: clamp(8rem, 15vw, 11rem); padding: .55rem .7rem;
+  }
+  .zs-station--unten .zs-karte { order: 1; }
+  .zs-jahr { font-size: 1rem; }
+  .zs-name { font-size: clamp(.92rem, 1.2vw, 1.05rem); }
+}
+
+/* Karte der Zeit */
+.zs-europa { margin: 0; width: min(100%, 24rem); transform: rotate(-1deg); }
+.zs-europa img { width: 100%; height: auto; display: block; padding: 8px; background: #f5f0e4; box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .45); }
+.zs-europa figcaption { margin-top: .6rem; text-align: center; font: 400 .74rem/1.4 "Courier Prime", monospace; color: #b3a88f; }
+
+.zs-weiter {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .9rem; color: #e9e1cd; text-decoration: none;
+  font: 700 .78rem "Courier Prime", monospace; letter-spacing: .16em; text-transform: uppercase;
+  border: 1px solid rgba(233, 225, 205, .3); transition: background-color .2s;
+}
+.zs-weiter:hover { background: rgba(233, 225, 205, .1); }
+.zs-weiter:focus-visible { outline: 2px solid #e8c46a; outline-offset: 3px; }
+.zeitstrahl.zs-wartet { visibility: hidden; }

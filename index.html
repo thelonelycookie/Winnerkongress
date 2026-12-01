@@ -12,6 +12,7 @@
 <link rel="preload" href="assets/fonts/old-standard-tt-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/leiste.css">
+<link rel="stylesheet" href="css/zeitstrahl.css">
 <script>document.documentElement.classList.add("js-pending")</script>
 </head>
 <body data-kurier="wiener-kongress">
@@ -19,6 +20,9 @@
 <script src="js/kurier-leiste.js"></script>
 
 <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+<section id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl aller Kuriere"></section>
+<script src="js/zeitstrahl.js"></script>
 
 <main>
 
@@ -531,16 +535,16 @@
   <div class="imprint paper">
     <p class="imprint-mast">Der Congreß-Bote</p>
     <p class="imprint-label">Impressum</p>
-    <p class="imprint-by">Recherche, Text und Gestaltung</p>
-    <p class="imprint-names">Malte Liebscher<span>&amp;</span>Gregor Wolf</p>
+        <p class="imprint-names">Malte Liebscher<span>&amp;</span>Gregor Wolf</p>
     <a class="download" href="downloads/Zusammenfassung-Wiener-Kongress.pdf" download>
       <span class="download-icon" aria-hidden="true"></span>
       <span class="download-text">Zusammenfassung herunterladen<small>Sonderdruck · PDF · 1 Seite</small></span>
     </a>
-    <div class="imprint-sources">
+    <details class="imprint-sources">
+      <summary>Quellen &amp; Bildnachweise</summary>
       <p><b>Quellen:</b> Lehrbuch Geschichte, Kap. 2 „Die europäische Friedensordnung des Wiener Systems“, S. 64–67, ergänzt durch eigene Recherche.</p>
       <p><b>Bilder:</b> Wikimedia Commons, gemeinfrei bzw. CC0 – u. a. J.-B. Isabey (Rijksmuseum), Th. Lawrence, F. Gérard, J. H. W. Tischbein, A. v. Sauerweid, J. Beaume, G. Bleibtreu, Spruner-Menke-Handatlas, zeitgenössische Karikaturen und Drucke. Vereinfachte Karte nach „Deutscher Bund.svg“ von ziegelbrenner (CC BY-SA 3.0). Vollständige Nachweise in <code>CREDITS.md</code>.</p>
-    </div>
+    </details>
   </div>
 </section>
 
