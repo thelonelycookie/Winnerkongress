@@ -8,8 +8,12 @@ zum Wiener Kongress und zum Deutschen Bund.“ Pflichtinhalte laut Tafel:
 Quelle: Lehrbuch S. 64–67, ergänzt durch eigene Recherche.
 
 Die Mitschüler schauen sich die Seite **allein** an, es erklärt niemand etwas dazu.
-Die Seite muss also für sich selbst sprechen: Jede Grafik hat einen kurzen, vollständigen
-Begleittext. Nichts darf nur durch mündliche Erklärung verständlich sein.
+
+**Dramaturgie: erst Bild, dann Hintergrund.** Die Seite beginnt fast ohne Text – die Bilder
+und Animationen erzählen, nur Schlagworte, Jahreszahlen und Beschriftungen. Je weiter man
+scrollt, desto mehr Hintergrund kommt dazu; der zweite Teil ist textlastiger, aber knapp
+(kurze Absätze, keine Textwüste). Wer nur den ersten Teil sieht, hat den Überblick;
+wer weiterscrollt, versteht die Zusammenhänge.
 
 Erstellt von Malte Liebscher & Gregor Wolf.
 
@@ -49,8 +53,20 @@ Erstellt von Malte Liebscher & Gregor Wolf.
    Node-Setup auf dem Tailscale-Rechner – unnötiger Ballast für eine Seite.
 
 ## Aufbau der Seite (Kapitel = je ein Scroll-Abschnitt)
-Eine Fortschrittsleiste oben zeigt, wie weit man ist. Startbildschirm mit Hinweis
-„Nach unten scrollen“.
+Sehr dezente Fortschrittsanzeige (z. B. haarfeine Goldlinie am Rand). Dezenter Scroll-Hinweis
+auf dem Startbildschirm.
+
+### Teil 1 – Das Bild (fast ohne Text: nur Schlagworte, Daten, Beschriftungen)
+Kapitel 1–8 unten werden in Teil 1 rein visuell erzählt.
+
+### Teil 2 – Die Hintergründe (mehr Text, aber knapp)
+Übergang z. B. „Was steckt dahinter?“. Dieselben Themen noch einmal mit kurzen Absätzen:
+Interessen der Mächte und polnisch-sächsische Krise, Grundsätze erklärt, Heilige Allianz /
+Quadrupelallianz / Konferenzsystem („Sicherheitsrat“, Bezug UN), Struktur des Bundes und
+warum er schwach war, Leistungen und Schwächen begründet, Ausblick bis 1866.
+Danach Quiz und Abspann.
+
+Inhaltliche Stichpunkte je Thema:
 
 1. **Titel** – „Wien 1814/15 – Der Kongress tanzt“; Gestaltung angelehnt an den roten Einband
    der Schlussakte (Bordeaux/Gold). Zitat Fürst de Ligne: „Der Kongress tanzt, aber er kommt nicht voran.“
@@ -89,7 +105,7 @@ Eine Fortschrittsleiste oben zeigt, wie weit man ist. Startbildschirm mit Hinwei
 - Farben: Bordeaux, Gold, Pergament, tiefes Nachtblau als Kontrast.
 - Schrift: elegante Serifenschrift für Überschriften, gut lesbare Schrift für Text;
   Schriftdateien lokal im Repo.
-- Texte: max. ~3 kurze Sätze pro Bildschirm; Schlüsselbegriffe hervorgehoben.
+- Texte: Teil 1 nur Schlagworte/Beschriftungen; Teil 2 kurze Absätze, Schlüsselbegriffe hervorgehoben.
 - Barrierearm: Wer „Bewegung reduzieren“ eingestellt hat, bekommt die Seite ohne Animationen;
   ausreichende Kontraste; Text ist echter Text (nicht in Bildern).
 
