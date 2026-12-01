@@ -114,13 +114,22 @@ Inhaltliche Stichpunkte je Thema:
    Stil: feine Linien, Kupferstich-Anmutung, reduziert – kein Comic, keine Stock-Icons.
 3. Bildnachweise (Urheber, Lizenz, Quelle) vollständig im Abspann und in einer Datei `CREDITS.md`.
 
-## Gestaltung
-- Farben: Bordeaux, Gold, Pergament, tiefes Nachtblau als Kontrast.
-- Schrift: elegante Serifenschrift für Überschriften, gut lesbare Schrift für Text;
-  Schriftdateien lokal im Repo.
-- Texte: Teil 1 nur Schlagworte/Beschriftungen; Teil 2 kurze Absätze, Schlüsselbegriffe hervorgehoben.
-- Barrierearm: Wer „Bewegung reduzieren“ eingestellt hat, bekommt die Seite ohne Animationen;
-  ausreichende Kontraste; Text ist echter Text (nicht in Bildern).
+## Gestaltung (überarbeitet: „Zeitung + Archiv“)
+Erste Fassung (Gold/Bordeaux, Ornamente) wirkte zu sehr nach KI → verworfen.
+Neue Richtung, von den Autoren gewählt: **Zeitung von 1815 + Archiv**, mit viel echtem Material.
+Scroll- und Animationsgefühl inspiriert von hochwertigen Produktseiten (ruhig, flüssig,
+große Bilder, gepinnte Szenen) – aber eigener Look, keine Kopie.
+- **Titel** als Zeitungs-Titelseite („Der Congreß-Bote“, Fraktur-Kopf, Bodoni-Schlagzeile, Spalten).
+- **Teil 1** spielt auf einem dunklen Archivtisch: echte Dokumente, Drucke und Karten fliegen
+  herein und wieder heraus; Schreibmaschinen-Etiketten, rote Stempel, Textmarker, Büroklammern,
+  Klebeband, Personalakten-Karteikarten, ein Kassenbuch für die Bilanz.
+- **Teil 2** als Zeitungs-Beilage (Papier, Spalten, Initialen, Abbildungen mit „Abb.“-Nummern).
+- Farben: Zeitungspapier, Druckerschwarz, Stempelrot, Textmarker-Gelb, Aktendeckel-Braun.
+- Schriften: UnifrakturMaguntia (nur Zeitungskopf), Bodoni Moda (Schlagzeilen),
+  Old Standard TT (Text), Courier Prime (Archiv-Notizen) – alle OFL, lokal.
+- Material zusätzlich: Wiener Zeitung 1789, Proklamation Franz II. 1806, Bundesakte 1815,
+  Europakarte 1815, Spruner-Menke-Atlas „Deutschland zur Zeit des deutschen Bundes“,
+  Wartburgfest, Kotzebue, Hambacher Fest, Zollverein-Karte, Napoleon verlässt Elba.
 
 ## Zusammenfassung (PDF)
 Einseitiges Lernblatt im selben Look (Grundsätze, Ergebnisse, Struktur/Leistungen/Schwächen
