@@ -44,7 +44,8 @@
 
   // Start auf dem Kurier, der Zeitstrahl liegt darüber. Gesprungen wird erst, wenn die ganze Seite
   // da ist (vorher ist sie zu kurz); bis dahin bleibt der Zeitstrahl unsichtbar (kein Aufblitzen).
-  const ziel = sektion.nextElementSibling;
+  // Ziel erst beim Klick suchen: direkt nach dem Zeitstrahl steht noch dieses <script>
+  const ziel = () => { let n = sektion.nextElementSibling; while (n && n.tagName === 'SCRIPT') n = n.nextElementSibling; return n; };
   const startY = () => Math.round(sektion.getBoundingClientRect().height);
   let selbstGescrollt = false;
   window.KURIER_START_Y = startY();
@@ -65,6 +66,7 @@
 
   sektion.querySelector('.zs-weiter').addEventListener('click', (e) => {
     e.preventDefault();
-    if (ziel) ziel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const z = ziel();
+    if (z) z.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 })();
