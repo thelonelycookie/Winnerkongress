@@ -43,7 +43,11 @@
     });
   }
 
-  if (!window.gsap || !window.ScrollTrigger) return;
+  // Titelseite bleibt bis zum Start der Animationen unsichtbar (kein kurzes Aufblitzen); Sicherung nach 3 s
+  const unhide = () => document.documentElement.classList.remove('js-pending');
+  setTimeout(unhide, 3000);
+
+  if (!window.gsap || !window.ScrollTrigger) { unhide(); return; }
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -51,6 +55,13 @@
   const bar = $('.progress-bar');
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => gsap.set(bar, { scaleY: s.progress }) });
 
+  // Erst messen, wenn die Schriften da sind (sonst falsche Höhen); spätestens nach 1,5 s trotzdem starten
+  const fontsReady = document.fonts && document.fonts.ready
+    ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))])
+    : Promise.resolve();
+  fontsReady.then(start);
+
+  function start() {
   const mm = gsap.matchMedia();
   mm.add({
     motion: '(prefers-reduced-motion: no-preference)',
@@ -190,13 +201,22 @@
         const w = Math.min(vw() * 0.9, 384);
         gsap.set(box, { position: 'relative', display: 'block' });
         gsap.set(cards, { position: 'absolute', left: '50%', top: 0, xPercent: -50, width: w });
+        // step: Abstand beim Hereinlegen; step2: zusammengeschoben – Kopfzeile mit Gesicht, Land und Name bleibt sichtbar
+        gsap.set(crisis, { position: 'absolute', left: '50%', xPercent: -50, bottom: 'auto', width: Math.min(vw() * 0.86, 360) });
         const size = () => {
           const h = Math.max(...cards.map((c) => c.offsetHeight));
-          step = Math.round(h * 0.5); step2 = Math.round(h * 0.34);
-          box.style.height = (h + step * 4) + 'px';
+          step = Math.round(h * 0.5);
+          const boxH = h + step * 4;
+          box.style.height = boxH + 'px';
+          // Krisenzettel muss ganz auf den Bildschirm passen (gemessen an der freien Höhe unter dem
+          // Kartenstapel); nur wenn es eng wird, rücken die Karten enger zusammen
+          const boxTop = box.getBoundingClientRect().top - sec.getBoundingClientRect().top;
+          const room = vh() - 14 - boxTop - crisis.offsetHeight;
+          const top = Math.max(Math.min(Math.min(Math.round(h * 0.46), 70) * 5 + 4, room), 5 * 36 + 4);
+          step2 = Math.round((top - 4) / 5);
+          crisis.style.top = top + 'px';
         };
         size(); sizers.push(size);
-        gsap.set(crisis, { position: 'absolute', left: '50%', xPercent: -50, top: 'auto', bottom: -12, width: Math.min(vw() * 0.86, 360) });
       }
       scene(sec, wide ? '200%' : '260%', (tl) => {
         head(tl, sec);
@@ -266,19 +286,28 @@
     })();
 
     /* ---------- Verträge ---------- */
-    scene($('#vertraege'), '140%', (tl) => {
+    (() => {
       const sec = $('#vertraege');
-      head(tl, sec);
-      tl.from($('.print', sec), { autoAlpha: 0, y: 90, rotation: 6, duration: 1 }, 0.3)
-        .from($('.print .tag', sec), { autoAlpha: 0, y: 12, duration: 0.4 }, 1.0)
-        .from($('.stamps', sec), { autoAlpha: 0, x: 60, rotation: -6, duration: 0.8 }, 0.8);
-      $$('.stamp-row', sec).forEach((row, i) => {
-        const at = 1.4 + i * 0.55;
-        slam(tl, $('.stamp', row), at, [-5, 3, -2][i]);
-        tl.from($('.stamp-label', row), { autoAlpha: 0, x: -10, duration: 0.35 }, at + 0.3);
+      // Handy: erst die Karikatur groß, dann schiebt sich der Stempelzettel darüber
+      if (!wide) stack($('.treaty-layout', sec), 30);
+      scene(sec, wide ? '140%' : '200%', (tl) => {
+        head(tl, sec);
+        tl.from($('.print', sec), { autoAlpha: 0, y: 90, rotation: 6, duration: 1 }, 0.3)
+          .from($('.print .tag', sec), { autoAlpha: 0, y: 12, duration: 0.4 }, 1.0);
+        const t = wide ? 0.8 : 2.5;
+        if (wide) tl.from($('.stamps', sec), { autoAlpha: 0, x: 60, rotation: -6, duration: 0.8 }, t);
+        else {
+          tl.to($('.print', sec), { y: () => -vh() * 0.85, rotation: -10, duration: 0.8, ease: 'power2.in' }, 1.9)
+            .from($('.stamps', sec), { autoAlpha: 0, y: () => vh() * 0.6, rotation: -6, duration: 0.9 }, t);
+        }
+        $$('.stamp-row', sec).forEach((row, i) => {
+          const at = t + 0.6 + i * 0.55;
+          slam(tl, $('.stamp', row), at, [-5, 3, -2][i]);
+          tl.from($('.stamp-label', row), { autoAlpha: 0, x: -10, duration: 0.35 }, at + 0.3);
+        });
+        tl.to({}, { duration: 0.6 });
       });
-      tl.to({}, { duration: 0.6 });
-    });
+    })();
 
     /* ---------- VI · Deutscher Bund ---------- */
     (() => {
@@ -372,10 +401,14 @@
       ScrollTrigger.removeEventListener('refreshInit', resizeStacks);
       root.classList.remove('motion');
       $$('.card').forEach((c) => c.classList.remove('is-marked'));
-      $$('[style]').forEach((el) => { if (el.matches('.pile, .map-stack, .bund-layout, .cards, .kongress-layout, .result-layout')) el.style.height = ''; });
+      $$('[style]').forEach((el) => { if (el.matches('.pile, .map-stack, .bund-layout, .cards, .kongress-layout, .result-layout, .treaty-layout')) el.style.height = ''; });
       $$('.fact-num').forEach((el) => { el.textContent = el.dataset.count; });
+      const crisis = $('#maechte .crisis');
+      if (crisis) crisis.style.top = '';
     };
   });
+  unhide();
+  }
 
   // Nach Bildern und Schriften neu vermessen
   window.addEventListener('load', () => ScrollTrigger.refresh());

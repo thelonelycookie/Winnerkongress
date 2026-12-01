@@ -18,6 +18,7 @@
 
 /* ---------- Grundwerte ---------- */
 :root {
+  --svh: 1vh; /* Ersatz für Browser ohne svh (iOS < 15.4) */
   --desk: #1a1815;
   --desk-light: #2b2722;
   --paper: #f0e8d4;
@@ -43,6 +44,8 @@
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .32 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+@supports (height: 1svh) { :root { --svh: 1svh; } }
+.js-pending .frontpage { opacity: 0; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -142,7 +145,7 @@ b, strong { font-weight: 700; }
 .clip { position: absolute; top: -30px; left: 16%; width: 20px; height: auto; z-index: 3; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); }
 
 /* ---------- Titelseite ---------- */
-.hero { min-height: 100svh; display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem) var(--pad) clamp(3rem, 9vh, 6rem); }
+.hero { min-height: calc(100 * var(--svh)); display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem) var(--pad) clamp(3rem, 9vh, 6rem); }
 .frontpage { width: min(100%, 60rem); padding: clamp(1rem, 3.6vw, 2.8rem); transform: rotate(-.5deg); }
 .fp-meta, .fp-dateline, .np-meta {
   display: flex; justify-content: space-between; gap: 1rem;
@@ -165,7 +168,7 @@ b, strong { font-weight: 700; }
 .fp-more span { display: block; margin-top: .4rem; font: 700 .85rem var(--mono); letter-spacing: .02em; }
 
 /* ---------- Szenen auf dem Schreibtisch ---------- */
-.scene { min-height: 100svh; display: grid; place-items: center; padding: clamp(2.2rem, 6.5vh, 5rem) var(--pad); overflow: hidden; }
+.scene { min-height: calc(100 * var(--svh)); display: grid; place-items: center; padding: clamp(2.2rem, 6.5vh, 5rem) var(--pad); overflow: hidden; }
 .scene-inner { position: relative; width: 100%; max-width: 74rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: clamp(1.4rem, 3.6vh, 2.6rem); }
 .scene-head { text-align: center; }
 .kicker { display: inline-flex; align-items: center; gap: .8rem; font: 400 .74rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--on-desk-soft); }
@@ -182,7 +185,7 @@ b, strong { font-weight: 700; }
 
 /* Dokumente */
 .doc { position: relative; width: max-content; max-width: 100%; }
-.doc > img { width: auto; height: auto; max-height: min(54svh, 560px); max-width: min(78vw, 620px); background: #fff; box-shadow: var(--shadow-paper); }
+.doc > img { width: auto; height: auto; max-height: min(calc(54 * var(--svh)), 560px); max-width: min(78vw, 620px); background: #fff; box-shadow: var(--shadow-paper); }
 .doc--photo > img { padding: clamp(6px, .9vw, 10px); background: #f5f0e4; }
 
 /* Zeitungsausschnitt (eigener „Congreß-Bote“) */
@@ -201,7 +204,7 @@ b, strong { font-weight: 700; }
 
 /* Kapitel II – Kongress */
 .kongress-layout { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(2.2rem, 5vw, 4.5rem); }
-.kongress-layout .print img { max-height: min(56svh, 600px); width: auto; }
+.kongress-layout .print img { max-height: min(calc(56 * var(--svh)), 600px); width: auto; }
 .facts { width: min(100%, 22rem); padding: 1.3rem 1.5rem 1.2rem; transform: rotate(1deg); }
 .facts-head { font: 700 .72rem var(--mono); letter-spacing: .18em; text-transform: uppercase; padding-bottom: .5rem; border-bottom: 3px double var(--ink); margin-bottom: .4rem; }
 .fact { display: grid; grid-template-columns: 5.2rem 1fr; align-items: baseline; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--ink-faint); }
@@ -261,7 +264,7 @@ b, strong { font-weight: 700; }
 /* Kapitel V – Ergebnisse */
 .result-layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(2rem, 4vw, 3.5rem); width: 100%; }
 .map-print-img { position: relative; }
-.map-print-img img { max-height: min(54svh, 600px); width: auto; }
+.map-print-img img { max-height: min(calc(54 * var(--svh)), 600px); width: auto; }
 .pin {
   display: inline-grid; place-items: center; flex: none;
   width: 1.65rem; height: 1.65rem; border-radius: 50%;
@@ -277,7 +280,7 @@ b, strong { font-weight: 700; }
 
 /* Verträge */
 .treaty-layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(2.4rem, 5vw, 4rem); width: 100%; }
-.treaty-layout .print img { max-height: min(50svh, 560px); width: auto; }
+.treaty-layout .print img { max-height: min(calc(50 * var(--svh)), 560px); width: auto; }
 .stamps { width: min(100%, 23rem); display: flex; flex-direction: column; gap: 1.3rem; padding: 1.4rem 1.4rem 1.5rem; color: var(--ink);
   background-color: var(--paper); background-image: var(--noise), linear-gradient(170deg, var(--paper-light), #e3d9c2); box-shadow: var(--shadow-paper); transform: rotate(-.8deg); }
 .stamp-row { display: grid; grid-template-columns: 7.6rem 1fr; gap: 1rem; align-items: center; }
@@ -289,7 +292,7 @@ b, strong { font-weight: 700; }
 
 /* Kapitel VI – Bund */
 .bund-layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(2.4rem, 5vw, 4.5rem); width: 100%; }
-.doc--akte > img { max-height: min(56svh, 600px); }
+.doc--akte > img { max-height: min(calc(56 * var(--svh)), 600px); }
 .diagram { width: min(100%, 24rem); padding: 1.3rem 1.4rem 1.4rem; display: flex; flex-direction: column; align-items: center; text-align: center; transform: rotate(.8deg); }
 .diagram-title { align-self: stretch; font: 700 .72rem var(--mono); letter-spacing: .18em; text-transform: uppercase; padding-bottom: .5rem; border-bottom: 3px double var(--ink); margin-bottom: 1rem; }
 .dots { display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px; }
@@ -309,11 +312,11 @@ b, strong { font-weight: 700; }
 
 /* Karte */
 .map-stack { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.8rem; width: 100%; }
-.atlas { width: min(88vw, 40rem, calc((100svh - 26rem) * 1.2)); }
+.atlas { width: min(88vw, 40rem, calc((calc(100 * var(--svh)) - 26rem) * 1.2)); }
 .atlas-img { overflow: hidden; padding: clamp(6px, .9vw, 10px); background: #f5f0e4; box-shadow: var(--shadow-paper); }
 .atlas-img img { width: 100%; height: auto; padding: 0; box-shadow: none; }
 .tracing {
-  width: min(88vw, 30rem, calc((100svh - 27rem) * .92)); min-width: 15rem;
+  width: min(88vw, 30rem, calc((calc(100 * var(--svh)) - 27rem) * .92)); min-width: 15rem;
   padding: clamp(.6rem, 2vw, 1rem) clamp(.6rem, 2vw, 1rem) .9rem;
   background: rgba(247, 244, 236, .9); color: var(--ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 20px 44px rgba(0, 0, 0, .45);
@@ -365,7 +368,7 @@ b, strong { font-weight: 700; }
 
 /* Finale */
 .scene--finale .scene-inner { gap: 1.6rem; }
-.finale-print img { max-height: min(56svh, 620px); width: auto; }
+.finale-print img { max-height: min(calc(56 * var(--svh)), 620px); width: auto; }
 .stamp--big {
   position: absolute; top: 34%; left: 50%; translate: -50% -50%;
   font-size: clamp(1.4rem, 6vw, 3.2rem); padding: .4em .8em; border-width: 5px; outline-width: 2px; outline-offset: 5px;
@@ -461,7 +464,7 @@ b, strong { font-weight: 700; }
 .quiz-score { max-width: 44rem; margin: 1.4rem auto 0; min-height: 2rem; text-align: center; font: italic 700 clamp(1.2rem, 4vw, 1.6rem) var(--bodoni); color: var(--red); }
 
 /* Abspann */
-.credits { min-height: 100svh; display: grid; place-items: center; padding: clamp(4rem, 12vh, 8rem) var(--pad); }
+.credits { min-height: calc(100 * var(--svh)); display: grid; place-items: center; padding: clamp(4rem, 12vh, 8rem) var(--pad); }
 .imprint { width: min(100%, 34rem); padding: clamp(1.6rem, 5vw, 2.8rem); text-align: center; transform: rotate(.6deg); }
 .imprint-mast { font-family: var(--fraktur); font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; padding-bottom: .4rem; border-bottom: 4px double var(--ink); }
 .imprint-label { margin-top: 1rem; font: 700 .74rem var(--mono); letter-spacing: .3em; text-transform: uppercase; }
@@ -493,8 +496,8 @@ b, strong { font-weight: 700; }
 }
 /* Tablet hochkant: Bilder etwas kleiner, Listen in die Breite */
 @media (min-width: 700px) and (orientation: portrait) {
-  .kongress-layout .print img { max-height: 37svh; }
-  .map-print-img img, .treaty-layout .print img { max-height: 40svh; }
+  .kongress-layout .print img { max-height: calc(37 * var(--svh)); }
+  .map-print-img img, .treaty-layout .print img { max-height: calc(40 * var(--svh)); }
   .gains { width: min(100%, 44rem); display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8rem; }
   .stamps { width: min(100%, 44rem); flex-direction: row; justify-content: space-between; gap: 1.2rem; }
   .stamp-row { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: .8rem; }
@@ -523,10 +526,21 @@ b, strong { font-weight: 700; }
 
 /* ---------- kleine Bildschirme ---------- */
 @media (max-width: 699px) {
+  /* Personalakte wie ein Ausweis: Foto oben rechts, damit im Stapel Gesicht, Land und Name sichtbar bleiben */
+  .card { grid-template-columns: 1fr 64px; }
+  .card-photo { grid-column: 2; grid-row: 1; margin-top: -1.6rem; }
+  .card-fields { grid-column: 1; grid-row: 1; }
+  .card-photo img { object-position: 50% 28%; border-width: 3px; }
+  .crisis { padding: .95rem 1.05rem .9rem; }
+  .crisis-date { font-size: 1.35rem; margin-bottom: .4rem; }
+  .crisis-text { font-size: .9rem; line-height: 1.38; }
+  .crisis-result { font-size: .78rem; margin-top: .5rem; padding-top: .45rem; }
   /* im Handy-Stapel feste Breiten, damit Bilder nicht schrumpfen */
-  .kongress-layout .print { width: min(68vw, 20rem, calc(52svh * .75)); }
+  .kongress-layout .print { width: min(68vw, 20rem, calc(calc(52 * var(--svh)) * .75)); }
   .kongress-layout .print img { width: 100%; max-height: none; }
   .map-print { width: min(90vw, 30rem); }
+  .treaty-layout .print { width: min(90vw, 30rem); }
+  .treaty-layout .print img { width: 100%; max-height: none; }
   .map-print-img img { width: 100%; max-height: none; }
 }
 @media (max-width: 600px) {
@@ -550,9 +564,42 @@ b, strong { font-weight: 700; }
   .decree-list li { font-size: .98rem; grid-template-columns: 2.1rem 1fr; }
   .decree-head { margin-bottom: .9rem; padding-bottom: .6rem; }
   .decree-goal { margin-top: 1rem; padding-top: .8rem; font-size: .98rem; }
-  .treaty-layout .print img { max-height: 30svh; }
   .scene { padding-top: 1.8rem; padding-bottom: 1.8rem; }
-  .map-print-img img { max-height: 46svh; }
+  .map-print-img img { max-height: calc(46 * var(--svh)); }
   .stamps { gap: .9rem; padding: 1rem 1.1rem 1.1rem; }
   .stamp-row .stamp { font-size: .72rem; }
 }
+
+/* ---------- sehr kleine Handys (z. B. iPhone SE) ---------- */
+@media (max-width: 699px) and (max-height: 620px), (max-width: 360px) {
+  .scene { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+  .scene-inner { gap: .9rem; }
+  .scene-title { font-size: 1.7rem; margin-top: .35rem; }
+  .kicker { font-size: .62rem; gap: .5rem; }
+  .kicker::before, .kicker::after { width: 1rem; }
+  .decree { padding: 1rem .95rem 3.1rem; }
+  .decree-head { font-size: .88rem; margin-bottom: .7rem; }
+  .decree-list { gap: .5rem; }
+  .decree-list li { font-size: .88rem; line-height: 1.38; }
+  .decree-goal { font-size: .88rem; margin-top: .7rem; padding-top: .6rem; }
+  .stamps { gap: .65rem; padding: .8rem .85rem .85rem; }
+  .stamp-row { grid-template-columns: 5.6rem 1fr; gap: .7rem; }
+  .stamp-row .stamp { font-size: .64rem; }
+  .stamp-label { font-size: .78rem; }
+  .diagram { padding: .9rem .95rem 1rem; }
+  .diagram-title { margin-bottom: .7rem; }
+  .dots { gap: 4px; }
+  .dot { width: 9px; height: 9px; }
+  .diagram-box { padding: .5rem .7rem; }
+  .diagram-box svg { width: 42px; }
+  .diagram-missing { font-size: .88rem; }
+  .doc--akte > img { max-height: calc(44 * var(--svh)); }
+  .card { padding: 1.9rem .7rem .7rem; }
+  .card-fields { font-size: .74rem; }
+  .tracing { min-width: 12rem; }
+  .ledger { padding: .9rem .8rem 1rem 2rem; --margin: .9rem; }
+  .ledger-title { font-size: 1.02rem; margin-bottom: .6rem; }
+  .ledger-col li { font-size: .76rem; padding: .16rem 0 .16rem 1.15rem; }
+  .ledger-sum { font-size: .98rem; margin-top: .6rem; }
+}
+
