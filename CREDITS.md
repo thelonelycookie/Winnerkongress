@@ -31,6 +31,31 @@ Für die Website wurden sie zugeschnitten, verkleinert und teils farblich angegl
 | `koeniggraetz.webp` | Die Schlacht von Königgrätz am 3. Juli 1866 | Georg Bleibtreu | gemeinfrei | Georg Bleibtreu - Die Schlacht von Königgrätz am 3. Juli 1866.jpg |
 | Karte des Deutschen Bundes (inline-SVG in `index.html`) | Umrisse nachgezeichnet nach „Deutscher Bund.svg“ | ziegelbrenner (Wikimedia Commons) | CC BY-SA 3.0 – die abgeleitete Karte steht ebenfalls unter CC BY-SA 3.0 | Deutscher Bund.svg |
 
+## Kurier „Die Rheinische Fackel“ (Vormärz & Industrialisierung, Ordner `vormaerz/`)
+Ebenfalls Wikimedia Commons, verkleinert, einzelne Stiche leicht im Papierton angeglichen. Zusätzlich verwendet der
+Kurier `portrait-metternich`, `wartburgfest`, `kotzebue`, `denkerclub`, `hambacher-fest` und `karte-zollverein` (siehe oben).
+
+| Datei im Projekt | Werk | Urheber | Lizenz | Commons-Datei |
+|---|---|---|---|---|
+| `vm-borsig.webp` | Borsigs Maschinenbau-Anstalt zu Berlin, 1847 | Karl Eduard Biermann | gemeinfrei | Borsigs Maschinenbau-Anstalt zu Berlin Eduard Biermann.jpg |
+| `vm-delacroix.webp` | Die Freiheit führt das Volk, 1830 | Eugène Delacroix (Louvre) | gemeinfrei | Eugène Delacroix - La liberté guidant le peuple.jpg |
+| `vm-hambach.webp` | Zug auf das Schloss Hambach am 27. Mai 1832 | unbekannt, kolorierter Stich | gemeinfrei | Zug auf das Schloss Hambach 1832 Deutschland.png |
+| `vm-spitzweg.webp` | Der arme Poet, 1839 | Carl Spitzweg (Neue Pinakothek München) | gemeinfrei | Carl Spitzweg - Der arme Poet (Neue Pinakothek).jpg |
+| `vm-goettinger-sieben.webp` | Die Göttinger Sieben, Lithografie 1837/38 | Carl Rohde | gemeinfrei | Göttinger Sieben von Rohde.jpg |
+| `vm-list.webp` | Friedrich List, Lithografie 1845 | Josef Kriehuber | gemeinfrei | Kriehuber Portrait Friedrich List 1845.jpg |
+| `vm-weber.webp` | Die schlesischen Weber, 1844 | Carl Wilhelm Hübner (Google Art Project) | gemeinfrei | Carl Wilhelm Hübner - The Silesian Weavers - Google Art Project.jpg |
+| `vm-kollwitz-weberzug.webp` | Weberzug, aus „Ein Weberaufstand“ (1893–97) | Käthe Kollwitz (Statens Museum for Kunst) | CC0 | Käthe Kollwitz, Ein Weberaufstand - Weberzug, , KKS19696, Statens Museum for Kunst.jpg |
+| `vm-heine.webp` | Heinrich Heine, 1831 | Moritz Daniel Oppenheim | gemeinfrei | Heinrich Heine-Oppenheim.jpg |
+| `vm-landbote.webp` | „Der Hessische Landbote“, Juli 1834 | Georg Büchner / Friedrich Ludwig Weidig | gemeinfrei | Landbote.jpg |
+| `vm-manifest.webp` | Titelblatt „Manifest der Kommunistischen Partei“, London 1848 | Karl Marx / Friedrich Engels | gemeinfrei | Manifest der kommunistischen Partei (Marx) 001.jpg |
+| `vm-barrikade-paris.webp` | Barrikade in der Rue Soufflot, Paris 1848 | Horace Vernet | gemeinfrei | Horace Vernet-Barricade rue Soufflot.jpg |
+| `vm-dampfwagen.webp` | Erste Dampfwagenfahrt auf der Leipzig-Dresdner Eisenbahn, 24. April 1837 | zeitgenössischer Stich | gemeinfrei | Erste Dampfwagenfahrt aud der Leipzig Dresdner Eisenbahn den 24. April 1837.jpg |
+| `vm-aktie.webp` | Aktie der Leipzig-Dresdner Eisenbahn-Compagnie | unbekannt | gemeinfrei | Leipzig Dresdner Eisenbahn Aktie.jpg |
+| Eisenbahnkarte (inline-SVG in `vormaerz/index.html`, erzeugt mit `tools/build-railmap.py`) | Umriss nach „Deutscher Bund.svg“, Strecken stark vereinfacht | ziegelbrenner (Wikimedia Commons) | CC BY-SA 3.0 – die abgeleitete Karte ebenso | Deutscher Bund.svg |
+
+Gedicht: Heinrich Heine, „Die schlesischen Weber“ (1844), erste Strophe – gemeinfrei.
+Schriften: Alegreya und Alegreya SC (SIL OFL 1.1, über Fontsource).
+
 ## Schriften (SIL Open Font License 1.1, über Fontsource)
 UnifrakturMaguntia · Bodoni Moda · Old Standard TT · Courier Prime · Barlow Condensed (Baustellen-Schilder und Leiste)
 
@@ -41,6 +66,7 @@ GSAP 3 & ScrollTrigger – GreenSock „Standard no charge license“ (https://g
 
 ## Inhaltliche Quellen
 - Lehrbuch Geschichte, Kapitel 2 „Die europäische Friedensordnung des Wiener Systems“, S. 64–67
+- Vormärz-Kurier: Kursbuch Geschichte und eigene Recherche (Texte in eigenen Worten, keine Abbildungen aus dem Schulbuch)
 - Ergänzend eigene Recherche (u. a. Elba/Waterloo, Zweiter Pariser Frieden, Wartburgfest, Karlsbader
   Beschlüsse, Hambacher Fest, Zollverein, Revolution 1848, Deutscher Krieg 1866)
 

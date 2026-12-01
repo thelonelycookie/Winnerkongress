@@ -23,9 +23,15 @@ function serve() {
   });
 }
 
-const SECTIONS = ['titel', 'vorgeschichte', 'kongress', 'maechte', 'grundsaetze', 'ergebnisse', 'vertraege', 'bund', 'karte',
-  'bilanz', 'ende', 'hintergruende', 'quiz', 'abspann'];
-const PDF = 'downloads/Zusammenfassung-Wiener-Kongress.pdf';
+// Fertige Kuriere: Seite, Abschnitte, PDF und Namen im Impressum
+const FERTIG = [
+  { id: 'wiener-kongress', seite: '/index.html', pdf: 'downloads/Zusammenfassung-Wiener-Kongress.pdf', href: 'downloads/Zusammenfassung-Wiener-Kongress.pdf', gregor: true,
+    sections: ['titel', 'vorgeschichte', 'kongress', 'maechte', 'grundsaetze', 'ergebnisse', 'vertraege', 'bund', 'karte',
+      'bilanz', 'ende', 'hintergruende', 'quiz', 'abspann'] },
+  { id: 'vormaerz', seite: '/vormaerz/', pdf: 'downloads/Zusammenfassung-Vormaerz.pdf', href: '../downloads/Zusammenfassung-Vormaerz.pdf', gregor: false,
+    sections: ['titel', 'deckel', 'juli', 'hambach', 'biedermeier', 'goettingen', 'zollverein', 'eisenbahn', 'fabrik', 'weber',
+      'vorabend', 'bilanz', 'ende', 'hintergruende', 'quiz', 'abspann'] },
+];
 const KURIERE = JSON.parse(fs.readFileSync(path.join(ROOT, 'kuriere.json'), 'utf8')).kuriere;
 
 let failures = 0;
@@ -41,7 +47,8 @@ async function scrollThrough(page) {
   await page.waitForTimeout(600);
 }
 
-async function run(browser, base, name, ctxOpts) {
+async function run(browser, base, name, ctxOpts, K) {
+  name = name + ' ' + K.id;
   const ctx = await browser.newContext(ctxOpts);
   const page = await ctx.newPage();
   const errors = [];
@@ -49,7 +56,7 @@ async function run(browser, base, name, ctxOpts) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) foreign.push(r.url()); });
-  await page.goto(base + '/index.html', { waitUntil: 'load' });
+  await page.goto(base + K.seite, { waitUntil: 'load' });
   await page.waitForTimeout(900);
   // Start auf der Titelseite, der Zeitstrahl liegt darüber
   const heroTop = await page.evaluate(() => Math.round(document.getElementById('titel').getBoundingClientRect().top));
@@ -60,7 +67,7 @@ async function run(browser, base, name, ctxOpts) {
   check(jahre.every((j, i) => i === 0 || j >= jahre[i - 1]), `[${name}] Zeitstrahl ist chronologisch`);
   await scrollThrough(page);
 
-  for (const id of SECTIONS) check(await page.locator('#' + id).count() === 1, `[${name}] Abschnitt #${id} vorhanden`);
+  for (const id of K.sections) check(await page.locator('#' + id).count() === 1, `[${name}] Abschnitt #${id} vorhanden`);
   check(errors.length === 0, `[${name}] keine Konsolenfehler ${errors.join(' | ')}`);
   check(foreign.length === 0, `[${name}] keine Requests an fremde Hosts ${foreign.join(' ')}`);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -69,8 +76,10 @@ async function run(browser, base, name, ctxOpts) {
   check(broken.length === 0, `[${name}] alle Bilder geladen ${broken.join(' ')}`);
 
   const credits = await page.locator('#abspann').innerText();
-  check(/Malte Liebscher/.test(credits) && /Gregor Wolf/.test(credits), `[${name}] Abspann nennt Malte Liebscher & Gregor Wolf`);
-  check(await page.locator(`#abspann a[href="${PDF}"][download]`).count() === 1, `[${name}] Download-Link zur PDF im Abspann`);
+  if (K.gregor) check(/Malte Liebscher/.test(credits) && /Gregor Wolf/.test(credits), `[${name}] Abspann nennt Malte Liebscher & Gregor Wolf`);
+  else check(/Malte Liebscher/.test(credits) && !/Gregor Wolf/.test(credits), `[${name}] Abspann nennt nur Malte Liebscher`);
+  check(await page.locator(`#abspann a[href="${K.href}"][download]`).count() === 1, `[${name}] Download-Link zur PDF im Abspann`);
+  check((await ctx.request.get(new URL(K.href, page.url()).href)).status() === 200, `[${name}] PDF ist abrufbar`);
   check(await page.locator('#abspann details:not([open]) summary').count() === 1, `[${name}] Quellen im Impressum zugeklappt`);
 
   // Quiz
@@ -103,9 +112,11 @@ async function run(browser, base, name, ctxOpts) {
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}`;
   const browser = await chromium.launch();
-  await run(browser, base, 'desktop', { viewport: { width: 1440, height: 900 } });
-  await run(browser, base, 'iphone', { ...devices['iPhone 13'] });
-  await run(browser, base, 'reduced', { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  for (const K of FERTIG) {
+    await run(browser, base, 'desktop', { viewport: { width: 1440, height: 900 } }, K);
+    await run(browser, base, 'iphone', { ...devices['iPhone 13'] }, K);
+    await run(browser, base, 'reduced', { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, K);
+  }
 
   // Kurier-Gerüst: Leiste auf allen Seiten, Baustellen-Seiten
   const kuriere = JSON.parse(fs.readFileSync(path.join(ROOT, 'kuriere.json'), 'utf8')).kuriere;
@@ -175,13 +186,17 @@ async function run(browser, base, name, ctxOpts) {
   }
   await browser.close();
 
-  const pdfPath = path.join(ROOT, PDF);
-  const pdfOk = fs.existsSync(pdfPath);
-  check(pdfOk, 'PDF-Zusammenfassung existiert');
-  if (pdfOk) {
-    const pages = (fs.readFileSync(pdfPath, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-    check(pages === 1, `PDF hat genau 1 Seite (hat ${pages})`);
+  for (const K of FERTIG) {
+    const pdfPath = path.join(ROOT, K.pdf);
+    const pdfOk = fs.existsSync(pdfPath);
+    check(pdfOk, `PDF-Zusammenfassung ${K.id} existiert`);
+    if (pdfOk) {
+      const pages = (fs.readFileSync(pdfPath, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+      check(pages === 1, `PDF ${K.id} hat genau 1 Seite (hat ${pages})`);
+    }
   }
+  // fertige Kuriere sind in kuriere.json als fertig markiert
+  for (const K of FERTIG) check((KURIERE.find((x) => x.id === K.id) || {}).status === 'fertig', `kuriere.json: ${K.id} ist fertig`);
   srv.close();
   console.log(failures ? `\n${failures} Prüfung(en) fehlgeschlagen` : '\nAlle Prüfungen bestanden');
   process.exit(failures ? 1 : 0);

@@ -3,47 +3,626 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Baustelle: Vormärz &amp; Industrialisierung – Kuriere für den Geschichtskurs</title>
-<meta name="description" content="Hier entsteht der Kurier zum Thema Vormärz &amp; Industrialisierung (1830–1848).">
-<meta name="theme-color" content="#181613">
+<title>Die Rheinische Fackel – Vormärz &amp; Industrialisierung 1815–1848</title>
+<meta name="description" content="Eine Scrollstory über Vormärz und Industrialisierung in Deutschland: Zensur, Hambacher Fest, Biedermeier, Eisenbahn, Fabriken und soziale Frage – erzählt mit Zeitungen, Akten und Originalbildern.">
+<meta name="theme-color" content="#14120f">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/themen/alegreya-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/old-standard-tt-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/leiste.css">
-<link rel="stylesheet" href="../css/baustelle.css">
 <link rel="stylesheet" href="../css/zeitstrahl.css">
 <link rel="stylesheet" href="../css/themen.css">
+<link rel="stylesheet" href="../css/vormaerz.css">
+<script>document.documentElement.classList.add("js-pending")</script>
 </head>
 <body data-kurier="vormaerz" data-stil="vormaerz">
 <script src="../js/kuriere.js"></script>
 <script src="../js/kurier-leiste.js"></script>
-<!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
+
+<div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
 <section id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl aller Kuriere"></section>
 <script src="../js/zeitstrahl.js"></script>
-<main class="baustelle">
-  <div class="bs-band bs-band--oben" aria-hidden="true"><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span></div>
-  <div class="bs-buehne">
-    <p class="bs-kicker">Kurier · 1830–1848</p>
-    <header class="bs-kopf">
-      <div class="bs-kopf-zeile"><span>Nro. 1</span><span>1830</span></div>
-      <p class="bs-kopf-name">Die Rheinische Fackel</p>
-      <p class="bs-kopf-unter">Titelblatt in Vorbereitung</p>
+
+<main>
+
+<!-- =====================================================================
+     TITELSEITE
+     ===================================================================== -->
+<section id="titel" class="desk hero">
+  <article class="frontpage paper">
+    <header class="fp-head">
+      <div class="fp-meta"><span>Nro. 1</span><span>Sonder-Ausgabe</span><span>Preis: 1 Silbergroschen</span></div>
+      <p class="fp-masthead">Die Rheinische Fackel</p>
+      <div class="fp-dateline"><span>Cöln, im Februar 1848</span><span class="fp-dateline-r">Eine Scrollstory über Vormärz und Industrialisierung</span></div>
     </header>
-    <div class="bs-schild-gruppe">
-      <span class="bs-lampe bs-lampe--links" aria-hidden="true"></span>
-      <span class="bs-lampe bs-lampe--rechts" aria-hidden="true"></span>
-      <article class="bs-schild">
-        <div class="bs-warn"><svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 4 L96 84 H4 Z" fill="#fff" stroke="#c4161c" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="30" width="10" height="30" rx="3" fill="#141210"/><circle cx="50" cy="70" r="6" fill="#141210"/></svg><p class="bs-achtung">Achtung</p></div>
-        <h1 class="bs-baustelle">Baustelle</h1>
-        <div class="bs-trenner" aria-hidden="true"></div>
-        <p class="bs-thema">Vormärz &amp; Industrialisierung</p>
-        <div class="bs-gebot-reihe"><svg class="bs-gebot" viewBox="0 0 100 100" role="img" aria-label="Gebotszeichen: Kopfschutz benutzen"><defs><clipPath id="kreis"><circle cx="50" cy="50" r="43"/></clipPath></defs><circle cx="50" cy="50" r="49" fill="#fff"/><circle cx="50" cy="50" r="44" fill="#1d5ba8"/><g clip-path="url(#kreis)" fill="#fff"><path d="M22 100 Q22 76 50 76 Q78 76 78 100 Z"/><ellipse cx="50" cy="61" rx="13" ry="15"/><path d="M29 50 Q29 25 50 25 Q71 25 71 50 Z" stroke="#1d5ba8" stroke-width="2.5"/><rect x="24" y="49" width="52" height="6" rx="2" stroke="#1d5ba8" stroke-width="2.5"/><rect x="47.5" y="27" width="5" height="22" fill="#1d5ba8" opacity=".55"/></g></svg><p class="bs-helmpflicht">Helmpflicht!</p></div>
-      </article>
-      <div class="bs-pfosten" aria-hidden="true"><i></i><i></i></div>
+    <h1 class="fp-headline">Dampf und Zensur.</h1>
+    <p class="fp-deck">Schlote rauchen, Eisenbahnen jagen durchs Land – doch wer frei schreibt, landet im Gefängnis. Deutschland zwischen 1815 und dem März 1848.</p>
+    <figure class="fp-figure">
+      <img src="../assets/img/vm-borsig.webp" width="1280" height="997" alt="Gemälde: Die Maschinenbaufabrik Borsig in Berlin mit rauchenden Schornsteinen, davor Lokomotivteile und Pferdewagen">
+      <figcaption>Die Maschinenbau-Anstalt von August Borsig in Berlin. Gemälde von Karl Eduard Biermann, 1847.</figcaption>
+    </figure>
+    <div class="fp-columns">
+      <p><span class="dropcap">S</span>eit dem Wiener Kongress herrscht Ruhe in Deutschland – verordnete Ruhe. Zeitungen werden zensiert, Studenten überwacht, Professoren entlassen.</p>
+      <p>Gleichzeitig verändert sich das Land schneller als je zuvor: Die erste Eisenbahn fährt 1835, Fabriken wachsen, und in den Weberdörfern herrscht Hunger.</p>
+      <p class="fp-more">Wie aus Dampf und Druck eine Revolution wird, steht auf den folgenden Seiten. <span>Bitte weiterscrollen&nbsp;↓</span></p>
     </div>
-    <p class="bs-hinweis">Bis hier fertig gebaut ist: <a href="../">Wiener Kongress (1815) lesen&nbsp;→</a></p>
+  </article>
+</section>
+
+<!-- =====================================================================
+     TEIL 1 – DAS ARCHIV
+     ===================================================================== -->
+
+<!-- I · Unter Metternichs Deckel -->
+<section id="deckel" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel I · 1815–1830</p>
+      <h2 class="scene-title">Unter Metternichs <em>Deckel</em></h2>
+    </header>
+    <div class="pile pile--docs">
+      <figure class="doc doc--photo doc--portrait" style="--r:-2deg">
+        <img src="../assets/img/portrait-metternich.webp" width="640" height="800" alt="Porträt des Fürsten Metternich in Uniform mit Orden">
+        <figcaption class="tag"><b>1815</b>Fürst Metternich will Ruhe und Ordnung – um jeden Preis. Jede Revolution soll im Keim erstickt werden.</figcaption>
+      </figure>
+      <figure class="doc doc--photo" style="--r:2.5deg">
+        <img src="../assets/img/wartburgfest.webp" width="1280" height="967" alt="Stich: Ein langer Zug von Studenten zieht zur Wartburg hinauf">
+        <figcaption class="tag"><b>1817</b>Wartburgfest: Rund 500 Studenten fordern Einheit und Freiheit für Deutschland.</figcaption>
+      </figure>
+      <figure class="doc doc--photo" style="--r:-1.5deg">
+        <img src="../assets/img/kotzebue.webp" width="330" height="232" alt="Kolorierter Stich: Ein junger Mann ersticht einen älteren Mann in dessen Wohnung">
+        <figcaption class="tag"><b>1819</b>Der Student Karl Ludwig Sand ersticht den Dichter August von Kotzebue. Für Metternich das Signal zum Zuschlagen.</figcaption>
+      </figure>
+      <figure class="doc doc--clipping" style="--r:2deg">
+        <div class="clipping">
+          <p class="clipping-mast">Die Rheinische Fackel</p>
+          <p class="clipping-place">Carlsbad, den 20. September 1819.</p>
+          <p class="clipping-head">Maulkorb!</p>
+          <p class="clipping-text">Der Bundestag beschließt: Zeitungen und Bücher unter 320 Seiten werden vor dem Druck zensiert, Universitäten von Aufpassern überwacht, die Burschenschaften verboten.</p>
+        </div>
+        <figcaption class="tag"><b>1819</b>Die Karlsbader Beschlüsse. Wer anders denkt, gilt als „Demagoge“.</figcaption>
+      </figure>
+      <figure class="doc doc--photo" style="--r:-2.5deg">
+        <img src="../assets/img/denkerclub.webp" width="960" height="584" alt="Karikatur „Der Denker-Club“: Männer mit Maulkörben sitzen um einen Tisch">
+        <figcaption class="tag"><b>um 1820</b>„Der Denker-Club“: Wie lange möchte uns das Denken wohl noch erlaubt bleiben?</figcaption>
+      </figure>
+    </div>
+    <span class="stamp stamp--big stamp--zensur">Zensiert</span>
+    <p class="scene-statement">Wer frei denkt, wird <span class="mark">überwacht</span>.</p>
   </div>
-  <div class="bs-band bs-band--unten" aria-hidden="true"><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span></div>
-  <p class="bs-fuss">Kuriere für den Geschichtskurs</p>
+</section>
+
+<!-- II · Julirevolution -->
+<section id="juli" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel II · Juli 1830</p>
+      <h2 class="scene-title">Ein Funke aus <em>Paris</em></h2>
+    </header>
+    <div class="duo">
+      <figure class="print print--tape duo-print">
+        <img src="../assets/img/vm-delacroix.webp" width="1600" height="1267" alt="Gemälde: Eine Frau mit der französischen Trikolore führt bewaffnete Männer über eine Barrikade">
+        <figcaption class="tag tag--small">„Die Freiheit führt das Volk“. Eugène Delacroix malte die Julirevolution noch im selben Jahr, 1830.</figcaption>
+      </figure>
+      <ol class="funken paper">
+        <li class="funken-head">Der Funke springt über</li>
+        <li class="funke"><span class="funke-ort">Paris · Juli</span><span>In drei Tagen stürzen Bürger und Arbeiter <b>König Karl X.</b></span></li>
+        <li class="funke"><span class="funke-ort">Brüssel · August</span><span>Die Belgier sagen sich von den Niederlanden los: <b>Belgien</b> wird unabhängig.</span></li>
+        <li class="funke"><span class="funke-ort">Warschau · November</span><span>Die Polen erheben sich gegen den Zaren. Deutsche feiern die geflohenen Kämpfer.</span></li>
+        <li class="funke"><span class="funke-ort">Braunschweig, Kassel, Dresden</span><span>Unruhen erzwingen <b>neue Verfassungen</b> in Sachsen, Kurhessen, Braunschweig und Hannover.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- III · Hambacher Fest -->
+<section id="hambach" class="desk scene">
+  <div class="flagge" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel III · 27. Mai 1832</p>
+      <h2 class="scene-title">Auf zum <em>Schloss</em>!</h2>
+    </header>
+    <div class="duo">
+      <figure class="print duo-print">
+        <img src="../assets/img/vm-hambach.webp" width="1600" height="1188" alt="Kolorierter Stich: Ein Festzug mit schwarz-rot-goldenen Fahnen zieht zur Ruine des Hambacher Schlosses hinauf">
+        <figcaption class="tag tag--small">„Zug auf das Schloss Hambach am 27. Mai 1832“. Zeitgenössischer kolorierter Stich.</figcaption>
+      </figure>
+      <div class="rede paper">
+        <p class="rede-zahl"><span class="fact-num" data-count="30000">30.000</span><small>Menschen ziehen zur Burgruine – das größte Volksfest des Vormärz.</small></p>
+        <blockquote class="rede-zitat">„Es lebe das <span class="mark">freie, das einige Deutschland</span>!“<cite>Philipp Jakob Siebenpfeiffer in seiner Rede</cite></blockquote>
+        <div class="rede-antwort">
+          <span class="stamp stamp--verboten">Verboten</span>
+          <p>Antwort des Bundes, Sommer 1832: <b>politische Vereine, Volksversammlungen und die Farben Schwarz-Rot-Gold</b> werden verboten. Die Redner landen im Gefängnis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IV · Biedermeier -->
+<section id="biedermeier" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel IV · Biedermeier</p>
+      <h2 class="scene-title">Rückzug ins <em>Stübchen</em></h2>
+    </header>
+    <div class="triptych">
+      <div class="seite seite--draussen">
+        <p class="seite-head">Draußen</p>
+        <ul>
+          <li>Zensur in jeder Zeitung</li>
+          <li>Spitzel und Polizei</li>
+          <li>Vereine verboten</li>
+          <li>Politik nur für Fürsten</li>
+        </ul>
+      </div>
+      <figure class="print triptych-print">
+        <img src="../assets/img/vm-spitzweg.webp" width="1600" height="1251" alt="Gemälde: Ein Dichter liegt in einer ärmlichen Dachkammer im Bett und schreibt, über ihm ein aufgespannter Regenschirm">
+        <figcaption class="tag tag--small">„Der arme Poet“. Carl Spitzweg, 1839: Der Dichter träumt in seiner Dachkammer – fern von der Welt.</figcaption>
+      </figure>
+      <div class="seite seite--drinnen paper">
+        <p class="seite-head">Drinnen</p>
+        <ul>
+          <li>Hausmusik am Klavier</li>
+          <li>Kaffeekränzchen und Lesezirkel</li>
+          <li>Familie, Garten, Gemütlichkeit</li>
+          <li>Gedichte, Romane, Malerei</li>
+        </ul>
+      </div>
+    </div>
+    <p class="scene-statement scene-statement--small">Wer nicht mitreden darf, zieht sich <span class="mark">ins Private</span> zurück.</p>
+  </div>
+</section>
+
+<!-- V · Göttinger Sieben -->
+<section id="goettingen" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel V · Hannover, 1837</p>
+      <h2 class="scene-title">Sieben sagen <em>Nein</em></h2>
+    </header>
+    <div class="duo">
+      <figure class="print duo-print duo-print--hoch">
+        <img src="../assets/img/vm-goettinger-sieben.webp" width="1048" height="1400" alt="Lithografie: Sieben Porträts von Professoren der Universität Göttingen">
+        <figcaption class="tag tag--small">Die Göttinger Sieben. Lithografie von Carl Rohde, 1837/38 – das Blatt wurde tausendfach verkauft.</figcaption>
+      </figure>
+      <div class="akten paper">
+        <p class="akten-lage">König Ernst August von Hannover hebt die Verfassung auf. Sieben Professoren der Universität Göttingen protestieren öffentlich – sie hatten einen Eid auf die Verfassung geschworen.</p>
+        <ol class="akten-liste">
+          <li class="akte"><span class="akte-name">Wilhelm Eduard Albrecht</span><span class="akte-fach">Rechtswissenschaft</span><span class="stamp stamp--klein">Entlassen</span></li>
+          <li class="akte akte--weg"><span class="akte-name">Friedrich Christoph Dahlmann</span><span class="akte-fach">Geschichte</span><span class="stamp stamp--klein">Entlassen · Ausgewiesen</span></li>
+          <li class="akte"><span class="akte-name">Heinrich Ewald</span><span class="akte-fach">Orientalistik</span><span class="stamp stamp--klein">Entlassen</span></li>
+          <li class="akte akte--weg"><span class="akte-name">Georg Gottfried Gervinus</span><span class="akte-fach">Geschichte</span><span class="stamp stamp--klein">Entlassen · Ausgewiesen</span></li>
+          <li class="akte akte--weg"><span class="akte-name">Jacob Grimm</span><span class="akte-fach">Sprache, Märchen</span><span class="stamp stamp--klein">Entlassen · Ausgewiesen</span></li>
+          <li class="akte"><span class="akte-name">Wilhelm Grimm</span><span class="akte-fach">Sprache, Märchen</span><span class="stamp stamp--klein">Entlassen</span></li>
+          <li class="akte"><span class="akte-name">Wilhelm Weber</span><span class="akte-fach">Physik</span><span class="stamp stamp--klein">Entlassen</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="scene-statement scene-statement--small">Sie verlieren ihr Amt – und werden in ganz Deutschland zu <span class="mark">Helden</span>.</p>
+  </div>
+</section>
+
+<!-- VI · Zollverein -->
+<section id="zollverein" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel VI · 1. Januar 1834</p>
+      <h2 class="scene-title">Die Schlagbäume <em>fallen</em></h2>
+    </header>
+    <div class="duo">
+      <figure class="schlagbaum" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <rect class="sb-boden" x="0" y="262" width="400" height="38"/>
+          <g class="sb-haus">
+            <rect x="282" y="128" width="96" height="136" />
+            <path d="M270 132 L330 82 L390 132 Z"/>
+            <rect class="sb-fenster" x="300" y="160" width="26" height="30"/>
+            <rect class="sb-tuer" x="338" y="200" width="26" height="64"/>
+          </g>
+          <rect class="sb-pfosten" x="44" y="150" width="22" height="114"/>
+          <g class="sb-balken" transform="rotate(-72 55 159)">
+            <rect x="40" y="150" width="226" height="18" rx="3"/>
+            <path class="sb-streifen" d="M70 150h22v18H70zM114 150h22v18h-22zM158 150h22v18h-22zM202 150h22v18h-22zM240 150h22v18h-22z"/>
+          </g>
+          <circle class="sb-achse" cx="55" cy="159" r="7"/>
+          <rect class="sb-gewicht" x="20" y="152" width="22" height="14" rx="2"/>
+        </svg>
+        <figcaption class="schild-zoll">Zoll</figcaption>
+      </figure>
+      <div class="facts paper">
+        <p class="facts-head">Der Deutsche Zollverein</p>
+        <div class="fact"><span class="fact-num" data-count="38">38</span><span class="fact-label">Zoll- und Mautgrenzen zählte Friedrich List 1819 in Deutschland</span></div>
+        <div class="fact"><span class="fact-num" data-count="18">18</span><span class="fact-label">Staaten bilden 1834 einen gemeinsamen Markt – unter Preußens Führung</span></div>
+        <div class="fact"><span class="fact-num" data-count="23">23</span><span class="fact-label">Millionen Menschen handeln nun ohne Zoll miteinander</span></div>
+        <p class="facts-foot">Nicht dabei: Österreich. Preußen gewinnt an Einfluss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VII · Eisenbahn -->
+<section id="eisenbahn" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel VII · 1835–1850</p>
+      <h2 class="scene-title">Dampf und <em>Schiene</em></h2>
+    </header>
+    <div class="bahn-layout">
+      <figure class="tracing tracing--rail">
+<svg class="map map--rail" viewBox="60 40 800 680" role="img" aria-labelledby="railTitle"><title id="railTitle">Vereinfachte Karte: Wachstum des Eisenbahnnetzes im Deutschen Bund 1835 bis 1850</title><rect class="map-sea" x="60" y="40" width="800" height="680"/><path class="map-land" d="M356,43 409,43 419,51 421,51 421,48 424,45 441,46 443,52 447,53 446,41 449,38 449,35 454,32 455,25 458,24 465,17 475,18 475,14 473,11 461,11 460,15 456,15 453,17 452,23 447,23 445,20 433,18 432,24 427,24 426,27 422,28 416,27 408,19 403,18 395,24 396,31 392,35 385,35 384,30 390,11 387,11 385,16 382,18 378,17 378,12 376,11 363,11 365,14 363,23 359,23 356,22 356,25 360,28 360,32 356,32Z M63,158 63,162 56,166 50,174 51,181 36,232 30,244 11,264 11,957 447,957 449,953 473,953 473,948 462,948 459,945 458,937 484,936 484,927 482,927 482,929 450,929 446,925 446,922 443,922 441,920 441,916 443,913 448,914 447,920 449,920 451,918 451,912 454,899 450,898 451,893 454,890 458,890 459,893 465,894 482,887 486,883 489,883 494,878 507,877 509,867 512,865 521,866 522,873 527,873 527,875 532,875 533,864 538,863 543,868 548,870 548,875 544,876 543,882 537,883 533,889 530,889 531,898 537,904 537,927 551,946 551,952 559,953 566,943 570,942 575,925 580,911 583,909 583,902 584,900 589,900 591,902 598,904 607,913 607,920 609,928 615,934 615,942 603,951 603,957 734,957 735,969 959,969 959,615 947,614 947,11 860,11 861,27 859,37 855,42 855,47 842,57 842,59 832,62 827,62 817,67 802,65 798,60 790,59 790,50 788,42 785,41 785,34 790,33 792,36 798,36 798,34 774,25 747,30 740,35 730,36 715,43 702,54 684,57 669,75 659,84 650,84 642,91 611,99 601,105 589,109 577,117 567,118 558,109 556,109 555,114 549,113 549,109 555,108 555,106 548,102 543,96 536,97 528,100 522,99 523,86 528,80 532,80 533,85 538,88 540,82 539,78 532,74 532,69 535,65 534,60 523,60 521,58 523,50 511,53 508,61 508,66 510,67 508,78 503,77 502,73 476,71 456,93 443,94 439,92 438,98 429,98 422,101 421,105 414,107 415,111 419,111 419,117 408,116 404,108 397,109 390,115 386,115 383,104 399,94 400,77 391,76 384,83 380,83 378,79 366,73 353,72 352,57 346,57 345,49 342,48 345,35 333,35 329,21 323,16 314,15 313,11 274,11 275,24 273,34 279,45 280,49 285,51 285,59 281,62 281,70 273,71 270,74 269,80 272,82 281,82 279,93 282,96 287,96 288,102 280,102 278,104 279,108 281,109 282,114 289,116 290,121 279,121 275,118 275,113 272,113 271,110 261,110 260,106 256,107 256,111 253,112 253,117 265,117 265,121 262,124 262,129 259,132 260,144 256,144 251,140 246,141 245,144 241,144 239,138 237,137 237,133 234,130 223,129 224,124 231,124 230,122 227,122 227,124 217,124 217,129 211,130 210,125 208,125 207,127 192,127 192,131 190,133 186,133 186,143 181,144 178,156 174,156 173,150 167,145 160,145 155,148 148,148 149,141 158,141 158,138 155,137 128,141 126,143 122,143 120,141 100,140 83,142 77,144 76,151 71,152Z"/><path class="map-bund map-bund--blass" d="M763,26 746,30 739,35 729,36 714,42 701,53 684,57 669,75 658,84 650,84 641,90 612,98 600,105 595,105 594,115 588,121 586,129 583,129 583,137 575,137 569,133 559,133 555,131 555,126 549,126 549,117 543,110 542,100 539,98 539,96 533,98 523,98 522,96 518,95 515,90 511,89 511,86 508,86 505,83 505,77 502,76 502,73 475,71 468,81 455,93 452,93 451,96 444,99 430,97 422,101 418,115 408,115 404,107 394,108 393,111 385,110 385,103 391,102 391,101 398,96 400,93 401,76 391,76 386,79 379,79 366,72 356,71 350,79 329,79 321,88 314,88 310,84 305,83 303,78 298,78 295,74 290,74 284,82 281,83 281,88 279,89 279,101 278,102 279,108 281,109 281,119 263,121 261,125 261,129 258,132 257,139 240,140 237,136 237,132 233,129 215,129 212,131 197,129 192,130 185,135 185,142 181,143 178,151 180,159 188,159 193,162 193,169 190,177 189,196 183,203 180,215 180,222 163,222 160,224 159,233 161,235 173,236 176,239 177,250 174,260 169,265 157,273 157,276 161,278 161,285 157,290 150,290 148,287 141,289 129,289 120,286 117,290 112,291 112,298 118,305 125,319 125,331 119,342 118,351 108,359 102,360 103,365 107,366 110,371 110,379 106,384 106,400 111,405 111,413 109,415 105,415 103,428 91,428 90,433 83,433 81,425 78,422 72,422 71,420 67,420 66,432 56,434 58,438 58,449 50,450 48,447 45,447 41,450 41,454 45,456 45,463 41,466 40,471 44,473 48,478 53,479 59,484 64,495 69,497 72,494 85,494 86,497 91,500 92,504 99,503 101,500 112,500 125,510 126,521 133,529 134,534 138,534 140,531 147,531 151,534 152,538 163,540 169,537 176,537 180,542 187,546 204,550 219,556 219,563 212,574 194,595 189,612 179,637 178,642 176,642 176,653 174,673 176,678 181,678 183,680 192,680 194,683 203,683 208,680 215,680 219,683 223,683 225,680 224,677 224,670 226,666 240,665 243,669 249,669 255,675 255,678 267,677 270,679 279,679 290,683 295,687 296,697 298,701 298,709 290,718 287,725 288,734 298,733 307,736 311,739 314,745 319,745 325,751 333,750 339,741 346,741 349,743 347,760 344,765 344,768 348,773 348,784 356,789 357,792 357,797 364,802 365,830 361,843 363,851 366,856 368,856 368,852 369,851 377,851 382,854 384,860 395,861 403,847 412,846 415,837 420,837 421,835 428,835 431,839 434,840 435,828 439,826 446,825 448,822 448,818 442,809 442,800 444,796 448,793 449,784 459,782 462,780 470,780 485,782 492,784 505,785 517,795 523,798 530,799 532,803 532,810 528,814 528,820 541,824 541,832 533,838 531,847 523,852 521,864 524,865 525,868 529,869 530,866 528,863 528,854 529,853 536,853 539,857 539,861 543,866 547,866 552,876 555,879 563,879 565,888 573,894 573,901 568,904 560,904 558,911 555,912 554,924 559,924 570,918 581,908 582,899 584,898 589,898 591,894 591,885 594,873 596,871 604,871 612,883 617,884 620,883 633,884 637,888 647,886 645,879 645,859 648,856 655,855 663,850 669,850 671,835 665,831 664,817 675,816 676,812 686,807 692,807 693,796 706,796 706,792 703,790 703,782 693,777 687,771 685,766 683,748 690,741 687,733 688,719 685,714 685,705 688,702 698,700 701,696 700,685 702,681 700,679 700,667 702,667 702,662 707,656 717,656 722,651 725,645 735,640 741,633 741,630 730,612 731,602 734,600 735,586 746,568 753,568 761,570 771,570 779,567 784,559 788,558 788,554 792,550 796,549 802,528 814,521 814,516 817,513 822,512 823,506 825,503 837,501 846,501 850,509 859,509 861,499 872,491 874,485 880,481 881,474 889,473 891,471 891,469 887,465 886,458 878,457 874,453 857,454 857,442 854,441 853,436 848,431 848,427 843,424 843,417 849,410 848,400 835,389 830,389 824,386 820,379 820,374 818,372 812,371 802,361 797,359 792,361 781,361 778,348 770,342 771,331 759,331 756,327 756,324 744,319 738,320 738,326 736,327 724,327 717,325 713,318 707,313 707,309 691,308 689,313 680,313 677,308 677,298 675,298 663,287 657,287 653,281 650,274 650,268 638,259 634,251 627,250 627,241 638,226 661,221 662,189 667,176 666,165 673,164 678,161 677,150 692,149 702,156 704,156 705,153 711,153 710,146 708,143 705,129 702,123 702,112 713,111 717,105 728,98 740,99 744,97 746,90 740,88 740,80 748,73 748,69 752,67 753,59 761,59 762,46 764,46Z"/><g class="rails"><path class="rail rail--1835" d="M400 526 L392 522" pathLength="1"/><path class="rail rail--1840" d="M476 353 L543 376" pathLength="1"/><path class="rail rail--1840" d="M525 244 L510 256" pathLength="1"/><path class="rail rail--1840" d="M445 284 L459 317 L458 342 L476 353" pathLength="1"/><path class="rail rail--1840" d="M420 643 L381 624" pathLength="1"/><path class="rail rail--1840" d="M257 527 L267 535" pathLength="1"/><path class="rail rail--1840" d="M279 471 L255 475" pathLength="1"/><path class="rail rail--1840" d="M706 631 L707 541" pathLength="1"/><path class="rail rail--1845" d="M525 244 L459 317" pathLength="1"/><path class="rail rail--1845" d="M525 244 L570 158" pathLength="1"/><path class="rail rail--1845" d="M207 401 L160 417" pathLength="1"/><path class="rail rail--1845" d="M267 535 L245 570 L193 661" pathLength="1"/><path class="rail rail--1845" d="M445 284 L397 274 L363 267" pathLength="1"/><path class="rail rail--1845" d="M707 541 L737 503 L581 463" pathLength="1"/><path class="rail rail--1845" d="M386 161 L403 91" pathLength="1"/><path class="rail rail--1845" d="M400 526 L393 487" pathLength="1"/><path class="rail rail--1845" d="M704 364 L800 436" pathLength="1"/><path class="rail rail--1845" d="M279 471 L267 535" pathLength="1"/><path class="rail rail--1850" d="M525 244 L388 161" pathLength="1"/><path class="rail rail--1850" d="M207 401 L205 376 L245 349 L326 276 L363 267" pathLength="1"/><path class="rail rail--1850" d="M363 267 L333 206" pathLength="1"/><path class="rail rail--1850" d="M525 244 L603 365 L704 364" pathLength="1"/><path class="rail rail--1850" d="M543 376 L603 365" pathLength="1"/><path class="rail rail--1850" d="M800 436 L737 503" pathLength="1"/><path class="rail rail--1850" d="M393 487 L450 447 L476 353" pathLength="1"/><path class="rail rail--1850" d="M400 526 L381 624" pathLength="1"/><path class="rail rail--1850" d="M279 471 L290 425 L338 363" pathLength="1"/><path class="rail rail--1850" d="M363 267 L338 363" pathLength="1"/></g><g class="map-cities"><g class="city" transform="translate(525 244)"><circle r="4"/><text x="9" y="5">Berlin</text></g><g class="city" transform="translate(388 161)"><circle r="4"/><text x="9" y="5">Hamburg</text></g><g class="city" transform="translate(207 401)"><circle r="4"/><text x="9" y="5">Köln</text></g><g class="city" transform="translate(476 353)"><circle r="4"/><text x="9" y="5">Leipzig</text></g><g class="city" transform="translate(543 376)"><circle r="4"/><text x="9" y="5">Dresden</text></g><g class="city city--key" transform="translate(400 526)"><circle r="4"/><text x="9" y="5">Nürnberg</text></g><g class="city" transform="translate(420 643)"><circle r="4"/><text x="9" y="5">München</text></g><g class="city" transform="translate(279 471)"><circle r="4"/><text x="9" y="5">Frankfurt</text></g><g class="city" transform="translate(706 631)"><circle r="4"/><text x="9" y="5">Wien</text></g><g class="city" transform="translate(704 364)"><circle r="4"/><text x="9" y="5">Breslau</text></g><g class="city" transform="translate(581 463)"><circle r="4"/><text x="9" y="5">Prag</text></g><g class="city" transform="translate(363 267)"><circle r="4"/><text x="9" y="5">Hannover</text></g></g></svg>
+        <div class="rail-plakette" aria-hidden="true"><span class="rp-jahr" data-jahr>1850</span><span class="rp-km"><span data-km>5.900</span> km</span></div>
+        <figcaption class="legend">
+          <span class="legend-item legend-item--rail1835">1835</span>
+          <span class="legend-item legend-item--rail1840">bis 1840</span>
+          <span class="legend-item legend-item--rail1845">bis 1845</span>
+          <span class="legend-item legend-item--rail1850">bis 1850</span>
+        </figcaption>
+      </figure>
+      <div class="bahn-seite">
+        <div class="zaehler paper">
+          <p class="zaehler-jahr"><span data-jahr>1850</span></p>
+          <p class="zaehler-km"><span class="fact-num" data-count="5900">5.900</span> km</p>
+          <p class="zaehler-label">Schienen in Deutschland (gerundet)</p>
+        </div>
+        <figure class="list-karte paper">
+          <img src="../assets/img/vm-list.webp" width="640" height="799" alt="Lithografie: Porträt von Friedrich List mit Brille">
+          <figcaption><b>Friedrich List</b> (1789–1846) wirbt für ein deutsches Eisenbahnnetz. Zollverein und Eisenbahn nennt er „siamesische Zwillinge“.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="scene-statement scene-statement--small">7. Dezember 1835: Die „Adler“ fährt von <span class="mark">Nürnberg nach Fürth</span> – 6 Kilometer.</p>
+  </div>
+</section>
+
+<!-- VIII · Die Fabrik -->
+<section id="fabrik" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel VIII · Berlin, 1847</p>
+      <h2 class="scene-title">Die <em>Fabrik</em></h2>
+    </header>
+    <div class="duo">
+      <figure class="print duo-print fabrik-print">
+        <div class="zoom"><img src="../assets/img/vm-borsig.webp" width="1280" height="997" alt="Gemälde: Fabrikhallen und Schornsteine der Firma Borsig in Berlin, davor Arbeiter mit Lokomotivteilen"></div>
+        <figcaption class="tag tag--small">Borsigs Maschinenbau-Anstalt vor dem Oranienburger Tor. Gemälde von Karl Eduard Biermann, 1847.</figcaption>
+      </figure>
+      <div class="facts paper">
+        <p class="facts-head">Arbeiten bei Borsig &amp; Co.</p>
+        <div class="fact"><span class="fact-num" data-count="1841" data-plain>1841</span><span class="fact-label">baut August Borsig seine erste Lokomotive – bald schneller als die englischen</span></div>
+        <div class="fact"><span class="fact-num" data-count="1200">1.200</span><span class="fact-label">Arbeiter hat die Fabrik um 1847 – eine der größten Berlins</span></div>
+        <div class="fact"><span class="fact-num" data-count="14">14</span><span class="fact-label">Stunden dauert ein Arbeitstag in vielen Fabriken – sechs Tage die Woche</span></div>
+        <div class="fact"><span class="fact-num" data-count="9">9</span><span class="fact-label">Jahre: so jung durften Kinder in Preußen ab 1839 noch in Fabriken arbeiten</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IX · Soziale Frage -->
+<section id="weber" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel IX · Schlesien, Juni 1844</p>
+      <h2 class="scene-title">Hunger am <em>Webstuhl</em></h2>
+    </header>
+    <div class="duo">
+      <figure class="print duo-print">
+        <img src="../assets/img/vm-weber.webp" width="1600" height="1193" alt="Gemälde: Erschöpfte Weberfamilien liefern Stoff bei einem wohlgenährten Fabrikanten ab, der ihn prüfend begutachtet">
+        <figcaption class="tag tag--small">„Die schlesischen Weber“. Carl Wilhelm Hübner, 1844: Der Fabrikant drückt den Preis, die Weberfamilien hungern.</figcaption>
+      </figure>
+      <div class="gedicht paper">
+        <p class="gedicht-titel">Die schlesischen Weber</p>
+        <p class="gedicht-zeile">Im düstern Auge keine Träne,</p>
+        <p class="gedicht-zeile">Sie sitzen am Webstuhl und fletschen die Zähne:</p>
+        <p class="gedicht-zeile">„Deutschland, wir weben dein Leichentuch,</p>
+        <p class="gedicht-zeile">Wir weben hinein den dreifachen Fluch –</p>
+        <p class="gedicht-zeile">Wir weben, wir weben!“</p>
+        <p class="gedicht-autor">Heinrich Heine, 1844</p>
+      </div>
+    </div>
+    <p class="scene-statement scene-statement--small">4. Juni 1844: Die Weber stürmen die Häuser der Fabrikanten. Soldaten schießen – <span class="mark">elf Tote</span>.</p>
+  </div>
+</section>
+
+<!-- X · Vorabend -->
+<section id="vorabend" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel X · 1834–1848</p>
+      <h2 class="scene-title">Der Kessel <em>kocht</em></h2>
+    </header>
+    <div class="pile pile--docs">
+      <figure class="doc doc--hoch" style="--r:-2deg">
+        <img src="../assets/img/vm-landbote.webp" width="960" height="1657" alt="Flugschrift „Der Hessische Landbote“ vom Juli 1834, eng bedruckte Seite">
+        <figcaption class="tag"><b>1834</b>Georg Büchner, „Der Hessische Landbote“: „Friede den Hütten! Krieg den Palästen!“</figcaption>
+      </figure>
+      <figure class="doc doc--clipping" style="--r:2deg">
+        <div class="clipping">
+          <p class="clipping-mast">Die Rheinische Fackel</p>
+          <p class="clipping-place">Aus allen Provinzen, im Frühjahr 1847.</p>
+          <p class="clipping-head">Hunger!</p>
+          <p class="clipping-text">Die Kartoffeln faulen auf dem Feld, die Getreideernte ist schlecht. Brot kostet so viel wie nie. In vielen Städten plündern Hungernde die Marktstände.</p>
+        </div>
+        <figcaption class="tag"><b>1846/47</b>Missernten und Teuerung: die letzte große Hungerkrise in Deutschland.</figcaption>
+      </figure>
+      <figure class="doc doc--hoch" style="--r:1.5deg">
+        <img src="../assets/img/vm-manifest.webp" width="916" height="1706" alt="Titelblatt: Manifest der Kommunistischen Partei, veröffentlicht im Februar 1848 in London">
+        <figcaption class="tag"><b>Feb. 1848</b>Marx und Engels: „Proletarier aller Länder, vereinigt euch!“</figcaption>
+      </figure>
+      <figure class="doc doc--photo" style="--r:-1.5deg">
+        <img src="../assets/img/vm-barrikade-paris.webp" width="1600" height="1256" alt="Gemälde: Kämpfe an einer Barrikade in Paris, im Hintergrund die Kuppel des Panthéon">
+        <figcaption class="tag"><b>Feb. 1848</b>Wieder Paris: Barrikaden, der König flieht, Frankreich wird Republik.</figcaption>
+      </figure>
+    </div>
+    <p class="scene-statement">Im März 1848 springt der Funke <span class="mark">nach Deutschland</span>.</p>
+  </div>
+</section>
+
+<!-- XI · Bilanz -->
+<section id="bilanz" class="desk scene">
+  <div class="scene-inner">
+    <header class="scene-head">
+      <p class="kicker">Kapitel XI · Bilanz</p>
+      <h2 class="scene-title">Fortschritt und <em>Not</em></h2>
+    </header>
+    <div class="ledger paper">
+      <p class="ledger-title">Bilanz des Vormärz, 1815 – 1848</p>
+      <div class="ledger-cols">
+        <div class="ledger-col ledger-col--plus">
+          <p class="ledger-head">Fortschritt</p>
+          <ul>
+            <li>Zollverein: ein Markt ohne Zollgrenzen</li>
+            <li>Eisenbahnen verbinden das Land</li>
+            <li>Fabriken, Maschinen, neue Arbeit</li>
+            <li>Ideen von Freiheit und Einheit verbreiten sich</li>
+          </ul>
+        </div>
+        <div class="ledger-col ledger-col--minus">
+          <p class="ledger-head">Not</p>
+          <ul>
+            <li>Zensur, Spitzel, Verbote</li>
+            <li>Massenarmut und Hunger</li>
+            <li>Kinderarbeit, 14-Stunden-Tage</li>
+            <li>Keine Einheit, keine Mitbestimmung</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ledger-sum">Saldo: Die Wirtschaft rast voran – die Politik steht still. Der Druck steigt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Ende -->
+<section id="ende" class="desk scene scene--finale">
+  <div class="scene-inner">
+    <figure class="print finale-print">
+      <img src="../assets/img/vm-dampfwagen.webp" width="1600" height="982" alt="Stich: Ein Dampfzug fährt an einer Menschenmenge und einem Bahnhof mit Fahnen vorbei" loading="lazy">
+      <figcaption class="tag tag--small">Erste Dampfwagenfahrt auf der Leipzig-Dresdner Eisenbahn, 24. April 1837. Zeitgenössischer Stich.</figcaption>
+    </figure>
+    <span class="stamp stamp--big">März 1848</span>
+    <p class="finale-text">Der Kessel steht unter Druck. Im März 1848 fliegt der Deckel weg.</p>
+    <a class="weiter-kurier" href="../revolution-1848/">Weiter im Kurier „Die Freie Presse“ – Revolution 1848/49&nbsp;→</a>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEIL 2 – BEILAGE: HINTERGRÜNDE
+     ===================================================================== -->
+<section id="hintergruende" class="newspaper">
+  <header class="np-head">
+    <div class="np-meta"><span>Beilage zur Rheinischen Fackel</span><span>Teil 2</span></div>
+    <p class="np-masthead">Hintergründe</p>
+    <h2 class="np-title">Was steckt dahinter?</h2>
+    <p class="np-deck">Die Bilder haben den Überblick gezeigt. Hier stehen die Zusammenhänge – kurz erklärt.</p>
+  </header>
+
+  <article class="np-article" id="h-begriff">
+    <p class="np-kicker">1 · Der Begriff</p>
+    <h3>Restauration, Vormärz, Biedermeier</h3>
+    <div class="np-body">
+      <p class="lead">Als <strong>„Vormärz“</strong> bezeichnet man die Zeit vor der Märzrevolution von 1848. Gemeint ist meist die Spanne von <strong>1830 bis 1848</strong>, manchmal auch schon ab dem Wiener Kongress 1815.</p>
+      <p>Die Jahre <strong>1815 bis 1830</strong> nennt man auch die Zeit der <strong>Restauration</strong>: Die Fürsten wollten die alte Ordnung von vor der Französischen Revolution wiederherstellen. Mit der Julirevolution 1830 kam neue Bewegung in die Politik.</p>
+      <p>Derselbe Zeitraum heißt in der Kunst und im Alltag <strong>Biedermeier</strong>. Der Name kommt von einer erfundenen Spottfigur, dem biederen Lehrer „Gottlieb Biedermaier“. Beide Begriffe beschreiben zwei Seiten derselben Zeit: politischen Aufbruch (Vormärz) und Rückzug ins Private (Biedermeier).</p>
+    </div>
+  </article>
+
+  <article class="np-article" id="h-system">
+    <p class="np-kicker">2 · Das „System Metternich“</p>
+    <h3>Ruhe als oberste Bürgerpflicht</h3>
+    <div class="np-body">
+      <p class="lead">Der österreichische Staatskanzler <strong>Klemens von Metternich</strong> sah in jeder Forderung nach Verfassung oder Nationalstaat eine Gefahr für die Ordnung von 1815. Den Deutschen Bund nutzte er als Werkzeug, um solche Bewegungen zu unterdrücken.</p>
+      <p>Nach dem <strong>Wartburgfest</strong> der Burschenschaften (1817) und dem Mord an dem Schriftsteller <strong>August von Kotzebue</strong> durch den Studenten Karl Ludwig Sand (1819) setzte er im Bundestag die <strong>Karlsbader Beschlüsse</strong> durch (20. September 1819):</p>
+      <ul class="np-list">
+        <li><strong>Pressezensur:</strong> Zeitungen, Zeitschriften und Schriften unter 20 Druckbogen (etwa 320 Seiten) mussten vor dem Druck genehmigt werden.</li>
+        <li><strong>Universitäten:</strong> Ein Regierungsbeauftragter überwachte Professoren und Studenten. „Verdächtige“ Lehrer wurden entlassen.</li>
+        <li><strong>Burschenschaften</strong> wurden verboten.</li>
+        <li>Eine <strong>Zentraluntersuchungskommission in Mainz</strong> spürte „demagogische Umtriebe“ auf. Bei dieser „Demagogenverfolgung“ wurden Hunderte verhört und eingesperrt, etwa der Turnvater Friedrich Ludwig Jahn.</li>
+      </ul>
+      <figure class="np-fig">
+        <img src="../assets/img/denkerclub.webp" width="960" height="584" alt="Karikatur „Der Denker-Club“: Männer mit Maulkörben sitzen um einen Tisch" loading="lazy">
+        <figcaption><b>Abb. 1</b> „Der Denker-Club“, Karikatur um 1820. An der Wand steht die Regel: Nicht zu laut reden und nicht zu viel denken.</figcaption>
+      </figure>
+      <p>Die Beschlüsse galten zunächst auf Zeit, wurden aber immer wieder verlängert. Erst im März 1848 hob der Bundestag sie auf.</p>
+    </div>
+  </article>
+
+  <article class="np-article" id="h-ideen">
+    <p class="np-kicker">3 · Die Gegenkräfte</p>
+    <h3>Liberale, Demokraten, Nationalbewegung</h3>
+    <div class="np-body np-body--wide">
+      <div class="principles">
+        <div><h4>Liberalismus</h4><p>Freiheit des Einzelnen gegenüber dem Staat: eine <strong>Verfassung</strong>, Grundrechte, Pressefreiheit, ein gewähltes Parlament, freie Wirtschaft. Getragen vor allem vom gebildeten und wohlhabenden <strong>Bürgertum</strong>. Viele Liberale wollten die Monarchie behalten, aber an eine Verfassung binden.</p></div>
+        <div><h4>Demokraten</h4><p>Gingen weiter: <strong>Volkssouveränität</strong> – alle Macht geht vom Volk aus –, gleiches Wahlrecht für alle Männer, oft eine <strong>Republik</strong>. Radikale wie Georg Büchner stellten auch die soziale Frage.</p></div>
+        <div><h4>Nationalbewegung</h4><p>Statt 39 Einzelstaaten ein <strong>deutscher Nationalstaat</strong>. Seit den Befreiungskriegen gegen Napoleon verbreitet, vor allem unter Studenten, Turnern und Sängern. Symbol: die Farben <strong>Schwarz-Rot-Gold</strong>.</p></div>
+      </div>
+      <p class="np-note">Einheit und Freiheit gehörten für die meisten zusammen – genau das wollte Metternich verhindern.</p>
+    </div>
+  </article>
+
+  <article class="np-article" id="h-hambach">
+    <p class="np-kicker">4 · Hambacher Fest</p>
+    <h3>Ein Fest wird zur Demonstration</h3>
+    <div class="np-body">
+      <p class="lead">Die <strong>Julirevolution 1830</strong> in Paris ermutigte die Opposition in ganz Europa. In Sachsen, Kurhessen, Braunschweig und Hannover erzwangen Unruhen neue Verfassungen. Tausende Polen flohen nach ihrem gescheiterten Aufstand durch Deutschland und wurden als Freiheitskämpfer gefeiert.</p>
+      <p>Am <strong>27. Mai 1832</strong> zogen 20.000 bis 30.000 Menschen – Handwerker, Bauern, Studenten, Bürger, auch Frauen – zur Ruine des <strong>Hambacher Schlosses</strong> in der bayerischen Pfalz. Eingeladen hatten die Journalisten <strong>Philipp Jakob Siebenpfeiffer</strong> und <strong>Johann August Wirth</strong>, die für Pressefreiheit kämpften. Die Redner forderten ein freies, geeintes Deutschland und ein vereintes, republikanisches Europa.</p>
+      <figure class="np-fig">
+        <img src="../assets/img/vm-hambach.webp" width="1600" height="1188" alt="Kolorierter Stich: Festzug zum Hambacher Schloss" loading="lazy">
+        <figcaption><b>Abb. 2</b> Der Zug zum Hambacher Schloss, 27. Mai 1832. Vorne wehen die Fahnen in Schwarz-Rot-Gold.</figcaption>
+      </figure>
+      <p>Die Antwort kam schnell. Mit den <strong>„Sechs Artikeln“</strong> und den <strong>„Zehn Artikeln“</strong> (Juni/Juli 1832) verbot der Bundestag politische Vereine, Volksversammlungen und das Tragen der schwarz-rot-goldenen Abzeichen. Siebenpfeiffer und Wirth kamen ins Gefängnis. Als 1833 Studenten in Frankfurt die Hauptwache stürmten, um eine Revolution auszulösen (<strong>Frankfurter Wachensturm</strong>), scheiterten sie nach wenigen Stunden. Die Verfolgung wurde noch schärfer.</p>
+    </div>
+  </article>
+
+  <article class="np-article" id="h-literatur">
+    <p class="np-kicker">5 · Biedermeier &amp; Vormärz-Literatur</p>
+    <h3>Gemütlichkeit und spitze Federn</h3>
+    <div class="np-body">
+      <p class="lead">Viele Bürger zogen sich ins Private zurück: Familie, Hausmusik, Lesezirkel, Spaziergänge. Die Wohnungen wurden behaglich, es entstanden schlichte, bequeme Möbel. Malern wie <strong>Carl Spitzweg</strong> gelang es, diese Welt liebevoll und zugleich ein wenig spöttisch zu zeigen.</p>
+      <p>Andere griffen zur Feder. Die Dichter des <strong>„Jungen Deutschland“</strong> wurden 1835 vom Bundestag verboten – ihre Bücher durften nicht mehr erscheinen. <strong>Heinrich Heine</strong> lebte deshalb ab 1831 in Paris und verspottete die deutschen Zustände, etwa in „Deutschland. Ein Wintermärchen“ (1844).</p>
+      <figure class="np-fig np-fig--narrow">
+        <img src="../assets/img/vm-heine.webp" width="640" height="800" alt="Gemälde: Porträt des jungen Heinrich Heine" loading="lazy">
+        <figcaption><b>Abb. 3</b> Heinrich Heine. Gemälde von Moritz Daniel Oppenheim, 1831.</figcaption>
+      </figure>
+      <p><strong>Georg Büchner</strong> rief 1834 mit dem <strong>„Hessischen Landboten“</strong> die Bauern zum Aufstand gegen die Fürsten auf und musste fliehen. <strong>August Heinrich Hoffmann von Fallersleben</strong> schrieb 1841 auf Helgoland das <strong>„Lied der Deutschen“</strong> – „Einigkeit und Recht und Freiheit“. Wegen seiner politischen Gedichte verlor er seine Professur in Breslau.</p>
+      <p>1837 hob König Ernst August von Hannover die Verfassung auf. Sieben Göttinger Professoren protestierten, darunter die <strong>Brüder Grimm</strong>. Alle sieben wurden entlassen, drei des Landes verwiesen. Spenden aus ganz Deutschland unterstützten die <strong>„Göttinger Sieben“</strong> – ein Zeichen, wie viele Menschen inzwischen auf Seiten der Liberalen standen.</p>
+    </div>
+  </article>
+
+  <article class="np-article" id="h-industrie">
+    <p class="np-kicker">6 · Die Industrialisierung</p>
+    <h3>Warum Deutschland spät, dann aber schnell startete</h3>
+    <div class="np-body">
+      <p class="lead">In <strong>England</strong> hatte die Industrielle Revolution schon um 1760 begonnen: Dampfmaschine, Spinnmaschine, Kohle und Eisen. Deutschland hinkte hinterher.</p>
+      <p><strong>Bremsen:</strong> viele Kleinstaaten mit eigenen Zöllen, Münzen und Maßen, Zunftregeln für das Handwerk, wenig Kapital, schlechte Straßen. <strong>Antriebe:</strong> Bauernbefreiung und Gewerbefreiheit (in Preußen ab 1807/1810) machten Arbeitskräfte frei, die Bevölkerung wuchs stark, und mit dem <strong>Deutschen Zollverein</strong> (1834) entstand ein großer gemeinsamer Markt – unter Preußens Führung, ohne Österreich.</p>
+      <figure class="np-fig">
+        <img src="../assets/img/vm-dampfwagen.webp" width="1600" height="982" alt="Stich: Erste Fahrt eines Dampfzugs auf der Leipzig-Dresdner Eisenbahn 1837" loading="lazy">
+        <figcaption><b>Abb. 4</b> Erste Fahrt auf der Leipzig-Dresdner Eisenbahn, 1837. Die Strecke war 1839 auf 115 Kilometern fertig – die erste deutsche Fernbahn.</figcaption>
+      </figure>
+      <p>Zum <strong>Motor</strong> wurde die <strong>Eisenbahn</strong>. Nach der ersten Fahrt der „Adler“ von Nürnberg nach Fürth (1835) wuchs das Netz rasant: rund 470 km um 1840, rund 5.900 km um 1850. Die Bahn brauchte Kohle, Eisen und Stahl, Lokomotiven und Waggons. So wuchsen <strong>Bergbau, Hüttenwesen und Maschinenbau</strong> gemeinsam – im <strong>Ruhrgebiet</strong>, an der Saar, in Schlesien und Sachsen. Firmen wie <strong>Borsig</strong> (Berlin) oder <strong>Krupp</strong> (Essen) wurden zu Großbetrieben.</p>
+      <figure class="np-fig np-fig--narrow">
+        <img src="../assets/img/vm-aktie.webp" width="500" height="496" alt="Aktie der Leipzig-Dresdner Eisenbahn-Compagnie über 100 Taler" loading="lazy">
+        <figcaption><b>Abb. 5</b> Aktie der Leipzig-Dresdner Eisenbahn-Compagnie über 100 Taler. Bürger finanzierten die Bahnen mit ihrem Geld.</figcaption>
+      </figure>
+      <p>Der Volkswirt <strong>Friedrich List</strong> warb früh für Zollverein und Eisenbahnnetz. Beides, so meinte er, gehöre zusammen wie „siamesische Zwillinge“ – und werde Deutschland auch politisch einen.</p>
+    </div>
+  </article>
+
+  <article class="np-article" id="h-sozial">
+    <p class="np-kicker">7 · Die soziale Frage</p>
+    <h3>Massenarmut – und vier Antworten</h3>
+    <div class="np-body">
+      <p class="lead">Die Bevölkerung in Deutschland wuchs zwischen 1800 und 1850 von rund 23 auf rund 35 Millionen Menschen. Arbeit gab es nicht genug. Diese Massenarmut nennt man <strong>Pauperismus</strong> (lateinisch <i>pauper</i> = arm).</p>
+      <p>Besonders hart traf es die <strong>Heimweber</strong> in Schlesien. Maschinengarn und billige Stoffe aus England drückten die Preise, die Verleger zahlten immer weniger. Im Juni <strong>1844</strong> zogen Weber in Peterswaldau und Langenbielau vor die Häuser der Fabrikanten und zerstörten sie. Preußisches Militär schoss in die Menge, elf Menschen starben. Der <strong>Weberaufstand</strong> schreckte das ganze Land auf.</p>
+      <figure class="np-fig">
+        <img src="../assets/img/vm-kollwitz-weberzug.webp" width="1600" height="1234" alt="Radierung: Ein Zug erschöpfter, wütender Weber und Weberinnen, eine Frau trägt ein schlafendes Kind auf dem Rücken" loading="lazy">
+        <figcaption><b>Abb. 6</b> Käthe Kollwitz, „Weberzug“ aus dem Zyklus „Ein Weberaufstand“ (1893–97). Kollwitz erinnert 50 Jahre später an 1844.</figcaption>
+      </figure>
+      <p>In den Fabriken arbeiteten Männer, Frauen und Kinder oft 12 bis 16 Stunden am Tag, ohne Schutz bei Krankheit oder Unfall. Wer Arbeit hatte, konnte trotzdem arm sein. Aus den Fabrikarbeitern entstand eine neue Schicht: das <strong>Proletariat</strong>.</p>
+      <dl class="interests">
+        <dt>Kirchen</dt><dd>Der evangelische Pfarrer <strong>Johann Hinrich Wichern</strong> gründete 1833 in Hamburg das „Rauhe Haus“ für verwahrloste Kinder; daraus wurde die Innere Mission. Der katholische Priester <strong>Adolph Kolping</strong> gründete ab 1846/49 Gesellenvereine für junge Handwerker.</dd>
+        <dt>Unternehmer</dt><dd>Einige sorgten selbst vor: <strong>Alfred Krupp</strong> richtete 1836 eine Kranken- und Sterbekasse für seine Arbeiter ein, später Werkswohnungen.</dd>
+        <dt>Staat</dt><dd>Preußen verbot 1839 im <strong>„Regulativ“</strong> die Fabrikarbeit von Kindern unter 9 Jahren und begrenzte die Arbeit unter 16-Jähriger auf 10 Stunden – vor allem, weil das Militär zu wenig gesunde Rekruten fand.</dd>
+        <dt>Sozialisten</dt><dd><strong>Karl Marx</strong> und <strong>Friedrich Engels</strong> forderten im „Manifest der Kommunistischen Partei“ (Februar 1848) eine Revolution der Arbeiter und gemeinsames Eigentum an Fabriken.</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="np-article" id="h-chronik">
+    <p class="np-kicker">8 · Chronik</p>
+    <h3>Vom Wiener Kongress zur Märzrevolution</h3>
+    <ol class="chronik">
+      <li class="chronik-item">
+        <figure><img src="../assets/img/wartburgfest.webp" width="1280" height="967" alt="Stich: Studenten ziehen zur Wartburg" loading="lazy"></figure>
+        <div><p class="chronik-year">1817/19</p><h4>Wartburgfest und Karlsbader Beschlüsse</h4><p>Die Burschenschaften fordern Einheit und Freiheit. Nach dem Mord an Kotzebue antwortet der Bund mit Zensur und Verfolgung.</p></div>
+      </li>
+      <li class="chronik-item">
+        <figure><img src="../assets/img/vm-delacroix.webp" width="1600" height="1267" alt="Gemälde: Die Freiheit führt das Volk" loading="lazy"></figure>
+        <div><p class="chronik-year">1830</p><h4>Julirevolution</h4><p>In Paris wird der König gestürzt. Unruhen in mehreren deutschen Staaten bringen neue Verfassungen.</p></div>
+      </li>
+      <li class="chronik-item">
+        <figure><img src="../assets/img/hambacher-fest.webp" width="500" height="344" alt="Stich: Menschenmenge vor dem Hambacher Schloss" loading="lazy"></figure>
+        <div><p class="chronik-year">1832</p><h4>Hambacher Fest</h4><p>Bis zu 30.000 Menschen fordern ein freies und einiges Deutschland. Der Bund verbietet Vereine und Versammlungen.</p></div>
+      </li>
+      <li class="chronik-item">
+        <figure><img src="../assets/img/karte-zollverein.webp" width="1600" height="1178" alt="Historische Karte des Deutschen Zollvereins" loading="lazy"></figure>
+        <div><p class="chronik-year">1834/35</p><h4>Zollverein und erste Eisenbahn</h4><p>18 Staaten bilden einen gemeinsamen Markt. Am 7. Dezember 1835 fährt die „Adler“ von Nürnberg nach Fürth.</p></div>
+      </li>
+      <li class="chronik-item">
+        <figure><img src="../assets/img/vm-goettinger-sieben.webp" width="1048" height="1400" alt="Lithografie: Die Göttinger Sieben" loading="lazy"></figure>
+        <div><p class="chronik-year">1837</p><h4>Göttinger Sieben</h4><p>Sieben Professoren protestieren gegen den Verfassungsbruch in Hannover und werden entlassen.</p></div>
+      </li>
+      <li class="chronik-item">
+        <figure><img src="../assets/img/vm-weber.webp" width="1600" height="1193" alt="Gemälde: Die schlesischen Weber" loading="lazy"></figure>
+        <div><p class="chronik-year">1844</p><h4>Weberaufstand</h4><p>Hungernde Weber in Schlesien erheben sich. Das Militär schlägt den Aufstand nieder.</p></div>
+      </li>
+      <li class="chronik-item chronik-item--text">
+        <div><p class="chronik-year">1846/47</p><h4>Hungerkrise</h4><p>Kartoffelfäule und Missernten: Die Preise für Brot und Kartoffeln steigen stark, es kommt zu Hungerunruhen.</p></div>
+      </li>
+      <li class="chronik-item chronik-item--text">
+        <div><p class="chronik-year">1848</p><h4>Februar und März</h4><p>Revolution in Paris (Februar), dann in Wien, Berlin und vielen deutschen Staaten (März). Metternich flieht nach England.</p></div>
+      </li>
+    </ol>
+  </article>
+</section>
+
+<!-- Quiz -->
+<section id="quiz" class="newspaper newspaper--quiz">
+  <header class="np-head">
+    <div class="np-meta"><span>Preisfrage</span><span>Zum Ankreuzen</span></div>
+    <h2 class="np-title">Hast du aufgepasst?</h2>
+    <p class="np-deck">Fünf Fragen. Tippe die richtige Antwort an.</p>
+  </header>
+  <ol class="quiz" data-lob="die Zensur hätte dich verboten!">
+    <li class="quiz-q">
+      <p>Was beschlossen die Karlsbader Beschlüsse 1819?</p>
+      <div class="quiz-a"><button type="button">Einen deutschen Nationalstaat</button><button type="button" data-correct>Zensur und Überwachung der Universitäten</button><button type="button">Den Bau der ersten Eisenbahn</button></div>
+    </li>
+    <li class="quiz-q">
+      <p>Welche Farben trugen die Menschen 1832 auf dem Hambacher Fest?</p>
+      <div class="quiz-a"><button type="button">Schwarz-Weiß-Rot</button><button type="button">Blau-Weiß-Rot</button><button type="button" data-correct>Schwarz-Rot-Gold</button></div>
+    </li>
+    <li class="quiz-q">
+      <p>Wer gehörte zu den „Göttinger Sieben“?</p>
+      <div class="quiz-a"><button type="button" data-correct>Die Brüder Grimm</button><button type="button">Karl Marx und Friedrich Engels</button><button type="button">Metternich und Hardenberg</button></div>
+    </li>
+    <li class="quiz-q">
+      <p>Welcher Staat gehörte 1834 nicht zum Deutschen Zollverein?</p>
+      <div class="quiz-a"><button type="button">Preußen</button><button type="button" data-correct>Österreich</button><button type="button">Bayern</button></div>
+    </li>
+    <li class="quiz-q">
+      <p>Was bedeutet „Pauperismus“?</p>
+      <div class="quiz-a"><button type="button">Begeisterung für Eisenbahnen</button><button type="button">Rückzug ins Private</button><button type="button" data-correct>Massenarmut</button></div>
+    </li>
+  </ol>
+  <p class="quiz-score" aria-live="polite"></p>
+</section>
+
+<!-- Abspann -->
+<section id="abspann" class="desk credits">
+  <div class="imprint paper">
+    <p class="imprint-mast">Die Rheinische Fackel</p>
+    <p class="imprint-label">Impressum</p>
+    <p class="imprint-names">Malte Liebscher</p>
+    <a class="download" href="../downloads/Zusammenfassung-Vormaerz.pdf" download>
+      <span class="download-icon" aria-hidden="true"></span>
+      <span class="download-text">Zusammenfassung herunterladen<small>Sonderdruck · PDF · 1 Seite</small></span>
+    </a>
+    <details class="imprint-sources">
+      <summary>Quellen &amp; Bildnachweise</summary>
+      <p><b>Quellen:</b> Kursbuch Geschichte (Kapitel Vormärz und Industrialisierung), ergänzt durch eigene Recherche. Alle Texte in eigenen Worten.</p>
+      <p><b>Bilder:</b> Wikimedia Commons, gemeinfrei bzw. CC0 – u. a. K. E. Biermann, E. Delacroix, C. Spitzweg, C. Rohde, J. Kriehuber, C. W. Hübner, K. Kollwitz (Statens Museum for Kunst), M. D. Oppenheim, H. Vernet, zeitgenössische Drucke und Flugschriften. Vereinfachte Eisenbahnkarte nach „Deutscher Bund.svg“ von ziegelbrenner (CC BY-SA 3.0). Vollständige Nachweise in <code>CREDITS.md</code>.</p>
+    </details>
+  </div>
+</section>
+
 </main>
+
+<script src="../js/vendor/gsap.min.js"></script>
+<script src="../js/vendor/ScrollTrigger.min.js"></script>
+<script src="../js/kurier-engine.js"></script>
+<script src="../js/vormaerz.js"></script>
 </body>
 </html>
