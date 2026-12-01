@@ -40,7 +40,8 @@ Erstellt von Malte Liebscher & Gregor Wolf.
 - Wird von einem Rechner der Autoren über **Tailscale** bereitgestellt (`tailscale serve` im
   Tailnet bzw. `tailscale funnel` öffentlich). Daher: rein statische Dateien, keine Build-Schritte,
   keine externen CDNs (alles liegt im Repo, läuft auch offline).
-- Keine Scans aus dem Lehrbuch übernehmen; Grafiken werden selbst gezeichnet (SVG/CSS).
+- Keine Scans aus dem Lehrbuch übernehmen.
+- **Darf nicht nach „KI-Bildern“ aussehen.** Keine generierten Bilder.
 
 ## Ansätze
 1. **Statisches HTML/CSS/JS + GSAP ScrollTrigger (lokal im Repo)** – gewählt.
@@ -100,6 +101,18 @@ Inhaltliche Stichpunkte je Thema:
 9. **Bilanz in 3 Sätzen** + kurzes **Quiz** (5 Fragen mit sofortiger Auflösung).
 10. **Abspann** – „Erstellt von Malte Liebscher & Gregor Wolf“, Quellen,
     Button „Zusammenfassung herunterladen (PDF)“.
+
+## Bilder und Grafiken
+1. **Echte historische Bilder** aus Wikimedia Commons / Wikipedia (nur gemeinfrei oder freie
+   Lizenz, z. B. CC BY-SA mit Namensnennung im Abspann): Isabeys Gruppenbild des Kongresses,
+   Porträts (u. a. Lawrence: Metternich, Alexander I., Castlereagh; Talleyrand; Hardenberg),
+   die Karikatur von 1815 (M2-Motiv), ggf. freie historische Karten.
+   Einheitlich bearbeitet: Farbabstimmung Gold/Bordeaux, Papierstruktur, weiche Ränder,
+   Porträts als Medaillons. Lokal im Repo gespeichert, für Web verkleinert.
+2. **Selbst gebaute SVG-Grafiken** für alles Animierte: Waage, Säulen, Flugblätter, Siegel,
+   Wappen-Punkte, vereinfachte Karte des Deutschen Bundes, Struktur-Schaubild.
+   Stil: feine Linien, Kupferstich-Anmutung, reduziert – kein Comic, keine Stock-Icons.
+3. Bildnachweise (Urheber, Lizenz, Quelle) vollständig im Abspann und in einer Datei `CREDITS.md`.
 
 ## Gestaltung
 - Farben: Bordeaux, Gold, Pergament, tiefes Nachtblau als Kontrast.
