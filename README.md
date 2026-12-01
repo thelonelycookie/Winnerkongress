@@ -8,6 +8,12 @@ Von **Malte Liebscher & Gregor Wolf**.
 - **Teil 2 (Hintergründe):** Zeitungsbeilage mit den Zusammenhängen, Chronik 1817–1866 und Quiz.
 - **Abspann:** Impressum und PDF-Zusammenfassung zum Herunterladen.
 
+**Online ansehen:** https://thelonelycookie.github.io/Winnerkongress/
+(Läuft über GitHub Pages direkt aus diesem Repo. Einmalig einschalten: Repo auf GitHub öffnen,
+dann **Settings → Pages → Source: „Deploy from a branch“ → Branch: `claude/youthful-albattani-f4tvvj`,
+Ordner `/ (root)` → Save**. Nach 1–2 Minuten ist die Seite unter dem Link erreichbar und aktualisiert
+sich bei jedem neuen Commit automatisch.)
+
 Die Seite besteht nur aus statischen Dateien. Sie braucht keine Installation und kein Internet,
 weil alle Schriften und Bilder im Projekt liegen.
 
