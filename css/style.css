@@ -309,7 +309,7 @@ b, strong { font-weight: 700; }
 
 /* Karte */
 .map-stack { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.8rem; width: 100%; }
-.atlas { width: min(88vw, 40rem, calc((100svh - 17rem) * 1.2)); }
+.atlas { width: min(88vw, 40rem, calc((100svh - 20rem) * 1.2)); }
 .atlas-img { overflow: hidden; padding: clamp(6px, .9vw, 10px); background: #f5f0e4; box-shadow: var(--shadow-paper); }
 .atlas-img img { width: 100%; height: auto; padding: 0; box-shadow: none; }
 .tracing {
