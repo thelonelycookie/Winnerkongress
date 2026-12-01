@@ -2,7 +2,7 @@
 
 Eine Scrollstory über den **Wiener Kongress 1814/15** und den **Deutschen Bund**, gestaltet
 als Zeitung von 1815 und Archiv, mit Originalbildern, Dokumenten und Karten.
-Von **Malte Liebscher & Gregor Wolf**.
+Von **Malte Liebscher**. Der Kurier zum Wiener Kongress ist gemeinsam mit **Gregor Wolf** entstanden.
 
 - **Teil 1 (Bilder):** Beim Scrollen fliegen Dokumente, Drucke und Karten auf einen Archivtisch und wieder heraus.
 - **Teil 2 (Hintergründe):** Zeitungsbeilage mit den Zusammenhängen, Chronik 1817–1866 und Quiz.
