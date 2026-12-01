@@ -106,7 +106,17 @@
   nav.querySelector('.kl-pfeil--links').addEventListener('click', () => schritt(-1));
   nav.querySelector('.kl-pfeil--rechts').addEventListener('click', () => schritt(1));
   // Klicken/Antippen öffnet den Kurier sofort – auf allen Geräten, auch wenn er nur halb sichtbar ist
-  items.forEach((a) => a.addEventListener('click', () => { gewischt = false; a.classList.add('kl-oeffnet'); }));
+  // Ein Klick genügt: der Kurier gleitet in die Mitte und öffnet sich gleich danach
+  items.forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return; // neuer Tab o. Ä.: Browser machen lassen
+    e.preventDefault();
+    gewischt = false;
+    clearTimeout(ruheTimer);
+    a.classList.add('kl-oeffnet');
+    const weit = Math.abs(a.offsetLeft + a.offsetWidth / 2 - track.clientWidth / 2 - track.scrollLeft) > 4;
+    if (weit) zentrieren(a, true);
+    setTimeout(() => { window.location.href = a.href; }, weit && !reduziert ? 380 : 0);
+  }));
   // Tastatur: Fokus holt den Eintrag in die Mitte (öffnet aber nichts – das macht Enter)
   items.forEach((a) => a.addEventListener('focus', () => {
     if (a.matches(':focus-visible')) { gewischt = false; zentrieren(a, true); }
