@@ -99,15 +99,26 @@
       // passt, wenn Inhalt + Innenabstand der Szene in den Bildschirm passen
       const cs = getComputedStyle(section);
       const fits = inner.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) <= vh() + 1;
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.out', duration: 1 },
-        scrollTrigger: fits
-          ? { trigger: section, start: 'top top', end: '+=' + length, scrub: 0.9, pin: true, anticipatePin: 1 }
-          : { trigger: section, start: 'top 60%', toggleActions: 'play none none none' },
-      });
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1 }, paused: true });
       build(tl, fits);
-      if (!fits) tl.timeScale(Math.max(1, tl.duration() / 3.2));
+      if (fits) bind(section, tl, length);
+      else {
+        ScrollTrigger.create({ trigger: section, start: 'top 60%', animation: tl, toggleActions: 'play none none none' });
+        tl.timeScale(Math.max(1, tl.duration() / 3.2));
+      }
       return tl;
+    }
+    /* Nahtlose Übergänge: Die Szene rastet erst ein, wenn sie oben ankommt (Pin), ihre Animation
+       beginnt aber schon beim Hereinscrollen (APPROACH = Anteil der Bildschirmhöhe). So kommen die
+       Dokumente des nächsten Kapitels bereits, während das vorige noch hinausgleitet. */
+    const APPROACH = 0.85;
+    function bind(section, tl, length) {
+      ScrollTrigger.create({ trigger: section, start: 'top top', end: '+=' + length, pin: true, anticipatePin: 1 });
+      ScrollTrigger.create({
+        trigger: section, start: 'top ' + Math.round(APPROACH * 100) + '%',
+        end: () => '+=' + Math.round((APPROACH + parseFloat(length) / 100) * vh()),
+        animation: tl, scrub: 0.9,
+      });
     }
     // Kapitelkopf erscheint schon beim Hineinscrollen (vor dem Pinnen), nicht erst im gepinnten Ablauf
     const head = (tl, section) => gsap.from($$('.scene-head > *', section), {
@@ -143,8 +154,7 @@
       const docs = stack($('.pile--docs', sec), 56);
       const statement = $('.scene-statement', sec);
       gsap.set(statement, { position: 'absolute', left: 0, right: 0, top: '55%', yPercent: -50, margin: '0 auto' });
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' },
-        scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + (docs.length * 110 + 90) + '%', scrub: 0.9, pin: true, anticipatePin: 1 } });
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, paused: true });
       head(tl, sec);
       docs.forEach((d, i) => {
         const side = i % 2 ? 1 : -1;
@@ -159,6 +169,7 @@
       tl.from(statement, { autoAlpha: 0, y: 30, duration: 0.8 }, end);
       sweep(tl, $$('.mark', statement), end + 0.6);
       tl.to({}, { duration: 0.6 });
+      bind(sec, tl, (docs.length * 110 + 90) + '%');
     })();
 
     /* ---------- II · Kongress ---------- */
@@ -232,7 +243,10 @@
         });
         const t = wide ? 2.2 : 3.6;
         if (!wide) tl.to(cards, { y: (i) => i * step2, duration: 0.6, ease: 'power2.inOut' }, t);
-        tl.add(() => blocA.forEach((c) => c.classList.toggle('is-marked', tl.scrollTrigger ? tl.scrollTrigger.direction > 0 : true)), t)
+        tl.add(() => {
+          const st = tl.scrollTrigger || ScrollTrigger.getAll().find((x) => x.animation === tl);
+          blocA.forEach((c) => c.classList.toggle('is-marked', st ? st.direction > 0 : true));
+        }, t)
           .from(crisis, { autoAlpha: 0, y: 60, rotation: 6, duration: 0.8 }, t + 0.2);
         slam(tl, $('.stamp', crisis), t + 0.9, 8);
         sweep(tl, $$('.mark', crisis), t + 1.3);
@@ -377,6 +391,8 @@
     /* ---------- Ende 1866 ---------- */
     (() => {
       const sec = $('#ende');
+      // bleibt stehen, während sich die Zeitungsbeilage wie ein Papierbogen darüberlegt
+      ScrollTrigger.create({ trigger: sec, start: 'top top', end: '+=100%', pin: true, pinSpacing: false });
       const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 65%', toggleActions: 'play none none reverse' } });
       tl.from($('.finale-print', sec), { autoAlpha: 0, y: 60, rotation: -3, duration: 1, ease: 'power3.out' })
         .from($('.finale-print .tag', sec), { autoAlpha: 0, y: 10, duration: 0.4 }, 0.7)
