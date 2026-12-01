@@ -11,7 +11,20 @@
       "von": 1517,
       "bis": 1555,
       "pfad": "reformation/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Wittenberg, im November 1517",
+        "preis": "Ein Pfennig",
+        "schlagzeile": "Ein Mönch stellt die Kirche in Frage.",
+        "unterzeile": "Martin Luther veröffentlicht 95 Thesen gegen den Ablasshandel – und spaltet die Christenheit.",
+        "bild": "assets/img/tb-reformation.webp",
+        "bild_alt": "Gemälde: Porträt Martin Luthers mit schwarzer Mütze und Talar",
+        "bildunterschrift": "Martin Luther. Gemälde von Lucas Cranach d. Ä., 1528.",
+        "spalten": [
+          "Für Geld sollen Sünden vergeben werden: Gegen diesen Ablasshandel schreibt der Theologe Martin Luther seine Thesen. Dank des Buchdrucks lesen sie bald Tausende.",
+          "Aus dem Streit wird eine Bewegung. Fürsten, Städte und Bauern stellen sich gegen Papst und Kaiser – bis zum Augsburger Religionsfrieden 1555."
+        ]
+      }
     },
     {
       "id": "dreissigjaehriger-krieg",
@@ -23,7 +36,20 @@
       "von": 1618,
       "bis": 1648,
       "pfad": "dreissigjaehriger-krieg/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Prag, den 23. May 1618",
+        "preis": "Zwei Kreuzer",
+        "schlagzeile": "Dreißig Jahre Krieg.",
+        "unterzeile": "Ein Fenstersturz in Prag entfacht einen Krieg, der halb Europa erfasst und Deutschland verwüstet.",
+        "bild": "assets/img/tb-dreissigjaehriger-krieg.webp",
+        "bild_alt": "Radierung: Soldaten werden an einem großen Baum gehängt, darunter Zuschauer",
+        "bildunterschrift": "„Der Galgenbaum“ aus „Die großen Schrecken des Krieges“. Jacques Callot, 1633.",
+        "spalten": [
+          "Was als Streit zwischen katholischen und evangelischen Fürsten beginnt, wird ein Machtkampf der Großmächte. Söldnerheere ziehen plündernd durchs Land.",
+          "Ganze Landstriche verlieren ein Drittel ihrer Menschen. Erst der Westfälische Frieden von 1648 ordnet das Reich neu."
+        ]
+      }
     },
     {
       "id": "absolutismus",
@@ -35,7 +61,20 @@
       "von": 1648,
       "bis": 1740,
       "pfad": "absolutismus/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Versailles, anno 1701",
+        "preis": "Ein Sou",
+        "schlagzeile": "Der Staat bin ich.",
+        "unterzeile": "Ein König regiert allein – ohne Parlament, ohne Widerspruch, von Gottes Gnaden.",
+        "bild": "assets/img/tb-absolutismus.webp",
+        "bild_alt": "Gemälde: König Ludwig XIV. im Krönungsmantel mit Hermelin und Zepter",
+        "bildunterschrift": "Ludwig XIV., König von Frankreich. Gemälde von Hyacinthe Rigaud, 1701.",
+        "spalten": [
+          "Der „Sonnenkönig“ Ludwig XIV. macht Versailles zur Bühne seiner Macht. Adel, Heer und Beamte gehorchen nur ihm.",
+          "Fürsten in ganz Europa eifern ihm nach – mit Schlössern, stehenden Heeren und einer Wirtschaft im Dienst des Staates."
+        ]
+      }
     },
     {
       "id": "aufklaerung",
@@ -47,7 +86,20 @@
       "von": 1740,
       "bis": 1789,
       "pfad": "aufklaerung/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Berlin, im December 1784",
+        "preis": "Zwei Groschen",
+        "schlagzeile": "Habe Mut, dich deines Verstandes zu bedienen!",
+        "unterzeile": "Die Aufklärer setzen auf Vernunft statt Gehorsam. Selbst ein König nennt sich „erster Diener des Staates“.",
+        "bild": "assets/img/tb-aufklaerung.webp",
+        "bild_alt": "Gemälde: Friedrich der Große spielt in einem festlichen Saal Flöte vor Gästen",
+        "bildunterschrift": "Flötenkonzert Friedrichs des Großen in Sanssouci. Gemälde von Adolph Menzel, 1852.",
+        "spalten": [
+          "Immanuel Kant fragt: Was ist Aufklärung? Seine Antwort: der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit.",
+          "In Preußen regiert Friedrich II. als aufgeklärter Herrscher – mit Religionsfreiheit und Reformen, aber ohne Mitsprache des Volkes."
+        ]
+      }
     },
     {
       "id": "amerikanische-revolution",
@@ -59,7 +111,20 @@
       "von": 1776,
       "bis": 1789,
       "pfad": "amerikanische-revolution/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Philadelphia, July 4, 1776",
+        "preis": "One Penny",
+        "schlagzeile": "Alle Menschen sind gleich geschaffen.",
+        "unterzeile": "Dreizehn Kolonien sagen sich von England los und gründen die Vereinigten Staaten.",
+        "bild": "assets/img/tb-amerikanische-revolution.webp",
+        "bild_alt": "Gemälde: Abgeordnete überreichen in einem Saal die Unabhängigkeitserklärung",
+        "bildunterschrift": "Die Unabhängigkeitserklärung. Gemälde von John Trumbull, 1819.",
+        "spalten": [
+          "„Keine Steuern ohne Vertretung!“ – aus dem Streit um Abgaben wird ein Krieg gegen das Mutterland.",
+          "Die Unabhängigkeitserklärung verspricht Leben, Freiheit und das Streben nach Glück. 1787 folgt die erste moderne Verfassung."
+        ]
+      }
     },
     {
       "id": "franzoesische-revolution",
@@ -71,7 +136,20 @@
       "von": 1789,
       "bis": 1799,
       "pfad": "franzoesische-revolution/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Paris, le 14 juillet 1789",
+        "preis": "Un Sou",
+        "schlagzeile": "Die Bastille ist gefallen!",
+        "unterzeile": "Das Volk von Paris stürmt das Staatsgefängnis. Freiheit, Gleichheit, Brüderlichkeit!",
+        "bild": "assets/img/tb-franzoesische-revolution.webp",
+        "bild_alt": "Gemälde: Rauch über der Festung Bastille, Menschenmengen stürmen sie",
+        "bildunterschrift": "Die Erstürmung der Bastille am 14. Juli 1789. Zeitgenössisches Gemälde.",
+        "spalten": [
+          "Der Staat ist pleite, das Brot teuer. Die Vertreter des dritten Standes erklären sich zur Nationalversammlung.",
+          "Bald gelten die Menschen- und Bürgerrechte, der König verliert erst die Macht und dann den Kopf."
+        ]
+      }
     },
     {
       "id": "napoleon",
@@ -83,7 +161,20 @@
       "von": 1799,
       "bis": 1815,
       "pfad": "napoleon/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Paris, le 2 décembre 1804",
+        "preis": "Deux Sous",
+        "schlagzeile": "Der Kaiser der Franzosen.",
+        "unterzeile": "Ein General krönt sich selbst und erobert Europa – und das Alte Reich geht unter.",
+        "bild": "assets/img/tb-napoleon.webp",
+        "bild_alt": "Gemälde: Napoleon auf einem sich aufbäumenden Schimmel in den Alpen",
+        "bildunterschrift": "Bonaparte überquert den Großen Sankt Bernhard. Gemälde von Jacques-Louis David, 1801.",
+        "spalten": [
+          "Napoleon Bonaparte beendet die Revolution und bringt ihre Gesetze in halb Europa – den Code civil.",
+          "1806 legt Kaiser Franz II. die deutsche Kaiserkrone nieder. Erst die Völkerschlacht bei Leipzig 1813 bricht Napoleons Macht."
+        ]
+      }
     },
     {
       "id": "wiener-kongress",
@@ -123,7 +214,20 @@
       "von": 1848,
       "bis": 1849,
       "pfad": "revolution-1848/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Frankfurt am Main, den 18. Mai 1848",
+        "preis": "Ein Kreuzer",
+        "schlagzeile": "Das Volk tagt in der Paulskirche.",
+        "unterzeile": "Nach den Barrikadenkämpfen im März beraten gewählte Abgeordnete über eine Verfassung für ganz Deutschland.",
+        "bild": "assets/img/tb-revolution-1848.webp",
+        "bild_alt": "Lithografie: Die Nationalversammlung tagt in der Paulskirche unter schwarz-rot-goldenen Fahnen",
+        "bildunterschrift": "Die Nationalversammlung in der Frankfurter Paulskirche. Zeitgenössische Lithografie.",
+        "spalten": [
+          "Einheit und Freiheit – diesmal soll es gelingen. Die Abgeordneten schreiben Grundrechte und eine Reichsverfassung.",
+          "Doch der preußische König lehnt 1849 die Kaiserkrone ab. Die Revolution scheitert, ihre Ideen bleiben."
+        ]
+      }
     },
     {
       "id": "kaiserreich",
@@ -135,7 +239,20 @@
       "von": 1871,
       "bis": 1918,
       "pfad": "kaiserreich/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Versailles, den 18. Januar 1871",
+        "preis": "Zehn Pfennig",
+        "schlagzeile": "Ein Reich, ein Kaiser.",
+        "unterzeile": "Nach dem Sieg über Frankreich wird im Spiegelsaal von Versailles das Deutsche Kaiserreich ausgerufen.",
+        "bild": "assets/img/tb-kaiserreich.webp",
+        "bild_alt": "Gemälde: Fürsten und Offiziere jubeln dem neuen Kaiser im Spiegelsaal zu, in der Mitte Bismarck in weißer Uniform",
+        "bildunterschrift": "Die Proklamierung des Deutschen Kaiserreiches. Gemälde von Anton von Werner, 1885.",
+        "spalten": [
+          "Otto von Bismarck einigt Deutschland „von oben“ – durch drei Kriege, nicht durch das Volk.",
+          "Das Reich wird Industriemacht. Doch Militär, Kaiser und Kanzler bestimmen, der Reichstag hat wenig zu sagen."
+        ]
+      }
     },
     {
       "id": "imperialismus",
@@ -147,7 +264,20 @@
       "von": 1884,
       "bis": 1914,
       "pfad": "imperialismus/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Berlin, den 26. Februar 1885",
+        "preis": "Zehn Pfennig",
+        "schlagzeile": "Die Welt wird verteilt.",
+        "unterzeile": "Europas Mächte teilen Afrika und Asien unter sich auf – ohne die Menschen dort zu fragen.",
+        "bild": "assets/img/tb-imperialismus.webp",
+        "bild_alt": "Karikatur: Cecil Rhodes steht als Riese mit einem Fuß in Kairo und einem in Kapstadt über Afrika",
+        "bildunterschrift": "„The Rhodes Colossus“: Cecil Rhodes über Afrika. Karikatur im „Punch“, 1892.",
+        "spalten": [
+          "Auf der Berliner Kongokonferenz legen die Großmächte Regeln für die Aufteilung Afrikas fest. Auch Deutschland will einen „Platz an der Sonne“.",
+          "Kolonien sollen Rohstoffe, Absatzmärkte und Ansehen bringen. Für die Kolonisierten bedeutet es Gewalt, bis zum Völkermord an Herero und Nama."
+        ]
+      }
     },
     {
       "id": "erster-weltkrieg",
@@ -159,7 +289,20 @@
       "von": 1914,
       "bis": 1918,
       "pfad": "erster-weltkrieg/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "An der Somme, im Juli 1916",
+        "preis": "Feldpostausgabe",
+        "schlagzeile": "Krieg der Gräben.",
+        "unterzeile": "Was als kurzer Feldzug geplant war, wird zum Massensterben an der Front.",
+        "bild": "assets/img/tb-erster-weltkrieg.webp",
+        "bild_alt": "Foto: Britische Soldaten in einem Schützengraben, einer hält Wache",
+        "bildunterschrift": "Britische Soldaten in einem Schützengraben an der Somme, Juli 1916.",
+        "spalten": [
+          "Nach dem Attentat von Sarajevo stehen sich im August 1914 die Großmächte gegenüber. Bald erstarrt die Front in Schützengräben.",
+          "Maschinengewehre, Giftgas und Granaten fordern Millionen Tote. Im November 1918 ist der Krieg verloren – und das Kaiserreich am Ende."
+        ]
+      }
     },
     {
       "id": "weimarer-republik",
@@ -171,7 +314,20 @@
       "von": 1918,
       "bis": 1933,
       "pfad": "weimarer-republik/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Berlin, den 9. November 1918",
+        "preis": "Zwanzig Pfennig",
+        "schlagzeile": "Es lebe die Republik!",
+        "unterzeile": "Der Kaiser dankt ab. Vom Reichstag aus wird die erste deutsche Demokratie ausgerufen.",
+        "bild": "assets/img/tb-weimarer-republik.webp",
+        "bild_alt": "Foto: Philipp Scheidemann spricht von einem Fenster des Reichstags zu einer Menschenmenge",
+        "bildunterschrift": "Philipp Scheidemann ruft am 9. November 1918 die Republik aus. Foto: Erich Greiser.",
+        "spalten": [
+          "Die Weimarer Verfassung bringt das Wahlrecht für Frauen und Grundrechte für alle.",
+          "Doch Versailler Vertrag, Inflation 1923 und Weltwirtschaftskrise 1929 schwächen die Republik. Ihre Feinde werden stärker."
+        ]
+      }
     },
     {
       "id": "nationalsozialismus",
@@ -183,7 +339,20 @@
       "von": 1933,
       "bis": 1945,
       "pfad": "nationalsozialismus/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Berlin, 28. Februar 1933",
+        "preis": "Akte",
+        "schlagzeile": "Der Reichstag brennt.",
+        "unterzeile": "Wenige Wochen nach Hitlers Ernennung zum Reichskanzler werden die Grundrechte außer Kraft gesetzt.",
+        "bild": "assets/img/tb-nationalsozialismus.webp",
+        "bild_alt": "Foto: Das Reichstagsgebäude in Flammen bei Nacht",
+        "bildunterschrift": "Der brennende Reichstag in der Nacht zum 28. Februar 1933.",
+        "spalten": [
+          "Mit der Reichstagsbrandverordnung und dem Ermächtigungsgesetz zerstören die Nationalsozialisten die Demokratie in wenigen Monaten.",
+          "Es folgen Gleichschaltung, Terror und die Verfolgung von Jüdinnen und Juden und allen, die nicht ins Weltbild der NS-Diktatur passen."
+        ]
+      }
     },
     {
       "id": "zweiter-weltkrieg",
@@ -195,7 +364,20 @@
       "von": 1939,
       "bis": 1945,
       "pfad": "zweiter-weltkrieg/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "1939–1945",
+        "preis": "Akte",
+        "schlagzeile": "Vernichtungskrieg und Holocaust.",
+        "unterzeile": "Deutschland überfällt Polen und entfesselt den Zweiten Weltkrieg. Sechs Millionen Jüdinnen und Juden werden ermordet.",
+        "bild": "assets/img/tb-zweiter-weltkrieg.webp",
+        "bild_alt": "Foto: Amerikanische Soldaten verlassen ein Landungsboot und waten an den Strand der Normandie",
+        "bildunterschrift": "Landung der Alliierten in der Normandie, 6. Juni 1944. Foto: Robert F. Sargent.",
+        "spalten": [
+          "Mit dem Überfall auf Polen am 1. September 1939 beginnt der Krieg. 1941 folgt der Angriff auf die Sowjetunion als Vernichtungskrieg.",
+          "In Ghettos und Vernichtungslagern wie Auschwitz ermorden die Nationalsozialisten die europäischen Juden. Am 8. Mai 1945 kapituliert Deutschland."
+        ]
+      }
     },
     {
       "id": "geteiltes-deutschland",
@@ -207,7 +389,20 @@
       "von": 1949,
       "bis": 1990,
       "pfad": "geteiltes-deutschland/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Berlin, im November 1961",
+        "preis": "Ost 10 Pf. · West 20 Pf.",
+        "schlagzeile": "Eine Mauer quer durch Berlin.",
+        "unterzeile": "Zwei deutsche Staaten, zwei Systeme – und seit dem 13. August 1961 eine Grenze aus Beton.",
+        "bild": "assets/img/tb-geteiltes-deutschland.webp",
+        "bild_alt": "Foto: Arbeiter errichten mit einem Kran die Berliner Mauer, Soldaten stehen daneben",
+        "bildunterschrift": "Bau der Berliner Mauer, 20. November 1961.",
+        "spalten": [
+          "1949 entstehen Bundesrepublik und DDR. Der Westen wird Demokratie mit Marktwirtschaft, der Osten Diktatur der SED.",
+          "Weil Millionen aus der DDR fliehen, lässt die SED-Führung die Mauer bauen. Sie wird zum Symbol des Kalten Krieges."
+        ]
+      }
     },
     {
       "id": "mauerfall",
@@ -219,7 +414,20 @@
       "von": 1989,
       "bis": 1990,
       "pfad": "mauerfall/",
-      "status": "baustelle"
+      "status": "baustelle",
+      "titelblatt": {
+        "ort": "Berlin, 10. November 1989",
+        "preis": "Extrablatt",
+        "schlagzeile": "Die Mauer ist offen!",
+        "unterzeile": "Nach Wochen friedlicher Proteste fällt die Grenze. Elf Monate später ist Deutschland wieder vereint.",
+        "bild": "assets/img/tb-mauerfall.webp",
+        "bild_alt": "Foto: Menschen stehen jubelnd auf der Mauer vor dem Brandenburger Tor",
+        "bildunterschrift": "Ost- und Westberliner auf der Mauer am Brandenburger Tor, November 1989.",
+        "spalten": [
+          "„Wir sind das Volk!“ rufen Hunderttausende bei den Montagsdemonstrationen. Am 9. November öffnet die DDR die Grenze.",
+          "Am 3. Oktober 1990 tritt die DDR der Bundesrepublik bei – die deutsche Einheit."
+        ]
+      }
     }
   ]
 }

@@ -56,6 +56,28 @@ Kurier `portrait-metternich`, `wartburgfest`, `kotzebue`, `denkerclub`, `hambach
 Gedicht: Heinrich Heine, „Die schlesischen Weber“ (1844), erste Strophe – gemeinfrei.
 Schriften: Alegreya und Alegreya SC (SIL OFL 1.1, über Fontsource).
 
+## Titelblätter der Kuriere im Bau (`tb-*.webp`)
+Wikimedia Commons; gemeinfrei, sofern nicht anders angegeben.
+
+| Datei | Werk | Urheber / Lizenz |
+|---|---|---|
+| `tb-reformation.webp` | Martin Luther, 1528 | Lucas Cranach d. Ä. · gemeinfrei |
+| `tb-dreissigjaehriger-krieg.webp` | La Pendaison (Les Misères de la guerre), 1633 | Jacques Callot · gemeinfrei |
+| `tb-absolutismus.webp` | Ludwig XIV., 1701 | Hyacinthe Rigaud · gemeinfrei |
+| `tb-aufklaerung.webp` | Flötenkonzert Friedrichs des Großen in Sanssouci, 1852 | Adolph Menzel · gemeinfrei |
+| `tb-amerikanische-revolution.webp` | Declaration of Independence, 1819 | John Trumbull · gemeinfrei |
+| `tb-franzoesische-revolution.webp` | Prise de la Bastille | Jean-Pierre Houël zugeschrieben · gemeinfrei |
+| `tb-napoleon.webp` | Bonaparte franchissant le Grand Saint-Bernard | Jacques-Louis David · gemeinfrei |
+| `tb-revolution-1848.webp` | Nationalversammlung in der Paulskirche, Lithografie 1848 | zeitgenössisch · gemeinfrei |
+| `tb-kaiserreich.webp` | Die Proklamierung des Deutschen Kaiserreiches, 1885 | Anton von Werner · gemeinfrei |
+| `tb-imperialismus.webp` | The Rhodes Colossus („Punch“, 1892) | Edward Linley Sambourne · gemeinfrei |
+| `tb-erster-weltkrieg.webp` | Cheshire Regiment trench, Somme 1916 | John Warwick Brooke (IWM) · gemeinfrei |
+| `tb-weimarer-republik.webp` | Ausrufung der Republik durch Scheidemann, 1918 | Erich Greiser · gemeinfrei |
+| `tb-nationalsozialismus.webp` | Reichstagsbrand, 1933 | unbekannt · gemeinfrei (Commons: „Reichstagsbrand.jpg“) |
+| `tb-zweiter-weltkrieg.webp` | Into the Jaws of Death, 6.6.1944 | Robert F. Sargent (US Coast Guard) · gemeinfrei |
+| `tb-geteiltes-deutschland.webp` | Berlin Wall, 20.11.1961 | US National Archives · gemeinfrei |
+| `tb-mauerfall.webp` | West and East Germans at the Brandenburg Gate in 1989 | unbekannt, Reproduktion Lear 21 · CC BY-SA 3.0 |
+
 ## Schriften (SIL Open Font License 1.1, über Fontsource)
 UnifrakturMaguntia · Bodoni Moda · Old Standard TT · Courier Prime · Barlow Condensed (Baustellen-Schilder und Leiste)
 

@@ -77,3 +77,29 @@
 @media (prefers-reduced-motion: reduce) {
   .bs-lampe { animation: none; }
 }
+
+/* =====================================================================
+   Titelblatt über der Baustelle – im Stil des jeweiligen Kuriers (css/themen.css)
+   ===================================================================== */
+.tb-hero { padding-top: calc(var(--kl-h, 60px) + 1.5rem); }
+.tb-blatt {
+  --ink: var(--t-ink); --ink-soft: color-mix(in srgb, var(--t-ink) 72%, transparent); --ink-faint: color-mix(in srgb, var(--t-ink) 28%, transparent);
+  color: var(--t-ink); background-color: var(--t-paper);
+  background-image: var(--noise), var(--t-grund);
+  animation: tb-kommt 1.1s cubic-bezier(.2, .8, .2, 1) both;
+}
+.tb-blatt .fp-meta, .tb-blatt .fp-dateline { border-color: var(--t-ink); }
+.tb-blatt .fp-masthead {
+  font-family: var(--t-titel); font-weight: var(--t-gewicht); text-transform: var(--t-gross); letter-spacing: var(--t-sperr);
+  font-size: clamp(1.4rem, 6.4vw, 4.4rem); white-space: normal; text-wrap: balance; color: var(--t-ink);
+}
+.tb-blatt .fp-masthead::before, .tb-blatt .fp-masthead::after { content: var(--t-deko); color: var(--t-akzent); font-size: .45em; vertical-align: .3em; margin: 0 .4em; }
+.tb-blatt .fp-headline { font-family: var(--t-titel); font-weight: var(--t-gewicht); text-transform: var(--t-gross); font-size: clamp(2.2rem, 8.4vw, 5.6rem); line-height: .98; text-wrap: balance; }
+.tb-blatt .fp-figure { border-color: var(--t-ink); }
+.tb-blatt .fp-figure img { mix-blend-mode: normal; max-height: min(62svh, 640px); width: auto; margin: 0 auto; }
+.tb-blatt .dropcap { color: var(--t-akzent); font-family: var(--t-titel); }
+.tb-blatt .fp-columns { column-rule-color: var(--ink-faint); }
+[data-stil="napoleon"] .tb-blatt { box-shadow: inset 0 0 0 3px #d4af37, inset 0 0 0 7px #0f3b2e, inset 0 0 0 8px rgba(212, 175, 55, .6), var(--shadow-paper); }
+[data-stil="zweiter-weltkrieg"] .tb-blatt .fp-figure img, [data-stil="nationalsozialismus"] .tb-blatt .fp-figure img { filter: grayscale(1); }
+@keyframes tb-kommt { from { opacity: 0; transform: translateY(40px) rotate(-2deg); } to { opacity: 1; transform: rotate(-.5deg); } }
+@media (prefers-reduced-motion: reduce) { .tb-blatt { animation: none; } }
