@@ -4,24 +4,60 @@ window.KURIERE = [
     "id": "reformation",
     "jahr": "1517",
     "zeitung": "Wittenberger Flugblatt",
-    "thema": "Reformation & Dreißigjähriger Krieg",
+    "thema": "Die Reformation",
     "kurz": "Reformation",
-    "zeitraum": "1517–1648",
+    "zeitraum": "1517–1555",
     "von": 1517,
-    "bis": 1648,
+    "bis": 1555,
     "pfad": "reformation/",
+    "status": "baustelle"
+  },
+  {
+    "id": "dreissigjaehriger-krieg",
+    "jahr": "1618",
+    "zeitung": "Relation aller Fürnemmen Historien",
+    "thema": "Der Dreißigjährige Krieg",
+    "kurz": "Dreißigjähriger Krieg",
+    "zeitraum": "1618–1648",
+    "von": 1618,
+    "bis": 1648,
+    "pfad": "dreissigjaehriger-krieg/",
     "status": "baustelle"
   },
   {
     "id": "absolutismus",
     "jahr": "1648",
     "zeitung": "Der Hof-Courier",
-    "thema": "Absolutismus & Aufklärung",
+    "thema": "Der Absolutismus",
     "kurz": "Absolutismus",
-    "zeitraum": "1648–1789",
+    "zeitraum": "1648–1740",
     "von": 1648,
-    "bis": 1789,
+    "bis": 1740,
     "pfad": "absolutismus/",
+    "status": "baustelle"
+  },
+  {
+    "id": "aufklaerung",
+    "jahr": "1740",
+    "zeitung": "Berlinische Monatsschrift",
+    "thema": "Aufklärung & Preußen",
+    "kurz": "Aufklärung",
+    "zeitraum": "1740–1789",
+    "von": 1740,
+    "bis": 1789,
+    "pfad": "aufklaerung/",
+    "status": "baustelle"
+  },
+  {
+    "id": "amerikanische-revolution",
+    "jahr": "1776",
+    "zeitung": "The Liberty Gazette",
+    "thema": "Die Amerikanische Revolution",
+    "kurz": "Amerikanische Revolution",
+    "zeitraum": "1776–1789",
+    "von": 1776,
+    "bis": 1789,
+    "pfad": "amerikanische-revolution/",
     "status": "baustelle"
   },
   {
@@ -63,10 +99,22 @@ window.KURIERE = [
     "karte_titel": "Europa nach dem Wiener Kongress, 1815"
   },
   {
+    "id": "vormaerz",
+    "jahr": "1830",
+    "zeitung": "Die Rheinische Fackel",
+    "thema": "Vormärz & Industrialisierung",
+    "kurz": "Vormärz",
+    "zeitraum": "1830–1848",
+    "von": 1830,
+    "bis": 1848,
+    "pfad": "vormaerz/",
+    "status": "baustelle"
+  },
+  {
     "id": "revolution-1848",
     "jahr": "1848",
     "zeitung": "Die Freie Presse",
-    "thema": "Revolution 1848/49",
+    "thema": "Die Revolution 1848/49",
     "kurz": "Revolution 1848/49",
     "zeitraum": "1848–1849",
     "von": 1848,
@@ -84,6 +132,18 @@ window.KURIERE = [
     "von": 1871,
     "bis": 1918,
     "pfad": "kaiserreich/",
+    "status": "baustelle"
+  },
+  {
+    "id": "imperialismus",
+    "jahr": "1884",
+    "zeitung": "Weltpolitik-Anzeiger",
+    "thema": "Der Imperialismus",
+    "kurz": "Imperialismus",
+    "zeitraum": "1884–1914",
+    "von": 1884,
+    "bis": 1914,
+    "pfad": "imperialismus/",
     "status": "baustelle"
   },
   {
@@ -123,6 +183,18 @@ window.KURIERE = [
     "status": "baustelle"
   },
   {
+    "id": "zweiter-weltkrieg",
+    "jahr": "1939",
+    "zeitung": "Akte 1939–1945",
+    "thema": "Zweiter Weltkrieg & Holocaust",
+    "kurz": "Zweiter Weltkrieg",
+    "zeitraum": "1939–1945",
+    "von": 1939,
+    "bis": 1945,
+    "pfad": "zweiter-weltkrieg/",
+    "status": "baustelle"
+  },
+  {
     "id": "geteiltes-deutschland",
     "jahr": "1949",
     "zeitung": "Ost & West",
@@ -132,6 +204,18 @@ window.KURIERE = [
     "von": 1949,
     "bis": 1990,
     "pfad": "geteiltes-deutschland/",
+    "status": "baustelle"
+  },
+  {
+    "id": "mauerfall",
+    "jahr": "1989",
+    "zeitung": "Wende-Extrablatt",
+    "thema": "Mauerfall & Deutsche Einheit",
+    "kurz": "Mauerfall & Einheit",
+    "zeitraum": "1989–1990",
+    "von": 1989,
+    "bis": 1990,
+    "pfad": "mauerfall/",
     "status": "baustelle"
   }
 ];

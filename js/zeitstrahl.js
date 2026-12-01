@@ -15,7 +15,8 @@
 
   const punkte = liste.map((k, i) => {
     const istAktuell = k.id === aktuellId;
-    return '<li class="zs-station' + (i % 2 ? ' zs-station--unten' : '') + '">' +
+    // vier Reihen: oben nah, unten nah, oben fern, unten fern – so überlappen sich auch viele Karten nicht
+    return '<li class="zs-station' + (i % 2 ? ' zs-station--unten' : '') + (i % 4 >= 2 ? ' zs-station--fern' : '') + '">' +
       '<a class="zs-item' + (istAktuell ? ' zs-item--aktuell' : '') + '" data-stil="' + esc(k.id) + '" data-von="' + k.von + '" href="' + esc(new URL(k.pfad, basis).href) + '"' +
       (istAktuell ? ' aria-current="page"' : '') + '>' +
       '<span class="zs-punkt" aria-hidden="true"></span>' +
