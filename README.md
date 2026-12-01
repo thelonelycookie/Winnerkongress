@@ -27,17 +27,24 @@ Zeitstrahl sehen sie aus wie fertige Kuriere.
 
 | Kurier | Adresse | Stand |
 |---|---|---|
-| 1517 · Reformation & Dreißigjähriger Krieg | `/reformation/` | Baustelle |
-| 1648 · Absolutismus & Aufklärung | `/absolutismus/` | Baustelle |
+| 1517 · Die Reformation | `/reformation/` | Baustelle |
+| 1618 · Der Dreißigjährige Krieg | `/dreissigjaehriger-krieg/` | Baustelle |
+| 1648 · Der Absolutismus | `/absolutismus/` | Baustelle |
+| 1740 · Aufklärung & Preußen | `/aufklaerung/` | Baustelle |
+| 1776 · Die Amerikanische Revolution | `/amerikanische-revolution/` | Baustelle |
 | 1789 · Die Französische Revolution | `/franzoesische-revolution/` | Baustelle |
 | 1799 · Napoleon & das Ende des Alten Reiches | `/napoleon/` | Baustelle |
-| 1815 · Der Congreß-Bote | `/` | fertig |
-| 1848 · Revolution 1848/49 | `/revolution-1848/` | Baustelle |
+| 1815 · Wiener Kongress & Deutscher Bund | `/` | fertig |
+| 1830 · Vormärz & Industrialisierung | `/vormaerz/` | Baustelle |
+| 1848 · Die Revolution 1848/49 | `/revolution-1848/` | Baustelle |
 | 1871 · Das Kaiserreich | `/kaiserreich/` | Baustelle |
+| 1884 · Der Imperialismus | `/imperialismus/` | Baustelle |
 | 1914 · Der Erste Weltkrieg | `/erster-weltkrieg/` | Baustelle |
 | 1919 · Die Weimarer Republik | `/weimarer-republik/` | Baustelle |
 | 1933 · Der Nationalsozialismus | `/nationalsozialismus/` | Baustelle |
+| 1939 · Zweiter Weltkrieg & Holocaust | `/zweiter-weltkrieg/` | Baustelle |
 | 1949 · Das geteilte Deutschland | `/geteiltes-deutschland/` | Baustelle |
+| 1989 · Mauerfall & Deutsche Einheit | `/mauerfall/` | Baustelle |
 
 **Themen ändern oder ergänzen:** Nur die Datei `kuriere.json` bearbeiten, dann
 

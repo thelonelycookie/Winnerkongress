@@ -134,3 +134,42 @@ body[data-stil]::before { /* Epochen-Tönung über dem Schreibtisch */
 .baustelle .bs-kicker { color: color-mix(in srgb, var(--t-akzent2, #b3a88f) 35%, #b3a88f); }
 /* lange Namen (z. B. NATIONALSOZIALISMUS in Versalien) dürfen getrennt werden */
 .zs-name { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+
+/* ---------- weitere Epochen ---------- */
+/* 1618 – Dreißigjähriger Krieg: dunkles Kriegsbraun, Blutrot, Textura */
+[data-stil="dreissigjaehriger-krieg"] {
+  --t-paper: #e3d6b8; --t-ink: #2a1d12; --t-akzent: #7d1414; --t-akzent2: #4a3622;
+  --t-titel: "Grenze Gotisch", "UnifrakturMaguntia", serif; --t-deko: "✠"; --t-grund: linear-gradient(rgba(90, 40, 20, .25), rgba(30, 20, 10, .3));
+}
+/* 1740 – Aufklärung & Preußen: Preußischblau, Silber, klare Antiqua */
+[data-stil="aufklaerung"] {
+  --t-paper: #f4f1e8; --t-ink: #13294b; --t-akzent: #2b5a9c; --t-akzent2: #8e959e;
+  --t-titel: "Libre Baskerville", Georgia, serif; --t-deko: "☼"; --t-grund: linear-gradient(rgba(43, 90, 156, .2), rgba(43, 90, 156, .08));
+}
+/* 1776 – Amerikanische Revolution: Kolonial-Pergament, Rot und Blau */
+[data-stil="amerikanische-revolution"] {
+  --t-paper: #efe3c6; --t-ink: #1b2a44; --t-akzent: #9b2226; --t-akzent2: #1b2a44;
+  --t-titel: "IM Fell Double Pica", Georgia, serif; --t-gewicht: 400; --t-deko: "✯"; --t-grund: linear-gradient(90deg, rgba(27, 42, 68, .22), rgba(155, 34, 38, .16));
+}
+/* 1830 – Vormärz & Industrialisierung: Ruß, Messing, Kupfer */
+[data-stil="vormaerz"] {
+  --t-paper: #ece4d2; --t-ink: #1e1c1a; --t-akzent: #9c5a2e; --t-akzent2: #b08d3c;
+  --t-titel: "Alegreya", Georgia, serif; --t-gewicht: 800; --t-deko: "⚙"; --t-grund: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(156, 90, 46, .14));
+}
+/* 1884 – Imperialismus: Kartenocker, Kolonialgrün, Kapitalis */
+[data-stil="imperialismus"] {
+  --t-paper: #efe2c2; --t-ink: #2b2a1e; --t-akzent: #7a5a1e; --t-akzent2: #3e5e3a;
+  --t-titel: "Cinzel", Georgia, serif; --t-gewicht: 700; --t-gross: uppercase; --t-sperr: .05em; --t-deko: "◆";
+  --t-grund: linear-gradient(rgba(122, 90, 30, .2), rgba(62, 94, 58, .12));
+}
+/* 1939 – Zweiter Weltkrieg & Holocaust: nüchterne Akte, Schreibmaschine */
+[data-stil="zweiter-weltkrieg"] {
+  --t-paper: #e4e1da; --t-ink: #1c1c1c; --t-akzent: #5c5c5c; --t-akzent2: #1c1c1c;
+  --t-titel: "Special Elite", "Courier Prime", monospace; --t-gewicht: 400; --t-deko: "·"; --t-grund: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35));
+}
+/* 1989 – Mauerfall & Einheit: Aufbruch – kräftiges Gelb, Schwarz, Grotesk */
+[data-stil="mauerfall"] {
+  --t-paper: #f5f1e6; --t-ink: #141414; --t-akzent: #e0a800; --t-akzent2: #c8102e;
+  --t-titel: "Jost", "Futura", sans-serif; --t-gross: uppercase; --t-sperr: .04em; --t-deko: "!";
+  --t-grund: linear-gradient(135deg, rgba(224, 168, 0, .16), transparent 50%, rgba(200, 16, 46, .1));
+}
