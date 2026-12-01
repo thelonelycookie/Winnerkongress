@@ -20,18 +20,24 @@ weil alle Schriften und Bilder im Projekt liegen.
 ## Kuriere für den Geschichtskurs
 
 Die Seite ist der erste von mehreren **Kurieren**, je eine Zeitung pro Thema im Stil ihrer Zeit.
-Oben liegt eine wischbare **Kurier-Leiste**. Noch nicht gebaute Themen sind **Baustellen**
-(„Achtung Baustelle – Helmpflicht!“).
+Oben liegt eine wischbare **Kurier-Leiste** (Karussell: der Kurier in der Mitte ist groß). Wer auf
+der Titelseite weiter nach oben scrollt, findet einen **Zeitstrahl** aller Kuriere mit Karte.
+Noch nicht gebaute Themen sind **Baustellen** („Achtung Baustelle – Helmpflicht!“); in Leiste und
+Zeitstrahl sehen sie aus wie fertige Kuriere.
 
 | Kurier | Adresse | Stand |
 |---|---|---|
-| 1815 · Der Congreß-Bote (Wiener Kongress & Deutscher Bund) | `/` | fertig |
+| 1517 · Reformation & Dreißigjähriger Krieg | `/reformation/` | Baustelle |
+| 1648 · Absolutismus & Aufklärung | `/absolutismus/` | Baustelle |
+| 1789 · Die Französische Revolution | `/franzoesische-revolution/` | Baustelle |
+| 1799 · Napoleon & das Ende des Alten Reiches | `/napoleon/` | Baustelle |
+| 1815 · Der Congreß-Bote | `/` | fertig |
 | 1848 · Revolution 1848/49 | `/revolution-1848/` | Baustelle |
-| 1871 · Kaiserreich | `/kaiserreich/` | Baustelle |
-| 1914 · Erster Weltkrieg | `/erster-weltkrieg/` | Baustelle |
-| 1919 · Weimarer Republik | `/weimarer-republik/` | Baustelle |
-| 1933 · Nationalsozialismus | `/nationalsozialismus/` | Baustelle |
-| 1949 · Geteiltes Deutschland | `/geteiltes-deutschland/` | Baustelle |
+| 1871 · Das Kaiserreich | `/kaiserreich/` | Baustelle |
+| 1914 · Der Erste Weltkrieg | `/erster-weltkrieg/` | Baustelle |
+| 1919 · Die Weimarer Republik | `/weimarer-republik/` | Baustelle |
+| 1933 · Der Nationalsozialismus | `/nationalsozialismus/` | Baustelle |
+| 1949 · Das geteilte Deutschland | `/geteiltes-deutschland/` | Baustelle |
 
 **Themen ändern oder ergänzen:** Nur die Datei `kuriere.json` bearbeiten, dann
 
@@ -83,7 +89,8 @@ tailscale funnel --bg 8000
 | `css/style.css` | Gestaltung |
 | `js/main.js` | Scroll-Animationen (GSAP + ScrollTrigger in `js/vendor/`) |
 | `kuriere.json` | Liste aller Kuriere (einzige Quelle für Leiste und Baustellen) |
-| `js/kurier-leiste.js`, `css/leiste.css` | wischbare Kurier-Leiste oben |
+| `js/kurier-leiste.js`, `css/leiste.css` | Kurier-Leiste oben (Karussell) |
+| `js/zeitstrahl.js`, `css/zeitstrahl.css` | Zeitstrahl über der Titelseite |
 | `css/baustelle.css`, `<thema>/index.html` | Baustellen-Seiten (erzeugt von `tools/build-kuriere.py`) |
 | `assets/img/`, `assets/fonts/` | Bilder und Schriften |
 | `summary/zusammenfassung.html` | Vorlage der PDF-Zusammenfassung |

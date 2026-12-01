@@ -1,75 +1,72 @@
 /* =====================================================================
-   Kurier-Leiste – wischbar, oben fixiert, für alle Kuriere gleich
+   Kurier-Leiste als Karussell – oben fixiert, für alle Kuriere gleich
    ===================================================================== */
 @font-face { font-family: "Barlow Condensed"; src: url(../assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Barlow Condensed"; src: url(../assets/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 
-:root { --kl-h: 46px; }
+:root { --kl-h: 60px; }
 
 .kurier-leiste {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  height: var(--kl-h); display: flex; align-items: center; gap: .6rem;
-  padding: 0 0 0 max(.9rem, env(safe-area-inset-left));
-  background: rgba(16, 14, 12, .86);
+  height: var(--kl-h); display: flex; align-items: stretch;
+  background: rgba(16, 14, 12, .88);
   -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1);
   border-bottom: 1px solid rgba(233, 225, 205, .14);
   box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
   transition: transform .35s cubic-bezier(.2, .7, .2, 1);
-  font-family: "Courier Prime", "Courier New", monospace;
 }
 .kurier-leiste.kl-weg { transform: translateY(-105%); }
 
-.kl-label {
-  flex: none; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: #8f846e;
-  padding-right: .7rem; border-right: 1px solid rgba(233, 225, 205, .18); line-height: 1.9;
-}
-
 .kl-track {
-  flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: .35rem;
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
-  padding: 0 max(.9rem, env(safe-area-inset-right)) 0 .8rem;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 .8rem, #000 calc(100% - 1.6rem), transparent);
-  mask-image: linear-gradient(90deg, transparent 0, #000 .8rem, #000 calc(100% - 1.6rem), transparent);
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: .3rem;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 0 calc(50% - 5.5rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent);
 }
 .kl-track::-webkit-scrollbar { display: none; }
 
 .kl-item {
   position: relative; flex: none; scroll-snap-align: center;
-  display: inline-flex; align-items: baseline; gap: .45rem;
-  height: 32px; padding: 0 .75rem; align-items: center;
-  color: rgba(233, 225, 205, .72); text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 34px; padding: 0 .7rem;
+  color: #e9e1cd; text-decoration: none; white-space: nowrap;
   border: 1px solid transparent; border-radius: 2px;
-  transition: color .2s, background-color .2s, border-color .2s;
+  transform-origin: 50% 50%; will-change: transform, opacity;
+  transition: color .2s, background-color .25s, border-color .25s, box-shadow .25s;
 }
-.kl-item:hover { color: #f3ecda; border-color: rgba(233, 225, 205, .25); }
-.kl-item:focus-visible { outline: 2px solid #e8c46a; outline-offset: 1px; }
-.kl-jahr { font-size: .7rem; letter-spacing: .06em; opacity: .8; }
-.kl-name { font: 600 .95rem/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .02em; }
-.kl-name--zeitung { font: 400 1.05rem/1 "Fraktur", "UnifrakturMaguntia", serif; letter-spacing: 0; }
+.kl-jahr { font: 400 .68rem "Courier Prime", "Courier New", monospace; letter-spacing: .06em; color: #b3a88f; }
+.kl-name { font: 700 .98rem/1 "Bodoni", "Bodoni Moda", Georgia, serif; letter-spacing: -.005em; }
+.kl-name--zeitung { font: 400 1.06rem/1 "Fraktur", "UnifrakturMaguntia", serif; letter-spacing: 0; }
 
-/* aktueller Kurier: wie ein aufgeschlagenes Zeitungsblatt */
+/* Kurier in der Mitte */
+.kl-item.kl-fokus { border-color: rgba(233, 225, 205, .35); }
+/* aufgeschlagener Kurier: wie ein Zeitungsblatt */
 .kl-item[aria-current="page"] {
-  color: #17140f; background: #efe7d4;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 2px 8px rgba(0, 0, 0, .35);
+  color: #17140f; background: #efe7d4; border-color: #efe7d4;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 3px 10px rgba(0, 0, 0, .45);
 }
-.kl-item[aria-current="page"] .kl-jahr { opacity: .7; }
+.kl-item[aria-current="page"] .kl-jahr { color: #a8261d; }
+.kl-item:focus-visible { outline: 2px solid #e8c46a; outline-offset: 2px; }
 
-/* Baustellen: Absperrband-Kante und Helm */
-.kl-item--bau::after {
-  content: ""; position: absolute; left: .55rem; right: .55rem; bottom: 2px; height: 3px; opacity: .8;
-  background: repeating-linear-gradient(-45deg, #f2c300 0 5px, #1b1915 5px 10px);
+/* Pfeile nur mit Maus */
+.kl-pfeil {
+  display: none; flex: none; width: 2.6rem; border: 0; padding: 0; cursor: pointer;
+  background: transparent; color: #b3a88f; font: 400 1.7rem/1 "Bodoni", Georgia, serif;
+  transition: color .2s, background-color .2s;
 }
-.kl-item--bau[aria-current="page"]::after { opacity: 1; }
-.kl-helm { width: 15px; height: 15px; fill: #f2c300; flex: none; }
-.kl-item[aria-current="page"] .kl-helm { fill: #b98a00; }
+.kl-pfeil:hover { color: #f3ecda; background: rgba(233, 225, 205, .06); }
+.kl-pfeil:focus-visible { outline: 2px solid #e8c46a; outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .kl-pfeil { display: block; } }
 
 /* Platz für die Leiste auf den Seiten */
 .hat-kurier-leiste .hero { padding-top: calc(var(--kl-h) + clamp(1rem, 4vw, 3rem)); }
 
-@media (max-width: 600px) {
-  .kl-label { display: none; }
-  .kurier-leiste { padding-left: .4rem; }
-  .kl-item { padding: 0 .6rem; }
+@media (max-width: 759px) {
+  :root { --kl-h: 56px; }
+  .kl-track { padding: 0 calc(50% - 4.6rem); }
+  .kl-item { padding: 0 .55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kurier-leiste, .kl-item { transition: none; }

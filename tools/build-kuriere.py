@@ -12,7 +12,8 @@ daten = json.loads((ROOT / 'kuriere.json').read_text(encoding='utf-8'))
 kuriere = daten['kuriere']
 
 # --- Daten für die Leiste ---
-felder = ('id', 'jahr', 'zeitung', 'thema', 'kurz', 'zeitraum', 'pfad', 'status')
+felder = ('id', 'jahr', 'zeitung', 'thema', 'kurz', 'zeitraum', 'von', 'bis', 'pfad', 'status', 'karte', 'karte_titel')
+assert all(a['von'] <= b['von'] for a, b in zip(kuriere, kuriere[1:])), 'kuriere.json ist nicht chronologisch sortiert'
 schlank = [{f: k[f] for f in felder if f in k} for k in kuriere]
 (ROOT / 'js' / 'kuriere.js').write_text(
     '/* automatisch erzeugt aus kuriere.json – nicht von Hand ändern (python3 tools/build-kuriere.py) */\n'
@@ -47,15 +48,18 @@ VORLAGE = '''<!DOCTYPE html>
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/leiste.css">
 <link rel="stylesheet" href="../css/baustelle.css">
+<link rel="stylesheet" href="../css/zeitstrahl.css">
 </head>
 <body data-kurier="{id}">
 <script src="../js/kuriere.js"></script>
 <script src="../js/kurier-leiste.js"></script>
 <!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
+<section id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl aller Kuriere"></section>
+<script src="../js/zeitstrahl.js"></script>
 <main class="baustelle">
   <div class="bs-band bs-band--oben" aria-hidden="true"><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span></div>
   <div class="bs-buehne">
-    <p class="bs-kicker">Kurier · {jahr}</p>
+    <p class="bs-kicker">Kurier · {zeitraum}</p>
     <div class="bs-schild-gruppe">
       <span class="bs-lampe bs-lampe--links" aria-hidden="true"></span>
       <span class="bs-lampe bs-lampe--rechts" aria-hidden="true"></span>
@@ -63,11 +67,8 @@ VORLAGE = '''<!DOCTYPE html>
         <div class="bs-warn">{warn}<p class="bs-achtung">Achtung</p></div>
         <h1 class="bs-baustelle">Baustelle</h1>
         <div class="bs-trenner" aria-hidden="true"></div>
-        <p class="bs-text">Hier entsteht der Kurier zum Thema</p>
         <p class="bs-thema">{thema}</p>
-        <p class="bs-zeit">{zeitraum}</p>
         <div class="bs-gebot-reihe">{helm}<p class="bs-helmpflicht">Helmpflicht!</p></div>
-        <p class="bs-klein">Betreten der Baustelle verboten · Eltern haften für ihre Kinder</p>
       </article>
       <div class="bs-pfosten" aria-hidden="true"><i></i><i></i></div>
     </div>

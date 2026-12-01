@@ -26,6 +26,7 @@ function serve() {
 const SECTIONS = ['titel', 'vorgeschichte', 'kongress', 'maechte', 'grundsaetze', 'ergebnisse', 'vertraege', 'bund', 'karte',
   'bilanz', 'ende', 'hintergruende', 'quiz', 'abspann'];
 const PDF = 'downloads/Zusammenfassung-Wiener-Kongress.pdf';
+const KURIERE = JSON.parse(fs.readFileSync(path.join(ROOT, 'kuriere.json'), 'utf8')).kuriere;
 
 let failures = 0;
 const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failures++; };
@@ -49,7 +50,14 @@ async function run(browser, base, name, ctxOpts) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) foreign.push(r.url()); });
   await page.goto(base + '/index.html', { waitUntil: 'load' });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(900);
+  // Start auf der Titelseite, der Zeitstrahl liegt darüber
+  const heroTop = await page.evaluate(() => Math.round(document.getElementById('titel').getBoundingClientRect().top));
+  check(Math.abs(heroTop) <= 4, `[${name}] Seite startet auf der Titelseite (Abstand ${heroTop}px)`);
+  check(await page.evaluate(() => window.scrollY > 0), `[${name}] Zeitstrahl liegt über der Titelseite (nach oben scrollbar)`);
+  check(await page.locator('#zeitstrahl a.zs-item').count() === KURIERE.length, `[${name}] Zeitstrahl zeigt alle ${KURIERE.length} Kuriere`);
+  const jahre = await page.locator('#zeitstrahl a.zs-item').evaluateAll((as) => as.map((a) => +a.dataset.von));
+  check(jahre.every((j, i) => i === 0 || j >= jahre[i - 1]), `[${name}] Zeitstrahl ist chronologisch`);
   await scrollThrough(page);
 
   for (const id of SECTIONS) check(await page.locator('#' + id).count() === 1, `[${name}] Abschnitt #${id} vorhanden`);
@@ -63,6 +71,7 @@ async function run(browser, base, name, ctxOpts) {
   const credits = await page.locator('#abspann').innerText();
   check(/Malte Liebscher/.test(credits) && /Gregor Wolf/.test(credits), `[${name}] Abspann nennt Malte Liebscher & Gregor Wolf`);
   check(await page.locator(`#abspann a[href="${PDF}"][download]`).count() === 1, `[${name}] Download-Link zur PDF im Abspann`);
+  check(await page.locator('#abspann details:not([open]) summary').count() === 1, `[${name}] Quellen im Impressum zugeklappt`);
 
   // Quiz
   const qs = page.locator('.quiz-q');
@@ -82,7 +91,7 @@ async function run(browser, base, name, ctxOpts) {
         let n = e; let o = 1;
         while (n && n.nodeType === 1) { o *= parseFloat(getComputedStyle(n).opacity); n = n.parentElement; }
         const r = e.getBoundingClientRect();
-        return o < 0.99 || r.width === 0;
+        return !e.closest('details:not([open])') && (o < 0.99 || r.width === 0);
       }).map((e) => e.tagName + '.' + e.className).slice(0, 8);
     });
     check(hidden.length === 0, `[${name}] reduzierte Bewegung: alles sichtbar ${hidden.join(', ')}`);
@@ -117,6 +126,13 @@ async function run(browser, base, name, ctxOpts) {
       check(foreign.length === 0, `${tag} keine fremden Hosts ${foreign.join(' ')}`);
       const items = page.locator('.kurier-leiste a.kl-item');
       check(await items.count() === kuriere.length, `${tag} Leiste zeigt alle ${kuriere.length} Kuriere`);
+      check(await page.locator('.kurier-leiste .kl-helm, .kurier-leiste .kl-item--bau').count() === 0, `${tag} Baustellen sehen in der Leiste aus wie fertige Kuriere`);
+      const mitte = await page.evaluate(() => {
+        const t = document.querySelector('.kurier-leiste .kl-track'); const a = t.querySelector('[aria-current]');
+        const rt = t.getBoundingClientRect(); const ra = a.getBoundingClientRect();
+        return { d: Math.round((ra.left + ra.width / 2) - (rt.left + rt.width / 2)), fokus: a.classList.contains('kl-fokus') };
+      });
+      check(Math.abs(mitte.d) <= 30 && mitte.fokus, `${tag} aktueller Kurier steht groß in der Mitte (Abstand ${mitte.d}px)`);
       check(await page.locator(`.kurier-leiste a.kl-item[aria-current="page"][data-id="${k.id}"]`).count() === 1, `${tag} aktueller Kurier markiert`);
       const hrefs = await items.evaluateAll((as) => as.map((a) => a.href));
       for (const h of hrefs) {
@@ -129,6 +145,8 @@ async function run(browser, base, name, ctxOpts) {
         const txt = await page.locator('main').innerText();
         check(/Achtung\s+Baustelle/i.test(txt) && /Helmpflicht!/.test(txt), `${tag} Schild „Achtung Baustelle“ und „Helmpflicht!“`);
         check(txt.includes(k.thema), `${tag} Baustelle nennt das Thema „${k.thema}“`);
+        const schild = await page.locator('.bs-schild').innerText();
+        check(!/Hier entsteht|Eltern haften/i.test(schild), `${tag} Schild zeigt nur das Nötigste`);
       }
       await ctx.close();
     }
