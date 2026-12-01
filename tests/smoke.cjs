@@ -97,6 +97,42 @@ async function run(browser, base, name, ctxOpts) {
   await run(browser, base, 'desktop', { viewport: { width: 1440, height: 900 } });
   await run(browser, base, 'iphone', { ...devices['iPhone 13'] });
   await run(browser, base, 'reduced', { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+
+  // Kurier-Gerüst: Leiste auf allen Seiten, Baustellen-Seiten
+  const kuriere = JSON.parse(fs.readFileSync(path.join(ROOT, 'kuriere.json'), 'utf8')).kuriere;
+  check(kuriere.length >= 2, `kuriere.json enthält mehrere Kuriere (${kuriere.length})`);
+  for (const [name, opts] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['iphone', { ...devices['iPhone 13'] }]]) {
+    for (const k of kuriere) {
+      const ctx = await browser.newContext(opts);
+      const page = await ctx.newPage();
+      const errors = []; const foreign = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) foreign.push(r.url()); });
+      const res = await page.goto(base + '/' + k.pfad, { waitUntil: 'load' });
+      await page.waitForTimeout(500);
+      const tag = `[${name} ${k.id}]`;
+      check(res.status() === 200, `${tag} Seite lädt (${res.status()})`);
+      check(errors.length === 0, `${tag} keine Konsolenfehler ${errors.join(' | ')}`);
+      check(foreign.length === 0, `${tag} keine fremden Hosts ${foreign.join(' ')}`);
+      const items = page.locator('.kurier-leiste a.kl-item');
+      check(await items.count() === kuriere.length, `${tag} Leiste zeigt alle ${kuriere.length} Kuriere`);
+      check(await page.locator(`.kurier-leiste a.kl-item[aria-current="page"][data-id="${k.id}"]`).count() === 1, `${tag} aktueller Kurier markiert`);
+      const hrefs = await items.evaluateAll((as) => as.map((a) => a.href));
+      for (const h of hrefs) {
+        const r = await ctx.request.get(h);
+        if (r.status() !== 200) check(false, `${tag} Link ${h} liefert ${r.status()}`);
+      }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(overflow <= 0, `${tag} kein horizontales Scrollen (${overflow}px)`);
+      if (k.status === 'baustelle') {
+        const txt = await page.locator('main').innerText();
+        check(/Achtung\s+Baustelle/i.test(txt) && /Helmpflicht!/.test(txt), `${tag} Schild „Achtung Baustelle“ und „Helmpflicht!“`);
+        check(txt.includes(k.thema), `${tag} Baustelle nennt das Thema „${k.thema}“`);
+      }
+      await ctx.close();
+    }
+  }
   await browser.close();
 
   const pdfPath = path.join(ROOT, PDF);

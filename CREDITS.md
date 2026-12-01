@@ -7,7 +7,7 @@ Für die Website wurden sie zugeschnitten, verkleinert und teils farblich angegl
 | Datei im Projekt | Werk | Urheber | Lizenz | Commons-Datei |
 |---|---|---|---|---|
 | `isabey-kongress.webp` | Der Wiener Kongress 1815, Sitzung der Bevollmächtigten (Stich nach Isabey) | nach Jean-Baptiste Isabey; Rijksmuseum Amsterdam | CC0 | Afgevaardigden op het Congres van Wenen, 1814-1815 … RP-P-OB-87.274 (cropped).jpg |
-| `der-congress-1814.webp` | „Der Congreß“, kolorierter Stich | unbekannt, 1814/15 | gemeinfrei | Der Kongress-1814.jpg |
+| `der-congress-1814.webp` | „Der Congreß“, kolorierter Stich (Originalauflösung 903 × 1207) | unbekannt, 1814/15 | gemeinfrei | Der Kongress-1814.jpg |
 | `gateau-des-rois.webp` | „Le gâteau des Rois, tiré au Congrès de Vienne en 1815“ | anonym, um 1815 | CC0 | Le gâteau des RoisTiré au Congrès de Vienne en 1815. G.27511.jpg |
 | `balance-politique.webp` | „La Balance politique“ | anonym, 1815 | gemeinfrei | La Balance Politique - (estampe) (État avec la lettre) - btv1b69546380.jpg |
 | `acte-final.webp` | Titelblatt „Acte du Congrès de Vienne du 9 juin 1815“ | unbekannt | gemeinfrei | Acte du congrès de Vienne du 9 juin 1815, avec ses annexes.jpg |
@@ -32,7 +32,7 @@ Für die Website wurden sie zugeschnitten, verkleinert und teils farblich angegl
 | Karte des Deutschen Bundes (inline-SVG in `index.html`) | Umrisse nachgezeichnet nach „Deutscher Bund.svg“ | ziegelbrenner (Wikimedia Commons) | CC BY-SA 3.0 – die abgeleitete Karte steht ebenfalls unter CC BY-SA 3.0 | Deutscher Bund.svg |
 
 ## Schriften (SIL Open Font License 1.1, über Fontsource)
-UnifrakturMaguntia · Bodoni Moda · Old Standard TT · Courier Prime
+UnifrakturMaguntia · Bodoni Moda · Old Standard TT · Courier Prime · Barlow Condensed (Baustellen-Schilder und Leiste)
 
 ## Software
 GSAP 3 & ScrollTrigger – GreenSock „Standard no charge license“ (https://gsap.com/standard-license)
@@ -41,3 +41,6 @@ GSAP 3 & ScrollTrigger – GreenSock „Standard no charge license“ (https://g
 - Lehrbuch Geschichte, Kapitel 2 „Die europäische Friedensordnung des Wiener Systems“, S. 64–67
 - Ergänzend eigene Recherche (u. a. Elba/Waterloo, Zweiter Pariser Frieden, Wartburgfest, Karlsbader
   Beschlüsse, Hambacher Fest, Zollverein, Revolution 1848, Deutscher Krieg 1866)
+
+## Baustellen-Schilder
+Warn- und Gebotszeichen (Achtung, Helmpflicht) sind eigene, vereinfachte SVG-Zeichnungen im Stil der üblichen Baustellenschilder.
