@@ -105,12 +105,12 @@
   };
   nav.querySelector('.kl-pfeil--links').addEventListener('click', () => schritt(-1));
   nav.querySelector('.kl-pfeil--rechts').addEventListener('click', () => schritt(1));
-  // Ein Kurier, der nur halb sichtbar ist, wird beim ersten Antippen in die Mitte geholt
-  items.forEach((a) => a.addEventListener('click', (e) => {
-    if (!a.classList.contains('kl-fokus')) { e.preventDefault(); zentrieren(a, true); }
-  }));
+  // Klicken/Antippen öffnet den Kurier sofort – auf allen Geräten, auch wenn er nur halb sichtbar ist
+  items.forEach((a) => a.addEventListener('click', () => { gewischt = false; a.classList.add('kl-oeffnet'); }));
   // Tastatur: Fokus holt den Eintrag in die Mitte (öffnet aber nichts – das macht Enter)
-  items.forEach((a) => a.addEventListener('focus', () => { gewischt = false; zentrieren(a, true); }));
+  items.forEach((a) => a.addEventListener('focus', () => {
+    if (a.matches(':focus-visible')) { gewischt = false; zentrieren(a, true); }
+  }));
 
   /* ---------- Wischen wählt direkt aus ---------- */
   // Kommt das Karussell nach einer Wischbewegung (oder einem Antippen/Pfeil) auf einem anderen

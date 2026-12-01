@@ -149,7 +149,7 @@
             .from($$('.fp-head > *', fp), { autoAlpha: 0, y: -12, stagger: 0.1, duration: 0.7 }, 0.35)
             .from($('.fp-headline', fp), { autoAlpha: 0, scale: 1.08, duration: 1.1 }, 0.55)
             .from($$('.fp-deck, .fp-figure, .fp-columns', fp), { autoAlpha: 0, y: 18, stagger: 0.14, duration: 0.8 }, 0.85);
-          gsap.to(fp, { scale: 0.9, rotation: -3, yPercent: -6, ease: 'none',
+          gsap.to(fp, { scale: 0.94, yPercent: -5, autoAlpha: 0.55, ease: 'none',
             scrollTrigger: { trigger: fp.closest('section'), start: 'center center', end: 'bottom top', scrub: true } });
         }
 
