@@ -68,7 +68,7 @@
   }
   let rafF = 0;
   track.addEventListener('scroll', () => { if (!rafF) rafF = requestAnimationFrame(() => { rafF = 0; fokus(); }); }, { passive: true });
-  window.addEventListener('resize', () => { const a = track.querySelector('.kl-fokus') || track.querySelector('[aria-current]'); if (a) zentrieren(a, false); fokus(); });
+  window.addEventListener('resize', () => { gewischt = false; const a = track.querySelector('.kl-fokus') || track.querySelector('[aria-current]'); if (a) zentrieren(a, false); fokus(); });
 
   const start = track.querySelector('[aria-current]') || items[0];
   zentrieren(start, false);
@@ -88,8 +88,29 @@
   items.forEach((a) => a.addEventListener('click', (e) => {
     if (!a.classList.contains('kl-fokus')) { e.preventDefault(); zentrieren(a, true); }
   }));
-  // Tastatur: Fokus holt den Eintrag in die Mitte
-  items.forEach((a) => a.addEventListener('focus', () => zentrieren(a, true)));
+  // Tastatur: Fokus holt den Eintrag in die Mitte (öffnet aber nichts – das macht Enter)
+  items.forEach((a) => a.addEventListener('focus', () => { gewischt = false; zentrieren(a, true); }));
+
+  /* ---------- Wischen wählt direkt aus ---------- */
+  // Kommt das Karussell nach einer Wischbewegung (oder einem Antippen/Pfeil) auf einem anderen
+  // Kurier zur Ruhe, wird dieser sofort geöffnet – kein zusätzliches Antippen nötig.
+  let gewischt = false;
+  let ruheTimer = 0;
+  const merken = () => { gewischt = true; };
+  ['touchstart', 'pointerdown', 'wheel'].forEach((ev) => track.addEventListener(ev, merken, { passive: true }));
+  nav.querySelectorAll('.kl-pfeil').forEach((b) => b.addEventListener('click', merken));
+  const zurRuhe = () => {
+    if (!gewischt) return;
+    const a = track.querySelector('.kl-fokus');
+    if (!a || a.getAttribute('aria-current') === 'page') return;
+    gewischt = false;
+    a.classList.add('kl-oeffnet');
+    window.location.href = a.href;
+  };
+  track.addEventListener('scroll', () => {
+    clearTimeout(ruheTimer);
+    ruheTimer = setTimeout(zurRuhe, 420);
+  }, { passive: true });
 
   /* ---------- beim Runterscrollen ausblenden, beim Hochscrollen zeigen ---------- */
   let letztesY = window.scrollY;

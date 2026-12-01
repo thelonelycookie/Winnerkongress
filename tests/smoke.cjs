@@ -151,6 +151,24 @@ async function run(browser, base, name, ctxOpts) {
       await ctx.close();
     }
   }
+  // Wischen in der Leiste öffnet den Kurier, auf dem sie zur Ruhe kommt – ohne zusätzliches Antippen
+  {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    const page = await ctx.newPage();
+    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    const ziel = await page.evaluate(() => {
+      const t = document.querySelector('.kl-track');
+      const n = t.querySelector('[aria-current]').nextElementSibling;
+      t.dispatchEvent(new Event('touchstart'));
+      t.scrollTo({ left: n.offsetLeft + n.offsetWidth / 2 - t.clientWidth / 2 });
+      return n.dataset.id;
+    });
+    await page.waitForURL((u) => !u.toString().endsWith(base + '/'), { timeout: 4000 }).catch(() => {});
+    const k = KURIERE.find((x) => x.id === ziel);
+    check(page.url() === base + '/' + k.pfad, `[iphone] Wischen öffnet direkt „${k.kurz}“ (${page.url()})`);
+    await ctx.close();
+  }
   await browser.close();
 
   const pdfPath = path.join(ROOT, PDF);

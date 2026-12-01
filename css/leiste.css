@@ -71,3 +71,6 @@
 @media (prefers-reduced-motion: reduce) {
   .kurier-leiste, .kl-item { transition: none; }
 }
+/* kurze Rückmeldung, wenn ein gewischter Kurier geöffnet wird */
+.kl-item.kl-oeffnet { color: #17140f; background: #efe7d4; border-color: #efe7d4; }
+.kl-item.kl-oeffnet .kl-jahr { color: #a8261d; }
