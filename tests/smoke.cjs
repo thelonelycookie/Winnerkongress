@@ -1,0 +1,112 @@
+// Smoke-Test für die Scrollstory.
+// Start: node tests/smoke.cjs   (Playwright + Chromium müssen installiert sein)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium, devices } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp',
+  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg' };
+
+function serve() {
+  return new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0]);
+      if (p.endsWith('/')) p += 'index.html';
+      const f = path.join(ROOT, p);
+      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('404'); }
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+      fs.createReadStream(f).pipe(res);
+    });
+    srv.listen(0, '127.0.0.1', () => resolve(srv));
+  });
+}
+
+const SECTIONS = ['titel', 'vorgeschichte', 'kongress', 'maechte', 'grundsaetze', 'ergebnisse', 'bund', 'karte', 'bilanz',
+  'hintergruende', 'quiz', 'abspann'];
+const PDF = 'downloads/Zusammenfassung-Wiener-Kongress.pdf';
+
+let failures = 0;
+const check = (ok, msg) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); if (!ok) failures++; };
+
+async function scrollThrough(page) {
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y <= h; y += 300) {
+    await page.evaluate((yy) => window.scrollTo(0, yy), y);
+    await page.waitForTimeout(25);
+  }
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(600);
+}
+
+async function run(browser, base, name, ctxOpts) {
+  const ctx = await browser.newContext(ctxOpts);
+  const page = await ctx.newPage();
+  const errors = [];
+  const foreign = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('request', (r) => { if (!r.url().startsWith(base) && !r.url().startsWith('data:')) foreign.push(r.url()); });
+  await page.goto(base + '/index.html', { waitUntil: 'load' });
+  await page.waitForTimeout(400);
+  await scrollThrough(page);
+
+  for (const id of SECTIONS) check(await page.locator('#' + id).count() === 1, `[${name}] Abschnitt #${id} vorhanden`);
+  check(errors.length === 0, `[${name}] keine Konsolenfehler ${errors.join(' | ')}`);
+  check(foreign.length === 0, `[${name}] keine Requests an fremde Hosts ${foreign.join(' ')}`);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check(overflow <= 0, `[${name}] kein horizontales Scrollen (Überstand ${overflow}px)`);
+  const broken = await page.evaluate(() => [...document.images].filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.src));
+  check(broken.length === 0, `[${name}] alle Bilder geladen ${broken.join(' ')}`);
+
+  const credits = await page.locator('#abspann').innerText();
+  check(/Malte Liebscher/.test(credits) && /Gregor Wolf/.test(credits), `[${name}] Abspann nennt Malte Liebscher & Gregor Wolf`);
+  check(await page.locator(`#abspann a[href="${PDF}"][download]`).count() === 1, `[${name}] Download-Link zur PDF im Abspann`);
+
+  // Quiz
+  const qs = page.locator('.quiz-q');
+  check(await qs.count() === 5, `[${name}] Quiz hat 5 Fragen`);
+  const first = qs.first();
+  await first.locator('button[data-correct]').click();
+  check(await first.locator('button.is-correct').count() === 1, `[${name}] richtige Antwort wird markiert`);
+  const second = qs.nth(1);
+  await second.locator('button:not([data-correct])').first().click();
+  check(await second.locator('button.is-wrong').count() === 1 && await second.locator('button.is-correct').count() === 1,
+    `[${name}] falsche Antwort wird markiert und richtige gezeigt`);
+
+  if (ctxOpts.reducedMotion === 'reduce') {
+    const hidden = await page.evaluate(() => {
+      const els = [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, main figure, .chip, .flyer, .medal, .dot')];
+      return els.filter((e) => {
+        let n = e; let o = 1;
+        while (n && n.nodeType === 1) { o *= parseFloat(getComputedStyle(n).opacity); n = n.parentElement; }
+        const r = e.getBoundingClientRect();
+        return o < 0.99 || r.width === 0;
+      }).map((e) => e.tagName + '.' + e.className).slice(0, 8);
+    });
+    check(hidden.length === 0, `[${name}] reduzierte Bewegung: alles sichtbar ${hidden.join(', ')}`);
+  }
+  await ctx.close();
+}
+
+(async () => {
+  const srv = await serve();
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  const browser = await chromium.launch();
+  await run(browser, base, 'desktop', { viewport: { width: 1440, height: 900 } });
+  await run(browser, base, 'iphone', { ...devices['iPhone 13'] });
+  await run(browser, base, 'reduced', { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await browser.close();
+
+  const pdfPath = path.join(ROOT, PDF);
+  const pdfOk = fs.existsSync(pdfPath);
+  check(pdfOk, 'PDF-Zusammenfassung existiert');
+  if (pdfOk) {
+    const pages = (fs.readFileSync(pdfPath, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    check(pages === 1, `PDF hat genau 1 Seite (hat ${pages})`);
+  }
+  srv.close();
+  console.log(failures ? `\n${failures} Prüfung(en) fehlgeschlagen` : '\nAlle Prüfungen bestanden');
+  process.exit(failures ? 1 : 0);
+})();
