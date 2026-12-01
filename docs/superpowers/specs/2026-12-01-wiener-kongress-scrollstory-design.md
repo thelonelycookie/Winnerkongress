@@ -1,0 +1,107 @@
+# Design: Scrollstory „Der Kongress tanzt“ – Wiener Kongress & Deutscher Bund
+
+## Zweck
+Schulaufgabe (Geschichte): „Erstellt ein übersichtliches und inhaltlich sinnvolles Schaubild
+zum Wiener Kongress und zum Deutschen Bund.“ Pflichtinhalte laut Tafel:
+- Grundsätze und Ergebnisse des Wiener Kongresses
+- Struktur, Schwächen und Leistungen des Deutschen Bundes
+Quelle: Lehrbuch S. 64–67, ergänzt durch eigene Recherche.
+
+Die Mitschüler schauen sich die Seite **allein** an, es erklärt niemand etwas dazu.
+Die Seite muss also für sich selbst sprechen: Jede Grafik hat einen kurzen, vollständigen
+Begleittext. Nichts darf nur durch mündliche Erklärung verständlich sein.
+
+Erstellt von Malte Liebscher & Gregor Wolf.
+
+## Ziele
+- Ästhetisch und sehr bildlich: Scrollstory mit Motion Design. Beim Scrollen kommen
+  Elemente (Flugblätter, Siegel, Karten, Porträtkarten, Waage) hinzu und gehen wieder.
+- Ohne Vorwissen in ca. 5–8 Minuten verständlich.
+- Alle Inhalte aus dem Buch (S. 64–67) sind enthalten.
+- Am Ende: Abspann mit Namen der Autoren, Quellen und Download einer PDF-Zusammenfassung.
+
+## Nicht-Ziele
+- Kein Präsentationsmodus / keine Folien zum Durchklicken durch einen Vortragenden.
+- Kein Backend, keine Konten, kein Tracking.
+
+## Anti-Ziele (wäre gescheitert, selbst wenn es technisch läuft)
+- Effekte ohne Inhalt: Animation, die vom Verstehen ablenkt oder Text versteckt.
+- Textwüste: lange Absätze wie im Buch.
+- Auf dem Handy unbenutzbar.
+- Inhaltliche Fehler gegenüber dem Buch.
+
+## Rahmenbedingungen
+- Wird vor allem **auf dem Handy** angeschaut (Mitschüler allein), muss aber auch am Laptop gut aussehen.
+  → Mobile-first gestaltet.
+- Wird von einem Rechner der Autoren über **Tailscale** bereitgestellt (`tailscale serve` im
+  Tailnet bzw. `tailscale funnel` öffentlich). Daher: rein statische Dateien, keine Build-Schritte,
+  keine externen CDNs (alles liegt im Repo, läuft auch offline).
+- Keine Scans aus dem Lehrbuch übernehmen; Grafiken werden selbst gezeichnet (SVG/CSS).
+
+## Ansätze
+1. **Statisches HTML/CSS/JS + GSAP ScrollTrigger (lokal im Repo)** – gewählt.
+   Robuste, flüssige Scroll-Animationen (Pinning, Scrubbing) auf allen Browsern inkl. iOS Safari.
+   Kostenlos, eine Datei, keine Build-Kette.
+2. Nur native Mittel (IntersectionObserver + CSS scroll-driven animations).
+   Keine Abhängigkeit, aber CSS-Scroll-Animationen sind auf Safari/iOS noch lückenhaft –
+   schlecht, da vor allem auf Handys geschaut wird.
+3. Framework (React/Astro + Motion-Bibliothek). Mehr Komfort, aber Build-Schritt und
+   Node-Setup auf dem Tailscale-Rechner – unnötiger Ballast für eine Seite.
+
+## Aufbau der Seite (Kapitel = je ein Scroll-Abschnitt)
+Eine Fortschrittsleiste oben zeigt, wie weit man ist. Startbildschirm mit Hinweis
+„Nach unten scrollen“.
+
+1. **Titel** – „Wien 1814/15 – Der Kongress tanzt“; Gestaltung angelehnt an den roten Einband
+   der Schlussakte (Bordeaux/Gold). Zitat Fürst de Ligne: „Der Kongress tanzt, aber er kommt nicht voran.“
+2. **Vorgeschichte** – Zeitstrahl 1789 → 1803 → 1806 → 1813/14 → 1814 Erster Pariser Frieden → Kongress.
+   Flugblätter wirbeln herein und fliegen wieder weg.
+3. **Der Kongress** – Sept. 1814 bis Juni 1815, Leitung Metternich, ca. 200 Staaten/Städte
+   (ohne Osmanisches Reich), Kommissionen, Großmächte entscheiden.
+4. **Die fünf Großmächte (Pentarchie)** – Karten gleiten an einen Tisch:
+   Österreich (Metternich), Großbritannien (Castlereagh), Russland (Zar Alexander I.),
+   Preußen (Hardenberg), Frankreich (Talleyrand) – jeweils Ziel in einem Satz.
+   Danach: Polnisch-sächsische Krise (Geheimabkommen 3.1.1815, Kompromiss: Teilung Sachsens,
+   Kongresspolen unter Russland).
+5. **Grundsätze** – drei Säulen wachsen hoch: Restauration, Legitimität, Solidarität (M1),
+   darüber das Ziel „Gleichgewicht der Mächte“.
+6. **Ergebnisse** – Waage (Motiv der Karikatur M2) gerät ins Gleichgewicht, während Gewinne
+   hineinfallen: Frankreich in Grenzen von 1792, Gebietsgewinne der Großmächte auf Kosten
+   kleinerer Staaten, GB: Kapkolonie, Ceylon, Malta + Ächtung des Sklavenhandels;
+   Schlussakte 1815; Heilige Allianz (26.9.1815); Quadrupelallianz (20.11.1815), Aachen 1818
+   (Frankreich dabei) → Konferenzsystem, „Sicherheitsrat“ Europas, Bezug zur UN.
+7. **Deutscher Bund – Struktur** – Wappenpunkte sammeln sich: 35 Fürstenstaaten + 4 freie Städte.
+   Schaubild: Mitgliedsstaaten → Bundesversammlung in Frankfurt (Vorsitz Österreich)
+   → ✗ keine gemeinsame Regierung/Exekutive. Preußen und Österreich nur mit ihren
+   „deutschen“ Gebieten dabei (vereinfachte Karte nach M4).
+8. **Leistungen ⚖ Schwächen** – Waage mit zwei Schalen.
+   Leistungen: über 50 Jahre kein Krieg zwischen den deutschen Staaten, gegenseitiger
+   Schutz, Rahmen für Zusammenarbeit (u. a. Weg zum Zollverein 1834, der allerdings außerhalb
+   des Bundes entstand).
+   Schwächen: kein Nationalstaat, keine Exekutive, schwach und kaum handlungsfähig,
+   Gegensatz Preußen–Österreich, Unterdrückung (Karlsbader Beschlüsse 1819), Ende im
+   Deutschen Krieg 1866.
+9. **Bilanz in 3 Sätzen** + kurzes **Quiz** (5 Fragen mit sofortiger Auflösung).
+10. **Abspann** – „Erstellt von Malte Liebscher & Gregor Wolf“, Quellen,
+    Button „Zusammenfassung herunterladen (PDF)“.
+
+## Gestaltung
+- Farben: Bordeaux, Gold, Pergament, tiefes Nachtblau als Kontrast.
+- Schrift: elegante Serifenschrift für Überschriften, gut lesbare Schrift für Text;
+  Schriftdateien lokal im Repo.
+- Texte: max. ~3 kurze Sätze pro Bildschirm; Schlüsselbegriffe hervorgehoben.
+- Barrierearm: Wer „Bewegung reduzieren“ eingestellt hat, bekommt die Seite ohne Animationen;
+  ausreichende Kontraste; Text ist echter Text (nicht in Bildern).
+
+## Zusammenfassung (PDF)
+Einseitiges Lernblatt im selben Look (Grundsätze, Ergebnisse, Struktur/Leistungen/Schwächen
+des Bundes, wichtige Daten). Wird aus einer Druck-HTML-Seite erzeugt und als fertige PDF ins
+Repo gelegt.
+
+## Bereitstellung
+Kurze Anleitung in der README: Seite lokal starten und per `tailscale serve`
+(bzw. `tailscale funnel` für Mitschüler ohne Tailscale; dann öffentlich) freigeben.
+
+## Dem Bauenden überlassen
+Genaue Illustrationen, Animationstiming, Quizfragen-Formulierung, Wahl der konkreten
+Schriftarten (frei lizenziert).
