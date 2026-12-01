@@ -165,7 +165,7 @@ b, strong { font-weight: 700; }
 .fp-more span { display: block; margin-top: .4rem; font: 700 .85rem var(--mono); letter-spacing: .02em; }
 
 /* ---------- Szenen auf dem Schreibtisch ---------- */
-.scene { min-height: 100svh; display: grid; place-items: center; padding: clamp(3.2rem, 9vh, 5.5rem) var(--pad); overflow: hidden; }
+.scene { min-height: 100svh; display: grid; place-items: center; padding: clamp(2.2rem, 6.5vh, 5rem) var(--pad); overflow: hidden; }
 .scene-inner { position: relative; width: 100%; max-width: 74rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: clamp(1.4rem, 3.6vh, 2.6rem); }
 .scene-head { text-align: center; }
 .kicker { display: inline-flex; align-items: center; gap: .8rem; font: 400 .74rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--on-desk-soft); }
@@ -309,11 +309,11 @@ b, strong { font-weight: 700; }
 
 /* Karte */
 .map-stack { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.8rem; width: 100%; }
-.atlas { width: min(88vw, 40rem, calc((100svh - 20rem) * 1.2)); }
+.atlas { width: min(88vw, 40rem, calc((100svh - 26rem) * 1.2)); }
 .atlas-img { overflow: hidden; padding: clamp(6px, .9vw, 10px); background: #f5f0e4; box-shadow: var(--shadow-paper); }
 .atlas-img img { width: 100%; height: auto; padding: 0; box-shadow: none; }
 .tracing {
-  width: min(88vw, 30rem, calc((100svh - 20rem) * .92)); min-width: 15rem;
+  width: min(88vw, 30rem, calc((100svh - 27rem) * .92)); min-width: 15rem;
   padding: clamp(.6rem, 2vw, 1rem) clamp(.6rem, 2vw, 1rem) .9rem;
   background: rgba(247, 244, 236, .9); color: var(--ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 20px 44px rgba(0, 0, 0, .45);
@@ -484,7 +484,51 @@ b, strong { font-weight: 700; }
 .imprint-sources b { font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .imprint-sources code { font-family: var(--mono); font-size: .9em; }
 
+/* ---------- Tablets & breite Bildschirme ---------- */
+/* Querformat / breit: Bild und Text konsequent nebeneinander, Bilder schrumpfen statt umzubrechen */
+@media (min-width: 900px) and (orientation: landscape) {
+  .kongress-layout, .result-layout, .treaty-layout, .bund-layout { flex-wrap: nowrap; }
+  .kongress-layout > *, .result-layout > *, .treaty-layout > *, .bund-layout > * { min-width: 0; flex: 0 1 auto; }
+  .facts, .gains, .stamps, .diagram { flex: none; }
+}
+/* Tablet hochkant: Bilder etwas kleiner, Listen in die Breite */
+@media (min-width: 700px) and (orientation: portrait) {
+  .kongress-layout .print img { max-height: 37svh; }
+  .map-print-img img, .treaty-layout .print img { max-height: 40svh; }
+  .gains { width: min(100%, 44rem); display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8rem; }
+  .stamps { width: min(100%, 44rem); flex-direction: row; justify-content: space-between; gap: 1.2rem; }
+  .stamp-row { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: .8rem; }
+  .stamp-row .stamp { width: 8rem; }
+  .facts { width: min(100%, 26rem); }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .cards { grid-template-columns: repeat(2, 1fr); max-width: 44rem; gap: 1.6rem 1.4rem; }
+  .card { grid-template-columns: 100px 1fr; }
+}
+
+/* Querformat mit wenig Höhe (Laptops, iPad quer): alles etwas kompakter */
+@media (min-width: 900px) {
+  #karte .scene-statement { max-width: 46ch; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .scene-title { font-size: clamp(2rem, 6.2vh, 4.3rem); }
+  .scene-inner { gap: clamp(1.1rem, 3vh, 2rem); }
+  .card { grid-template-columns: 84px 1fr; padding: 2.1rem .85rem .8rem; gap: .8rem; }
+  .card-fields { font-size: .84rem; }
+  .crisis { padding: 1.05rem 1.15rem 1rem; }
+  .crisis-date { font-size: 1.45rem; }
+  .crisis-text { font-size: .93rem; }
+  .crisis-result { font-size: .8rem; }
+}
+
 /* ---------- kleine Bildschirme ---------- */
+@media (max-width: 699px) {
+  /* im Handy-Stapel feste Breiten, damit Bilder nicht schrumpfen */
+  .kongress-layout .print { width: min(68vw, 20rem, calc(52svh * .75)); }
+  .kongress-layout .print img { width: 100%; max-height: none; }
+  .map-print { width: min(90vw, 30rem); }
+  .map-print-img img { width: 100%; max-height: none; }
+}
 @media (max-width: 600px) {
   .fp-dateline-r { display: none; }
   .fp-dateline { justify-content: center; }
@@ -502,4 +546,13 @@ b, strong { font-weight: 700; }
   .stamp-row { grid-template-columns: 6.4rem 1fr; }
   .stamp-label { font-size: .88rem; }
   .np-fig--narrow { float: none; width: 62%; margin: .4rem auto 1.2rem; }
+  .decree-list { gap: .7rem; }
+  .decree-list li { font-size: .98rem; grid-template-columns: 2.1rem 1fr; }
+  .decree-head { margin-bottom: .9rem; padding-bottom: .6rem; }
+  .decree-goal { margin-top: 1rem; padding-top: .8rem; font-size: .98rem; }
+  .treaty-layout .print img { max-height: 30svh; }
+  .scene { padding-top: 1.8rem; padding-bottom: 1.8rem; }
+  .map-print-img img { max-height: 46svh; }
+  .stamps { gap: .9rem; padding: 1rem 1.1rem 1.1rem; }
+  .stamp-row .stamp { font-size: .72rem; }
 }

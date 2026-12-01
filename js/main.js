@@ -55,9 +55,10 @@
   mm.add({
     motion: '(prefers-reduced-motion: no-preference)',
     desktop: '(min-width: 900px)',
+    wide: '(min-width: 700px)',
   }, (ctx) => {
     if (!ctx.conditions.motion) return;
-    const { desktop } = ctx.conditions;
+    const { desktop, wide } = ctx.conditions;
     const root = document.documentElement;
     root.classList.add('motion');
     const vw = () => window.innerWidth;
@@ -78,12 +79,15 @@
       sizers.push(size);
       return kids;
     }
-    ScrollTrigger.addEventListener('refreshInit', () => sizers.forEach((f) => f()));
+    const resizeStacks = () => sizers.forEach((f) => f());
+    ScrollTrigger.addEventListener('refreshInit', resizeStacks);
 
     /* Szene: pinnen, wenn der Inhalt auf den Bildschirm passt – sonst beim Erreichen abspielen */
     function scene(section, length, build) {
       const inner = $('.scene-inner', section);
-      const fits = inner.offsetHeight + 40 <= vh();
+      // passt, wenn Inhalt + Innenabstand der Szene in den Bildschirm passen
+      const cs = getComputedStyle(section);
+      const fits = inner.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) <= vh() + 1;
       const tl = gsap.timeline({
         defaults: { ease: 'power3.out', duration: 1 },
         scrollTrigger: fits
@@ -147,21 +151,31 @@
     })();
 
     /* ---------- II · Kongress ---------- */
-    scene($('#kongress'), '140%', (tl) => {
+    (() => {
       const sec = $('#kongress');
-      head(tl, sec);
-      tl.from($('.print img', sec), { autoAlpha: 0, y: 90, rotation: -7, duration: 1 }, 0.3)
-        .from($('.clip', sec), { autoAlpha: 0, y: -40, duration: 0.5, ease: 'back.out(2)' }, 1.0)
-        .from($('.tag', sec), { autoAlpha: 0, y: 12, rotation: 6, duration: 0.45 }, 1.15)
-        .from($('.facts', sec), { autoAlpha: 0, x: 70, rotation: 7, duration: 0.9 }, 0.7)
-        .from($$('.fact', sec), { autoAlpha: 0, y: 14, stagger: 0.2, duration: 0.45 }, 1.2);
-      $$('.fact-num', sec).forEach((el, i) => {
-        const end = +el.dataset.count; const o = { v: 0 };
-        tl.to(o, { v: end, duration: 0.7, ease: 'power1.out', onUpdate: () => { el.textContent = Math.round(o.v); } }, 1.2 + i * 0.2);
+      // Handy: Bild und Zahlenkarte liegen übereinander – erst das Bild, dann die Karte
+      if (!wide) stack($('.kongress-layout', sec), 40);
+      scene(sec, wide ? '140%' : '200%', (tl) => {
+        const print = $('.print', sec);
+        head(tl, sec);
+        tl.from($('img', print), { autoAlpha: 0, y: 90, rotation: -7, duration: 1 }, 0.3)
+          .from($('.clip', print), { autoAlpha: 0, y: -40, duration: 0.5, ease: 'back.out(2)' }, 1.0)
+          .from($('.tag', print), { autoAlpha: 0, y: 12, rotation: 6, duration: 0.45 }, 1.15);
+        let t = 0.7;
+        if (!wide) {
+          tl.to(print, { y: () => -vh() * 0.85, rotation: -10, duration: 0.8, ease: 'power2.in' }, 2.1);
+          t = 2.5;
+        }
+        tl.from($('.facts', sec), { autoAlpha: 0, x: 70, rotation: 7, duration: 0.9 }, t)
+          .from($$('.fact', sec), { autoAlpha: 0, y: 14, stagger: 0.2, duration: 0.45 }, t + 0.5);
+        $$('.fact-num', sec).forEach((el, i) => {
+          const end = +el.dataset.count; const o = { v: 0 };
+          tl.to(o, { v: end, duration: 0.7, ease: 'power1.out', onUpdate: () => { el.textContent = Math.round(o.v); } }, t + 0.5 + i * 0.2);
+        });
+        tl.from($('.facts-foot', sec), { autoAlpha: 0, duration: 0.4 }, t + 1.3)
+          .to({}, { duration: 0.5 });
       });
-      tl.from($('.facts-foot', sec), { autoAlpha: 0, duration: 0.4 }, 2)
-        .to({}, { duration: 0.5 });
-    });
+    })();
 
     /* ---------- III · Fünf Mächte ---------- */
     (() => {
@@ -171,7 +185,7 @@
       const crisis = $('.crisis', sec);
       const blocA = cards.filter((c) => c.dataset.bloc === 'a');
       let step = 0, step2 = 0;
-      if (!desktop) {
+      if (!wide) {
         // Karteikarten-Kaskade: alle fünf bleiben sichtbar
         const w = Math.min(vw() * 0.9, 384);
         gsap.set(box, { position: 'relative', display: 'block' });
@@ -184,20 +198,20 @@
         size(); sizers.push(size);
         gsap.set(crisis, { position: 'absolute', left: '50%', xPercent: -50, top: 'auto', bottom: -12, width: Math.min(vw() * 0.86, 360) });
       }
-      scene(sec, desktop ? '200%' : '260%', (tl) => {
+      scene(sec, wide ? '200%' : '260%', (tl) => {
         head(tl, sec);
         cards.forEach((c, i) => {
           const r = rot(c);
           const side = i % 2 ? 1 : -1;
-          if (desktop) {
+          if (wide) {
             tl.from(c, { autoAlpha: 0, y: 140, x: side * 60, rotation: r + side * 10, duration: 0.9 }, 0.4 + i * 0.3);
           } else {
             tl.fromTo(c, { x: () => side * vw(), y: () => i * step, rotation: r + side * 12 },
               { x: 0, y: () => i * step, rotation: r, duration: 0.8 }, 0.4 + i * 0.6);
           }
         });
-        const t = desktop ? 2.2 : 3.6;
-        if (!desktop) tl.to(cards, { y: (i) => i * step2, duration: 0.6, ease: 'power2.inOut' }, t);
+        const t = wide ? 2.2 : 3.6;
+        if (!wide) tl.to(cards, { y: (i) => i * step2, duration: 0.6, ease: 'power2.inOut' }, t);
         tl.add(() => blocA.forEach((c) => c.classList.toggle('is-marked', tl.scrollTrigger ? tl.scrollTrigger.direction > 0 : true)), t)
           .from(crisis, { autoAlpha: 0, y: 60, rotation: 6, duration: 0.8 }, t + 0.2);
         slam(tl, $('.stamp', crisis), t + 0.9, 8);
@@ -220,24 +234,36 @@
     });
 
     /* ---------- V · Ergebnisse ---------- */
-    scene($('#ergebnisse'), '170%', (tl) => {
+    (() => {
       const sec = $('#ergebnisse');
-      const mapPins = $$('.map-print-img .pin', sec);
-      const gains = $$('.gain', sec);
-      head(tl, sec);
-      tl.from($('.map-print', sec), { autoAlpha: 0, scale: 0.9, rotation: -4, duration: 1 }, 0.3)
-        .from($('.map-print .tag', sec), { autoAlpha: 0, y: 12, duration: 0.4 }, 0.9)
-        .from($('.gains', sec), { autoAlpha: 0, x: 60, rotation: 5, duration: 0.8 }, 0.7);
-      gains.forEach((g, i) => {
-        const at = 1.3 + i * 0.4;
-        tl.from(mapPins[i], { scale: 0, autoAlpha: 0, duration: 0.35, ease: 'back.out(3)' }, at)
-          .from(g, { autoAlpha: 0, x: -12, duration: 0.35 }, at + 0.05);
+      // Handy: erst die Karte mit den Nadeln, dann schiebt sich die Liste darüber
+      if (!wide) stack($('.result-layout', sec), 40);
+      scene(sec, wide ? '170%' : '230%', (tl) => {
+        const mapPins = $$('.map-print-img .pin', sec);
+        const gains = $$('.gain', sec);
+        head(tl, sec);
+        tl.from($('.map-print', sec), { autoAlpha: 0, scale: 0.9, rotation: -4, duration: 1 }, 0.3)
+          .from($('.map-print .tag', sec), { autoAlpha: 0, y: 12, duration: 0.4 }, 0.9);
+        let end;
+        if (wide) {
+          tl.from($('.gains', sec), { autoAlpha: 0, x: 60, rotation: 5, duration: 0.8 }, 0.7);
+          gains.forEach((g, i) => {
+            const at = 1.3 + i * 0.4;
+            tl.from(mapPins[i], { scale: 0, autoAlpha: 0, duration: 0.35, ease: 'back.out(3)' }, at)
+              .from(g, { autoAlpha: 0, x: -12, duration: 0.35 }, at + 0.05);
+          });
+          end = 1.3 + gains.length * 0.4 + 0.2;
+        } else {
+          tl.from(mapPins, { scale: 0, autoAlpha: 0, duration: 0.35, stagger: 0.3, ease: 'back.out(3)' }, 1.2)
+            .from($('.gains', sec), { autoAlpha: 0, y: () => vh() * 0.6, rotation: 6, duration: 0.9 }, 3.0)
+            .from(gains, { autoAlpha: 0, x: -12, duration: 0.3, stagger: 0.18 }, 3.6);
+          end = 3.6 + gains.length * 0.18 + 0.3;
+        }
+        tl.from($('.scene-statement', sec), { autoAlpha: 0, y: 20, duration: 0.5 }, end);
+        sweep(tl, $$('.scene-statement .mark', sec), end + 0.4);
+        tl.to({}, { duration: 0.5 });
       });
-      const end = 1.3 + gains.length * 0.4 + 0.2;
-      tl.from($('.scene-statement', sec), { autoAlpha: 0, y: 20, duration: 0.5 }, end);
-      sweep(tl, $$('.scene-statement .mark', sec), end + 0.4);
-      tl.to({}, { duration: 0.5 });
-    });
+    })();
 
     /* ---------- Verträge ---------- */
     scene($('#vertraege'), '140%', (tl) => {
@@ -342,9 +368,11 @@
     reveal($('.imprint'), '#abspann', { y: 80, rotation: 4, duration: 1.1, ease: 'power3.out' });
 
     return () => {
+      // beim Wechsel (z. B. Tablet drehen, „Bewegung reduzieren“ an) alles Bewegungs-Layout entfernen
+      ScrollTrigger.removeEventListener('refreshInit', resizeStacks);
       root.classList.remove('motion');
       $$('.card').forEach((c) => c.classList.remove('is-marked'));
-      $$('[style]').forEach((el) => { if (el.matches('.pile, .map-stack, .bund-layout, .cards')) el.style.height = ''; });
+      $$('[style]').forEach((el) => { if (el.matches('.pile, .map-stack, .bund-layout, .cards, .kongress-layout, .result-layout')) el.style.height = ''; });
       $$('.fact-num').forEach((el) => { el.textContent = el.dataset.count; });
     };
   });
