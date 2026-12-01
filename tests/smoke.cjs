@@ -147,6 +147,10 @@ async function run(browser, base, name, ctxOpts) {
         check(txt.includes(k.thema), `${tag} Baustelle nennt das Thema „${k.thema}“`);
         const schild = await page.locator('.bs-schild').innerText();
         check(!/Hier entsteht|Eltern haften/i.test(schild), `${tag} Schild zeigt nur das Nötigste`);
+        const kopf = await page.locator('.bs-kopf-name').innerText();
+        check(kopf.replace(/\s+/g, ' ').toLowerCase().includes(k.zeitung.toLowerCase().replace('ß', 'ss')) || kopf.includes(k.zeitung), `${tag} eigener Titelkopf „${k.zeitung}“`);
+        const schrift = await page.locator('.bs-kopf-name').evaluate((e) => getComputedStyle(e).fontFamily);
+        check(!/^\s*"?Bodoni/.test(schrift) || k.id === 'wiener-kongress', `${tag} eigene Titelschrift (${schrift.split(',')[0]})`);
       }
       await ctx.close();
     }

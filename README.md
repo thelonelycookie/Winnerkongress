@@ -91,6 +91,7 @@ tailscale funnel --bg 8000
 | `kuriere.json` | Liste aller Kuriere (einzige Quelle für Leiste und Baustellen) |
 | `js/kurier-leiste.js`, `css/leiste.css` | Kurier-Leiste oben (Karussell) |
 | `js/zeitstrahl.js`, `css/zeitstrahl.css` | Zeitstrahl über der Titelseite |
+| `css/themen.css` | Stile der Kuriere: je Epoche Farben, Titelschrift, Zierzeichen (`data-stil`) |
 | `css/baustelle.css`, `<thema>/index.html` | Baustellen-Seiten (erzeugt von `tools/build-kuriere.py`) |
 | `assets/img/`, `assets/fonts/` | Bilder und Schriften |
 | `summary/zusammenfassung.html` | Vorlage der PDF-Zusammenfassung |

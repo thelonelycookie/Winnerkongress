@@ -25,9 +25,9 @@
     const a = document.createElement('a');
     a.className = 'kl-item';
     a.dataset.id = k.id;
+    a.dataset.stil = k.id;
     a.href = new URL(k.pfad, basis).href;
-    a.innerHTML = '<span class="kl-jahr">' + esc(k.jahr) + '</span><span class="kl-name' +
-      (k.zeitung ? ' kl-name--zeitung' : '') + '">' + esc(k.kurz || k.zeitung || k.thema) + '</span>';
+    a.innerHTML = '<span class="kl-innen"><span class="kl-jahr">' + esc(k.jahr) + '</span><span class="kl-name">' + esc(k.kurz || k.thema) + '</span></span>';
     a.title = k.thema + ' (' + k.zeitraum + ')';
     if (k.id === aktuell) a.setAttribute('aria-current', 'page');
     track.appendChild(a);
@@ -55,8 +55,9 @@
       // Nachbarn weichen dem großen Kurier aus
       const platz = (items[0].offsetWidth * (groß - 1)) / 2 + 10;
       const x = Math.sign(d) * platz * Math.sin(Math.PI * Math.min(t / 0.9, 1));
-      a.style.transform = 'translateX(' + x.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
-      a.style.opacity = (1 - 0.55 * k).toFixed(2);
+      const innen = a.firstElementChild;
+      innen.style.transform = 'translateX(' + x.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+      innen.style.opacity = (1 - 0.55 * k).toFixed(2);
       a.style.zIndex = String(100 - Math.round(t * 100));
       if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = a; }
     });
@@ -68,13 +69,33 @@
   }
   let rafF = 0;
   track.addEventListener('scroll', () => { if (!rafF) rafF = requestAnimationFrame(() => { rafF = 0; fokus(); }); }, { passive: true });
-  window.addEventListener('resize', () => { gewischt = false; const a = track.querySelector('.kl-fokus') || track.querySelector('[aria-current]'); if (a) zentrieren(a, false); fokus(); });
+  window.addEventListener('resize', () => { gewischt = false; items.forEach((x) => { x.firstElementChild.style.transform = 'none'; }); runden(); const a = track.querySelector('.kl-fokus') || track.querySelector('[aria-current]'); if (a) zentrieren(a, false); fokus(); });
 
+  // ganze Pixel für Breiten und Rand – sonst liegt der Einrastpunkt zwischen zwei Pixeln
+  // und die Leiste zittert endlos zwischen ihnen hin und her
+  function runden() {
+    items.forEach((a) => { a.style.width = ''; });
+    // gerade Breite: dann liegt die Mitte jedes Eintrags auf einem ganzen Pixel
+    items.forEach((a) => { const w = Math.ceil(a.getBoundingClientRect().width); a.style.width = (w + (w % 2)) + 'px'; });
+    // die Leiste selbst gerade breit machen (Mitte auf ganzem Pixel, auch bei ungeraden Bildschirmbreiten)
+    track.style.marginRight = '';
+    const bw = track.getBoundingClientRect().width;
+    const rest = bw - 2 * Math.floor(bw / 2);
+    if (rest > 0.01) track.style.marginRight = rest.toFixed(2) + 'px';
+    track.style.paddingLeft = track.style.paddingRight = '';
+    const rand = Math.round(parseFloat(getComputedStyle(track).paddingLeft));
+    track.style.paddingLeft = track.style.paddingRight = rand + 'px';
+  }
   const start = track.querySelector('[aria-current]') || items[0];
+  items.forEach((a) => { a.firstElementChild.style.transform = 'none'; });
+  runden();
   zentrieren(start, false);
   fokus();
   // nach dem Laden der Schriften stimmen die Breiten – noch einmal mittig ausrichten
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { zentrieren(track.querySelector('.kl-fokus') || start, false); fokus(); });
+  // nur solange noch niemand die Leiste berührt hat (sonst würde ein Wischen rückgängig gemacht)
+  let beruehrt = false;
+  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((ev) => track.addEventListener(ev, () => { beruehrt = true; }, { passive: true }));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!beruehrt) { items.forEach((x) => { x.firstElementChild.style.transform = 'none'; }); runden(); zentrieren(start, false); fokus(); } });
 
   // Pfeile (nur auf Geräten mit Maus sichtbar)
   const schritt = (r) => {
@@ -107,7 +128,10 @@
     a.classList.add('kl-oeffnet');
     window.location.href = a.href;
   };
+  let letzteLage = track.scrollLeft;
   track.addEventListener('scroll', () => {
+    if (Math.abs(track.scrollLeft - letzteLage) <= 1) return; // Bewegungen unter einem Pixel zählen nicht
+    letzteLage = track.scrollLeft;
     clearTimeout(ruheTimer);
     ruheTimer = setTimeout(zurRuhe, 420);
   }, { passive: true });

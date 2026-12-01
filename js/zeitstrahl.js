@@ -16,7 +16,7 @@
   const punkte = liste.map((k, i) => {
     const istAktuell = k.id === aktuellId;
     return '<li class="zs-station' + (i % 2 ? ' zs-station--unten' : '') + '">' +
-      '<a class="zs-item' + (istAktuell ? ' zs-item--aktuell' : '') + '" data-von="' + k.von + '" href="' + esc(new URL(k.pfad, basis).href) + '"' +
+      '<a class="zs-item' + (istAktuell ? ' zs-item--aktuell' : '') + '" data-stil="' + esc(k.id) + '" data-von="' + k.von + '" href="' + esc(new URL(k.pfad, basis).href) + '"' +
       (istAktuell ? ' aria-current="page"' : '') + '>' +
       '<span class="zs-punkt" aria-hidden="true"></span>' +
       '<span class="zs-karte"><span class="zs-jahr">' + esc(k.jahr) + '</span>' +
