@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zusammenfassung – Vormärz und Industrialisierung</title>
+<style>
+@font-face { font-family: "Fraktur"; src: url(../assets/fonts/unifrakturmaguntia-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni-moda-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni-moda-latin-900-normal.woff2) format("woff2"); font-weight: 900; }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni-moda-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Old Standard"; src: url(../assets/fonts/old-standard-tt-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Old Standard"; src: url(../assets/fonts/old-standard-tt-latin-400-italic.woff2) format("woff2"); font-style: italic; }
+@font-face { font-family: "Old Standard"; src: url(../assets/fonts/old-standard-tt-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Courier Prime"; src: url(../assets/fonts/courier-prime-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; src: url(../assets/fonts/courier-prime-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+
+@font-face { font-family: "Alegreya"; src: url(../assets/fonts/themen/alegreya-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Alegreya"; src: url(../assets/fonts/themen/alegreya-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+@font-face { font-family: "Alegreya"; src: url(../assets/fonts/themen/alegreya-latin-400-italic.woff2) format("woff2"); font-style: italic; }
+@font-face { font-family: "Alegreya SC"; src: url(../assets/fonts/themen/alegreya-sc-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 210mm; height: 297mm; padding: 10mm 11mm 9mm; background: #f3ecdb; color: #17140f;
+  font: 8.1pt/1.34 "Old Standard", Georgia, serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+b { font-weight: 700; }
+.red { color: #a8261d; }
+
+.meta { display: flex; justify-content: space-between; font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; border-bottom: .6pt solid #17140f; padding-bottom: 1.2mm; }
+.mast { font-family: "Fraktur", serif; font-size: 33pt; line-height: 1.05; text-align: center; margin: 1mm 0 .5mm; }
+.dateline { display: flex; justify-content: space-between; font-style: italic; font-size: 7.4pt; border-top: .6pt solid #17140f; border-bottom: 2.4pt double #17140f; padding: 1mm 0 1.2mm; }
+.title { font: 900 23pt/1 "Bodoni", serif; text-align: center; letter-spacing: -.01em; margin: 3mm 0 1mm; }
+.deck { text-align: center; font-style: italic; font-size: 8.6pt; color: #4b4337; margin-bottom: 3mm; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 5mm; }
+.col { display: flex; flex-direction: column; gap: 3mm; }
+.col + .col { border-left: .5pt solid rgba(23,20,15,.3); padding-left: 5mm; }
+section h2 { font: 700 10.5pt/1.15 "Bodoni", serif; border-bottom: .6pt solid #17140f; padding-bottom: .8mm; margin-bottom: 1.4mm; }
+section h2 small { display: block; font: 700 5.8pt "Courier Prime", monospace; letter-spacing: .16em; text-transform: uppercase; color: #a8261d; margin-bottom: .4mm; }
+li { position: relative; padding-left: 3mm; margin-bottom: .7mm; }
+li::before { content: "■"; position: absolute; left: 0; top: .2mm; font-size: 4.5pt; color: #a8261d; }
+.plain li { padding-left: 0; } .plain li::before { content: none; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .6mm 2mm; }
+dt { font: 700 7.6pt "Bodoni", serif; }
+.box { border: .7pt solid #17140f; padding: 1.6mm 2mm; text-align: center; }
+.box b { font-family: "Bodoni", serif; font-size: 9pt; }
+.arrow { text-align: center; line-height: 1; margin: .6mm 0; }
+.dots { display: grid; grid-template-columns: repeat(13, 1fr); gap: .7mm; width: 40mm; margin: 0 auto 1mm; }
+.dots i { display: block; aspect-ratio: 1; background: #17140f; }
+.dots i.c { background: none; border: .6pt solid #a8261d; border-radius: 50%; }
+.strike { text-decoration: line-through; text-decoration-color: #a8261d; text-decoration-thickness: 1pt; color: #4b4337; font-style: italic; }
+.pc { display: grid; grid-template-columns: 1fr; gap: 1.4mm; }
+.pc li { margin-bottom: .5mm; }
+.pc h3 { font: 700 6.4pt "Courier Prime", monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1mm; }
+.pc .minus h3 { color: #a8261d; }
+.pc li::before { content: "+"; font: 900 8pt "Bodoni", serif; top: -.6mm; color: #17140f; }
+.pc .minus li::before { content: "–"; color: #a8261d; }
+.timeline li { display: grid; grid-template-columns: 9mm 1fr; padding-left: 0; }
+.timeline li::before { content: none; }
+.timeline b { font: 900 8.4pt "Bodoni", serif; color: #a8261d; }
+.quote { margin-top: 1mm; padding: 1.4mm 0; border-top: 1.6pt double #17140f; border-bottom: 1.6pt double #17140f; text-align: center; font: italic 500 8.6pt/1.25 "Bodoni", serif; }
+.quote span { display: block; font: 400 5.8pt "Courier Prime", monospace; font-style: normal; margin-top: .6mm; color: #4b4337; }
+.saldo { margin-top: 1.6mm; padding: 1mm 0; border-top: .6pt solid #17140f; border-bottom: 2pt double #17140f; font: italic 500 8.4pt "Bodoni", serif; }
+footer { position: absolute; left: 11mm; right: 11mm; bottom: 7mm; display: flex; justify-content: space-between; gap: 6mm; border-top: .6pt solid #17140f; padding-top: 1.2mm; font: 400 5.8pt/1.35 "Courier Prime", monospace; color: #4b4337; }
+
+/* Vormärz: Alegreya statt Bodoni, Kupfer statt Rot */
+body { background: #efe7d5; color: #1e1c1a; }
+.red, section h2 small, li::before, .pc .minus h3, .pc .minus li::before, .timeline b { color: #9c3b22; }
+.mast { font: 700 27pt/1.1 "Alegreya SC", serif; letter-spacing: .02em; }
+.mast::before, .mast::after { content: "⚙"; font-size: .45em; vertical-align: .3em; margin: 0 .4em; color: #9c5a2e; }
+.title { font: 800 25pt/1 "Alegreya", serif; }
+section h2, dt, .box b, .pc li::before, .quote, .saldo { font-family: "Alegreya", serif; }
+.quote { font-weight: 400; }
+.timeline li { grid-template-columns: 11mm 1fr; }
+.timeline b { font-family: "Alegreya", serif; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="meta"><span>Sonderdruck</span><span>Zusammenfassung · 1 Seite</span><span>Geschichte</span></div>
+  <p class="mast">Die Rheinische Fackel</p>
+  <div class="dateline"><span>Vormärz und Industrialisierung in Deutschland, 1815–1848</span><span>Malte Liebscher</span></div>
+  <h1 class="title">Dampf und Zensur.</h1>
+  <p class="deck">Die Fürsten unterdrücken Freiheit und Einheit – zugleich verändern Eisenbahn und Fabriken das Land. Am Ende steht die Revolution von 1848.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section>
+        <h2><small>1 · Die Begriffe</small>Restauration, Vormärz, Biedermeier</h2>
+        <ul>
+          <li><b>Restauration</b> (1815–1830): Die Fürsten stellen die alte Ordnung von vor 1789 wieder her.</li>
+          <li><b>Vormärz</b> (meist 1830–1848): Zeit vor der Märzrevolution, politischer Aufbruch von Liberalen und Demokraten.</li>
+          <li><b>Biedermeier</b>: Rückzug des Bürgertums ins Private – Familie, Hausmusik, Lesezirkel, Gemütlichkeit.</li>
+        </ul>
+      </section>
+      <section>
+        <h2><small>2 · Das „System Metternich“</small>Ruhe und Ordnung um jeden Preis</h2>
+        <ul>
+          <li><b>Wartburgfest</b> 1817: Burschenschaften fordern Einheit und Freiheit.</li>
+          <li>1819: Student <b>Sand</b> ermordet den Dichter <b>Kotzebue</b>.</li>
+          <li><b>Karlsbader Beschlüsse</b> (20.9.1819): Pressezensur, Überwachung der Universitäten, Verbot der Burschenschaften, „Demagogenverfolgung“ (Mainzer Untersuchungskommission).</li>
+          <li>Der <b>Deutsche Bund</b> wird zum Werkzeug der Unterdrückung; die Beschlüsse gelten bis März 1848.</li>
+        </ul>
+      </section>
+      <section>
+        <h2><small>3 · Die Gegenkräfte</small>Einheit und Freiheit</h2>
+        <dl>
+          <dt>Liberale</dt><dd>Verfassung, Grundrechte, Pressefreiheit, Parlament; meist Monarchie mit Verfassung. Träger: Bildungs- und Besitzbürgertum.</dd>
+          <dt>Demokraten</dt><dd>Volkssouveränität, gleiches Wahlrecht, oft Republik.</dd>
+          <dt>National&shy;bewegung</dt><dd>ein deutscher Nationalstaat statt 39 Einzelstaaten; Farben Schwarz-Rot-Gold.</dd>
+        </dl>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2><small>4 · Aufbruch nach 1830</small>Julirevolution und Hambacher Fest</h2>
+        <ul>
+          <li><b>Julirevolution</b> 1830 in Paris: König Karl X. gestürzt. Belgien unabhängig, Aufstand in Polen. Neue Verfassungen in Sachsen, Kurhessen, Braunschweig, Hannover.</li>
+          <li><b>Hambacher Fest</b> (27.5.1832): 20.000–30.000 Menschen fordern ein freies, einiges Deutschland (Siebenpfeiffer, Wirth).</li>
+          <li>Reaktion: <b>Sechs und Zehn Artikel</b> 1832 – Verbot politischer Vereine, Versammlungen und der Farben; 1833 Frankfurter Wachensturm scheitert.</li>
+          <li><b>Göttinger Sieben</b> (1837): Professoren (u. a. Brüder Grimm) protestieren gegen den Verfassungsbruch in Hannover und werden entlassen.</li>
+          <li><b>Literatur:</b> „Junges Deutschland“ 1835 verboten; Heine (Paris), Büchner („Hessischer Landbote“ 1834: „Friede den Hütten! Krieg den Palästen!“), Hoffmann von Fallersleben („Lied der Deutschen“ 1841).</li>
+        </ul>
+      </section>
+      <section>
+        <h2><small>5 · Die Industrialisierung</small>Spät, dann schnell</h2>
+        <ul>
+          <li><b>Bremsen:</b> Kleinstaaterei, Zölle, Zünfte, wenig Kapital. Vorbild <b>England</b> (ab ca. 1760).</li>
+          <li><b>Antriebe:</b> Bauernbefreiung und Gewerbefreiheit (Preußen ab 1807/10), Bevölkerungswachstum, <b>Deutscher Zollverein</b> (1.1.1834, 18 Staaten, ohne Österreich, Führung Preußen).</li>
+          <li><b>Eisenbahn als Motor:</b> 1835 Nürnberg–Fürth („Adler“, 6 km), 1839 Leipzig–Dresden; ca. 470 km (1840) → ca. 5.900 km (1850). Bedarf an Kohle, Eisen, Maschinen (Borsig, Krupp).</li>
+          <li><b>Friedrich List:</b> Zollverein und Eisenbahn als „siamesische Zwillinge“.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2><small>6 · Die soziale Frage</small>Massenarmut (Pauperismus)</h2>
+        <ul>
+          <li>Bevölkerung 1800–1850: ca. 23 → 35 Mio., zu wenig Arbeit, niedrige Löhne.</li>
+          <li>Fabrikarbeit 12–16 Stunden, Kinderarbeit, kein Schutz bei Krankheit. Neue Schicht: <b>Proletariat</b>.</li>
+          <li><b>Weberaufstand</b> in Schlesien (Juni 1844), vom Militär niedergeschlagen; Heines Gedicht „Die schlesischen Weber“.</li>
+          <li><b>Hungerkrise</b> 1846/47 (Missernten, Kartoffelfäule).</li>
+        </ul>
+        <div class="pc" style="margin-top:1.2mm">
+          <div><h3>Antworten</h3>
+            <ul>
+              <li><b>Kirchen:</b> Wichern (Rauhes Haus 1833, Innere Mission), Kolping (Gesellenvereine)</li>
+              <li><b>Unternehmer:</b> Krupp (Krankenkasse 1836, Werkswohnungen)</li>
+              <li><b>Staat:</b> Preußisches Regulativ 1839 – keine Fabrikarbeit unter 9 Jahren</li>
+              <li><b>Sozialisten:</b> Marx/Engels, „Kommunistisches Manifest“ (Feb. 1848)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2><small>Zeitleiste</small>1815 bis März 1848</h2>
+        <ol class="timeline">
+          <li><b>1817</b><span>Wartburgfest</span></li>
+          <li><b>1819</b><span>Karlsbader Beschlüsse</span></li>
+          <li><b>1830</b><span>Julirevolution in Paris</span></li>
+          <li><b>1832</b><span>Hambacher Fest</span></li>
+          <li><b>1834</b><span>Deutscher Zollverein</span></li>
+          <li><b>1835</b><span>erste Eisenbahn Nürnberg–Fürth</span></li>
+          <li><b>1837</b><span>Göttinger Sieben</span></li>
+          <li><b>1844</b><span>Weberaufstand in Schlesien</span></li>
+          <li><b>1846/47</b><span>Hungerkrise</span></li>
+          <li><b>1848</b><span>Februarrevolution Paris, Märzrevolution</span></li>
+        </ol>
+      </section>
+      <section>
+        <h2><small>Merksatz</small>In einem Satz</h2>
+        <p>Im Vormärz unterdrückten die Fürsten die Forderungen nach <b>Einheit und Freiheit</b>, während Zollverein, Eisenbahn und Fabriken Deutschland wirtschaftlich zusammenwachsen ließen – politischer Druck und soziale Not mündeten 1848 in die <b>Revolution</b>.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Quellen: Kursbuch Geschichte (Vormärz und Industrialisierung), ergänzt durch eigene Recherche.</span>
+    <span>Scrollstory „Die Rheinische Fackel“ · Malte Liebscher</span>
+  </footer>
+</body>
+</html>

@@ -108,7 +108,9 @@ window.KURIERE = [
     "von": 1830,
     "bis": 1848,
     "pfad": "vormaerz/",
-    "status": "baustelle"
+    "status": "fertig",
+    "karte": "assets/img/karte-zollverein.webp",
+    "karte_titel": "Der Deutsche Zollverein mit seinen Eisenbahnen"
   },
   {
     "id": "revolution-1848",

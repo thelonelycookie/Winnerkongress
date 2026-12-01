@@ -35,7 +35,7 @@ Zeitstrahl sehen sie aus wie fertige Kuriere.
 | 1789 · Die Französische Revolution | `/franzoesische-revolution/` | Baustelle |
 | 1799 · Napoleon & das Ende des Alten Reiches | `/napoleon/` | Baustelle |
 | 1815 · Wiener Kongress & Deutscher Bund | `/` | fertig |
-| 1830 · Vormärz & Industrialisierung | `/vormaerz/` | Baustelle |
+| 1830 · Vormärz & Industrialisierung | `/vormaerz/` | fertig |
 | 1848 · Die Revolution 1848/49 | `/revolution-1848/` | Baustelle |
 | 1871 · Das Kaiserreich | `/kaiserreich/` | Baustelle |
 | 1884 · Der Imperialismus | `/imperialismus/` | Baustelle |
@@ -103,7 +103,11 @@ tailscale funnel --bg 8000
 | `assets/img/`, `assets/fonts/` | Bilder und Schriften |
 | `summary/zusammenfassung.html` | Vorlage der PDF-Zusammenfassung |
 | `downloads/Zusammenfassung-Wiener-Kongress.pdf` | die fertige PDF |
-| `tools/make-pdf.cjs` | erzeugt die PDF neu: `node tools/make-pdf.cjs` |
+| `tools/make-pdf.cjs` | erzeugt die PDF neu: `node tools/make-pdf.cjs` bzw. `node tools/make-pdf.cjs vormaerz` |
+| `vormaerz/index.html`, `css/vormaerz.css`, `js/vormaerz.js` | Kurier „Die Rheinische Fackel“ (Vormärz & Industrialisierung) |
+| `js/kurier-engine.js` | gemeinsame Scroll-Bausteine für neue Kuriere (Szenen pinnen, Stapel, Stempel, Textmarker) |
+| `summary/zusammenfassung-vormaerz.html`, `downloads/Zusammenfassung-Vormaerz.pdf` | Zusammenfassung zum Vormärz |
+| `tools/build-railmap.py` | zeichnet die Eisenbahnkarte 1835–1850 in den Vormärz-Kurier |
 | `tools/map-snippet.svg`, `tools/inject-map.py` | vereinfachte Karte des Bundes |
 | `tests/smoke.cjs` | automatischer Test: `node tests/smoke.cjs` |
 | `CREDITS.md` | Bildnachweise und Lizenzen |
