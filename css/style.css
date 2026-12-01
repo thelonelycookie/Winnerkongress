@@ -41,6 +41,7 @@
   --pad: clamp(1rem, 5vw, 4rem);
   --shadow-paper: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 24px rgba(0, 0, 0, .35), 0 30px 60px rgba(0, 0, 0, .35);
   /* feine Papierfaser, als SVG erzeugt – keine Bilddatei nötig */
+  --stamp-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .32 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -111,7 +112,10 @@ body::after { background-image: var(--noise); opacity: .55; }
   font: 700 1rem/1.05 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-align: center; white-space: nowrap;
   padding: .45rem .75rem; border: 3px solid currentColor; border-radius: 3px;
   outline: 1.5px solid currentColor; outline-offset: 3px;
-  transform: rotate(-5deg); filter: url(#ink);
+  transform: rotate(-5deg);
+  /* unregelmäßiger Farbauftrag als Maske (schneller und auf iPhones zuverlässiger als ein SVG-Filter) */
+  -webkit-mask-image: var(--stamp-mask); mask-image: var(--stamp-mask);
+  -webkit-mask-size: 150px; mask-size: 150px;
 }
 
 /* Etikett (Schreibmaschine, mit Klebestreifen) */
@@ -319,9 +323,8 @@ body::after { background-image: var(--noise); opacity: .55; }
 .tracing {
   width: min(88vw, 30rem, calc((calc(100 * var(--svh)) - 27rem) * .92)); min-width: 15rem;
   padding: clamp(.6rem, 2vw, 1rem) clamp(.6rem, 2vw, 1rem) .9rem;
-  background: rgba(247, 244, 236, .9); color: var(--ink);
+  background: rgba(247, 244, 236, .93); color: var(--ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 20px 44px rgba(0, 0, 0, .45);
-  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
   transform: rotate(1.2deg);
 }
 .map { width: 100%; height: auto; display: block; }

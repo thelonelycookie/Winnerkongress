@@ -131,6 +131,18 @@ große Bilder, gepinnte Szenen) – aber eigener Look, keine Kopie.
   Europakarte 1815, Spruner-Menke-Atlas „Deutschland zur Zeit des deutschen Bundes“,
   Wartburgfest, Kotzebue, Hambacher Fest, Zollverein-Karte, Napoleon verlässt Elba.
 
+## Übergänge und Geräte (Stand nach Überarbeitung)
+- **Ein durchgehender Schreibtisch** liegt fest hinter allen Kapiteln; die Kapitel gleiten darüber (keine Kanten).
+- **Überlappende Kapitel:** Jede Szene beginnt ihre Animation schon beim Hereinscrollen und rastet
+  (Pin) erst ein, wenn sie oben ankommt. Keine leeren Strecken zwischen den Kapiteln.
+- **„Kommen und gehen“** auf schmalen Bildschirmen: Bild und Zettel liegen übereinander; erst das
+  Bild, dann fliegt es hinaus und der Zettel kommt (Kongress, Ergebnisse, Verträge, Bund, Karte).
+- **Teil 1 → Teil 2:** Die Beilage legt sich als Papierbogen mit gerissener Kante über das stehende
+  Bild von 1866; nach dem Quiz reißt das Papier auf und gibt den Tisch für das Impressum frei.
+- **Geräte:** Handy (ab iPhone SE), Tablet hoch/quer, Laptop, Desktop – auf allen getesteten Größen
+  pinnen alle Kapitel. Szenen, die nicht passen würden, spielen automatisch ab statt zu pinnen.
+- **Online:** GitHub Pages, https://thelonelycookie.github.io/Winnerkongress/
+
 ## Zusammenfassung (PDF)
 Einseitiges Lernblatt im selben Look (Grundsätze, Ergebnisse, Struktur/Leistungen/Schwächen
 des Bundes, wichtige Daten). Wird aus einer Druck-HTML-Seite erzeugt und als fertige PDF ins
