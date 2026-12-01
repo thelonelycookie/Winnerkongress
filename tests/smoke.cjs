@@ -23,8 +23,8 @@ function serve() {
   });
 }
 
-const SECTIONS = ['titel', 'vorgeschichte', 'kongress', 'maechte', 'grundsaetze', 'ergebnisse', 'bund', 'karte', 'bilanz',
-  'hintergruende', 'quiz', 'abspann'];
+const SECTIONS = ['titel', 'vorgeschichte', 'kongress', 'maechte', 'grundsaetze', 'ergebnisse', 'vertraege', 'bund', 'karte',
+  'bilanz', 'ende', 'hintergruende', 'quiz', 'abspann'];
 const PDF = 'downloads/Zusammenfassung-Wiener-Kongress.pdf';
 
 let failures = 0;
@@ -77,7 +77,7 @@ async function run(browser, base, name, ctxOpts) {
 
   if (ctxOpts.reducedMotion === 'reduce') {
     const hidden = await page.evaluate(() => {
-      const els = [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, main figure, .chip, .flyer, .medal, .dot')];
+      const els = [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, main figure, .doc, .card, .tag, .stamp, .dot, .pin')];
       return els.filter((e) => {
         let n = e; let o = 1;
         while (n && n.nodeType === 1) { o *= parseFloat(getComputedStyle(n).opacity); n = n.parentElement; }

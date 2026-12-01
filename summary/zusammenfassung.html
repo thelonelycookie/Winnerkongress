@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zusammenfassung – Wiener Kongress und Deutscher Bund</title>
+<style>
+@font-face { font-family: "Fraktur"; src: url(../assets/fonts/unifrakturmaguntia-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni-moda-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni-moda-latin-900-normal.woff2) format("woff2"); font-weight: 900; }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni-moda-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Old Standard"; src: url(../assets/fonts/old-standard-tt-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Old Standard"; src: url(../assets/fonts/old-standard-tt-latin-400-italic.woff2) format("woff2"); font-style: italic; }
+@font-face { font-family: "Old Standard"; src: url(../assets/fonts/old-standard-tt-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: "Courier Prime"; src: url(../assets/fonts/courier-prime-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; src: url(../assets/fonts/courier-prime-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 210mm; height: 297mm; padding: 10mm 11mm 9mm; background: #f3ecdb; color: #17140f;
+  font: 8.1pt/1.34 "Old Standard", Georgia, serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+b { font-weight: 700; }
+.red { color: #a8261d; }
+
+.meta { display: flex; justify-content: space-between; font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; border-bottom: .6pt solid #17140f; padding-bottom: 1.2mm; }
+.mast { font-family: "Fraktur", serif; font-size: 33pt; line-height: 1.05; text-align: center; margin: 1mm 0 .5mm; }
+.dateline { display: flex; justify-content: space-between; font-style: italic; font-size: 7.4pt; border-top: .6pt solid #17140f; border-bottom: 2.4pt double #17140f; padding: 1mm 0 1.2mm; }
+.title { font: 900 23pt/1 "Bodoni", serif; text-align: center; letter-spacing: -.01em; margin: 3mm 0 1mm; }
+.deck { text-align: center; font-style: italic; font-size: 8.6pt; color: #4b4337; margin-bottom: 3mm; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 5mm; }
+.col { display: flex; flex-direction: column; gap: 3mm; }
+.col + .col { border-left: .5pt solid rgba(23,20,15,.3); padding-left: 5mm; }
+section h2 { font: 700 10.5pt/1.15 "Bodoni", serif; border-bottom: .6pt solid #17140f; padding-bottom: .8mm; margin-bottom: 1.4mm; }
+section h2 small { display: block; font: 700 5.8pt "Courier Prime", monospace; letter-spacing: .16em; text-transform: uppercase; color: #a8261d; margin-bottom: .4mm; }
+li { position: relative; padding-left: 3mm; margin-bottom: .7mm; }
+li::before { content: "■"; position: absolute; left: 0; top: .2mm; font-size: 4.5pt; color: #a8261d; }
+.plain li { padding-left: 0; } .plain li::before { content: none; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .6mm 2mm; }
+dt { font: 700 7.6pt "Bodoni", serif; }
+.box { border: .7pt solid #17140f; padding: 1.6mm 2mm; text-align: center; }
+.box b { font-family: "Bodoni", serif; font-size: 9pt; }
+.arrow { text-align: center; line-height: 1; margin: .6mm 0; }
+.dots { display: grid; grid-template-columns: repeat(13, 1fr); gap: .7mm; width: 40mm; margin: 0 auto 1mm; }
+.dots i { display: block; aspect-ratio: 1; background: #17140f; }
+.dots i.c { background: none; border: .6pt solid #a8261d; border-radius: 50%; }
+.strike { text-decoration: line-through; text-decoration-color: #a8261d; text-decoration-thickness: 1pt; color: #4b4337; font-style: italic; }
+.pc { display: grid; grid-template-columns: 1fr; gap: 1.4mm; }
+.pc li { margin-bottom: .5mm; }
+.pc h3 { font: 700 6.4pt "Courier Prime", monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1mm; }
+.pc .minus h3 { color: #a8261d; }
+.pc li::before { content: "+"; font: 900 8pt "Bodoni", serif; top: -.6mm; color: #17140f; }
+.pc .minus li::before { content: "–"; color: #a8261d; }
+.timeline li { display: grid; grid-template-columns: 9mm 1fr; padding-left: 0; }
+.timeline li::before { content: none; }
+.timeline b { font: 900 8.4pt "Bodoni", serif; color: #a8261d; }
+.quote { margin-top: 1mm; padding: 1.4mm 0; border-top: 1.6pt double #17140f; border-bottom: 1.6pt double #17140f; text-align: center; font: italic 500 8.6pt/1.25 "Bodoni", serif; }
+.quote span { display: block; font: 400 5.8pt "Courier Prime", monospace; font-style: normal; margin-top: .6mm; color: #4b4337; }
+.saldo { margin-top: 1.6mm; padding: 1mm 0; border-top: .6pt solid #17140f; border-bottom: 2pt double #17140f; font: italic 500 8.4pt "Bodoni", serif; }
+footer { position: absolute; left: 11mm; right: 11mm; bottom: 7mm; display: flex; justify-content: space-between; gap: 6mm; border-top: .6pt solid #17140f; padding-top: 1.2mm; font: 400 5.8pt/1.35 "Courier Prime", monospace; color: #4b4337; }
+</style>
+</head>
+<body>
+  <div class="meta"><span>Sonderdruck</span><span>Zusammenfassung · 1 Seite</span><span>Geschichte</span></div>
+  <p class="mast">Der Congreß-Bote</p>
+  <div class="dateline"><span>Der Wiener Kongress 1814/15 und der Deutsche Bund 1815–1866</span><span>Malte Liebscher &amp; Gregor Wolf</span></div>
+  <h1 class="title">Der Congress tanzt.</h1>
+  <p class="deck">Napoleon ist geschlagen. Fünf Großmächte ordnen Europa neu – und aus den deutschen Staaten wird ein Bund.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section>
+        <h2><small>1 · Der Kongress</small>Wien, Sept. 1814 – Juni 1815</h2>
+        <ul>
+          <li>Vereinbart im <b>Ersten Pariser Frieden</b> (Mai 1814): eine dauerhafte Friedensordnung für Europa.</li>
+          <li>Gesandte aus rund <b>200 Staaten und Städten</b> (alle außer dem Osmanischen Reich), Leitung: <b>Fürst Metternich</b>.</li>
+          <li>Arbeit in Kommissionen, aber die <b>fünf Großmächte</b> entscheiden.</li>
+          <li>März 1815: Napoleon kehrt von Elba zurück, endgültig besiegt bei <b>Waterloo</b> (18.6.1815).</li>
+        </ul>
+      </section>
+      <section>
+        <h2><small>2 · Die Pentarchie</small>Fünf Mächte, fünf Interessen</h2>
+        <dl>
+          <dt>Österreich</dt><dd>Mitteleuropa führen, Preußen begrenzen (Metternich)</dd>
+          <dt>Preußen</dt><dd>Sachsen gewinnen, wieder Großmacht werden (Hardenberg)</dd>
+          <dt>Russland</dt><dd>Königreich Polen unter russischer Herrschaft (Zar Alexander I.)</dd>
+          <dt>Großbritannien</dt><dd>Russland bremsen, Preußen stärken (Castlereagh)</dd>
+          <dt>Frankreich</dt><dd>zurück in den Kreis der Großmächte (Talleyrand)</dd>
+        </dl>
+        <p style="margin-top:1.2mm"><b>Krise um Polen und Sachsen:</b> Geheimabkommen vom 3.1.1815 (GB, Ö, F gegen P, R). Kompromiss: Sachsen wird geteilt, Russland erhält den Großteil Polens.</p>
+      </section>
+      <section>
+        <h2><small>3 · Die Grundsätze</small>Restauration · Legitimität · Solidarität</h2>
+        <ul>
+          <li><b>Restauration:</b> Ordnung von vor 1789 wiederherstellen, alte Dynastien, Vorrechte für Adel und Klerus.</li>
+          <li><b>Legitimität:</b> Herrschaft durch Tradition und Gottes Gnade, keine Mitbestimmung des Volkes.</li>
+          <li><b>Solidarität:</b> Fürsten halten zusammen gegen Revolutionen und Nationalbewegungen.</li>
+          <li>Ziel: <b>Gleichgewicht der fünf Großmächte</b>.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2><small>4 · Die Ergebnisse</small>Wiener Schlussakte, 9. Juni 1815</h2>
+        <ul>
+          <li><b>Russland:</b> Großteil Polens („Kongresspolen“)</li>
+          <li><b>Preußen:</b> Rheinland, Westfalen, Nord-Sachsen</li>
+          <li><b>Österreich:</b> Lombardei und Venetien</li>
+          <li><b>Großbritannien:</b> Malta, Ceylon, Kapkolonie; Ächtung des Sklavenhandels</li>
+          <li><b>Frankreich:</b> Grenzen von 1792 (nach Napoleons Rückkehr etwas verkleinert)</li>
+          <li>Gewinne der Großmächte gehen auf Kosten kleinerer Staaten.</li>
+        </ul>
+      </section>
+      <section>
+        <h2><small>5 · Das Wiener System</small>Ein „Sicherheitsrat“ Europas</h2>
+        <ul>
+          <li><b>Heilige Allianz</b> (26.9.1815): Russland, Österreich, Preußen; Gottesgnadentum, Beistand gegen Revolutionen.</li>
+          <li><b>Quadrupelallianz</b> (20.11.1815): regelmäßige Konferenzen; ab <b>Aachen 1818</b> mit Frankreich.</li>
+          <li>Krisen per Konferenz gelöst, z. B. Julirevolution 1830, Unabhängigkeit Belgiens.</li>
+          <li>Kritik: labiler Friede aus Machtinteresse und Angst vor Revolution. Später Vorbild für die <b>UN</b>.</li>
+        </ul>
+        <p class="quote">„ein Jahrhundert relativ dauerhaften europäischen Frieden“<span>Werner Conze</span></p>
+      </section>
+      <section>
+        <h2><small>7 · Die Bilanz</small>Leistungen und Schwächen</h2>
+        <div class="pc">
+          <div><h3>Leistungen</h3>
+            <ul>
+              <li>Frieden zwischen den deutschen Staaten bis 1866</li>
+              <li>gemeinsamer Schutz nach außen</li>
+              <li>erste Verfassungen (Bayern, Baden, Württemberg 1818/19)</li>
+              <li>Wirtschaft wächst zusammen (Zollverein 1834, außerhalb des Bundes)</li>
+            </ul>
+          </div>
+          <div class="minus"><h3>Schwächen</h3>
+            <ul>
+              <li>kein Nationalstaat</li>
+              <li>keine Regierung, kaum handlungsfähig</li>
+              <li>Unterdrückung: Zensur, Verbot der Burschenschaften (1819)</li>
+              <li>Machtkampf Preußen – Österreich, Ende 1866</li>
+            </ul>
+          </div>
+        </div>
+        <p class="saldo">Saldo: Frieden – ja. Einheit und Freiheit – nein.</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2><small>6 · Der Deutsche Bund</small>Kein Reich, sondern ein Staatenbund</h2>
+        <p style="margin-bottom:1.6mm">Gegründet mit der <b>Deutschen Bundesakte</b> (8.6.1815), Teil der Wiener Schlussakte. Ein Kompromiss: Die Einzelstaaten wollten selbstständig bleiben, die Großmächte wollten kein starkes Deutschland.</p>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+        <p style="text-align:center"><b>35 Fürstenstaaten + 4 freie Städte</b><br>(Preußen und Österreich nur mit ihren deutschen Gebieten)</p>
+        <p class="arrow">↓</p>
+        <div class="box"><b>Bundesversammlung („Bundestag“)</b><br>Frankfurt am Main · Gesandte aller Staaten · Vorsitz: Österreich</div>
+        <p style="margin-top:1.4mm;text-align:center"><span class="red" style="font:700 6pt 'Courier Prime',monospace;letter-spacing:.14em">WAS FEHLTE:</span> <span class="strike">gemeinsame Regierung</span> · <span class="strike">Staatsoberhaupt</span> · <span class="strike">Nationalstaat</span></p>
+      </section>
+      <section>
+        <h2><small>Zeitleiste</small>Von der Revolution bis 1866</h2>
+        <ol class="timeline">
+          <li><b>1789</b><span>Französische Revolution</span></li>
+          <li><b>1806</b><span>Ende des Heiligen Römischen Reiches</span></li>
+          <li><b>1813</b><span>Völkerschlacht bei Leipzig</span></li>
+          <li><b>1814</b><span>Erster Pariser Frieden, Kongress beginnt</span></li>
+          <li><b>1815</b><span>Bundesakte (8.6.), Schlussakte (9.6.), Waterloo</span></li>
+          <li><b>1817</b><span>Wartburgfest der Burschenschaften</span></li>
+          <li><b>1819</b><span>Karlsbader Beschlüsse</span></li>
+          <li><b>1832</b><span>Hambacher Fest</span></li>
+          <li><b>1834</b><span>Deutscher Zollverein (ohne Österreich)</span></li>
+          <li><b>1848</b><span>Revolution, Nationalversammlung</span></li>
+          <li><b>1866</b><span>Deutscher Krieg, Auflösung des Bundes</span></li>
+        </ol>
+      </section>
+      <section>
+        <h2><small>Merksatz</small>In einem Satz</h2>
+        <p>Der Wiener Kongress schuf ein <b>Gleichgewicht der fünf Großmächte</b> und eine Ordnung der Fürsten gegen Revolutionen. Der <b>Deutsche Bund</b> sicherte 50 Jahre Frieden, blieb aber ohne Regierung und verweigerte Einheit und Freiheit.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Quellen: Lehrbuch Geschichte, Kap. 2 „Die europäische Friedensordnung des Wiener Systems“, S. 64–67, ergänzt durch eigene Recherche.</span>
+    <span>Scrollstory „Der Congreß-Bote“ · Malte Liebscher &amp; Gregor Wolf</span>
+  </footer>
+</body>
+</html>
