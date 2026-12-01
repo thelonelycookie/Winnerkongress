@@ -560,13 +560,6 @@
         <path d="M8 62 H112 M4 67 H116"/>
       </g>
     </symbol>
-    <!-- Stempelfarbe: unregelmäßiger Farbauftrag -->
-    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="noise"/>
-      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.15 1.55" result="mask"/>
-      <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
-      <feDisplacementMap in="inked" in2="noise" scale="1.6"/>
-    </filter>
   </defs>
 </svg>
 
