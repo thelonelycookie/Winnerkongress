@@ -34,6 +34,8 @@ Für die Website wurden sie zugeschnitten, verkleinert und teils farblich angegl
 ## Schriften (SIL Open Font License 1.1, über Fontsource)
 UnifrakturMaguntia · Bodoni Moda · Old Standard TT · Courier Prime · Barlow Condensed (Baustellen-Schilder und Leiste)
 
+Titelschriften der Kuriere (SIL OFL 1.1, Special Elite: Apache 2.0): Grenze Gotisch (Reformation) · IM Fell Double Pica (Absolutismus) · Libre Baskerville (Französische Revolution) · Cinzel (Napoleon) · Alegreya (1848) · UnifrakturCook (Kaiserreich) · Stardos Stencil & Special Elite (Erster Weltkrieg) · Josefin Sans (Weimarer Republik) · Archivo Narrow (Nationalsozialismus) · Jost (Geteiltes Deutschland)
+
 ## Software
 GSAP 3 & ScrollTrigger – GreenSock „Standard no charge license“ (https://gsap.com/standard-license)
 

@@ -1,0 +1,136 @@
+/* =====================================================================
+   Stile der Kuriere – eine Grundversion, je Epoche eigene Farben & Titelschrift
+   Jeder Kurier setzt über [data-stil="<id>"] dieselben Variablen:
+   --t-paper  Papier/Fläche     --t-ink     Schrift auf dem Papier
+   --t-akzent Hauptakzent       --t-akzent2 zweiter Akzent
+   --t-titel  Titelschrift      --t-gross   Großbuchstaben ja/nein
+   --t-deko   Zierzeichen       --t-grund   Hintergrund-Tönung der Seite
+   ===================================================================== */
+@font-face { font-family: "Grenze Gotisch"; src: url(../assets/fonts/themen/grenze-gotisch-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IM Fell Double Pica"; src: url(../assets/fonts/themen/im-fell-double-pica-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; src: url(../assets/fonts/themen/libre-baskerville-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url(../assets/fonts/themen/cinzel-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url(../assets/fonts/themen/cinzel-latin-900-normal.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Alegreya"; src: url(../assets/fonts/themen/alegreya-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "UnifrakturCook"; src: url(../assets/fonts/themen/unifrakturcook-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Stardos Stencil"; src: url(../assets/fonts/themen/stardos-stencil-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Special Elite"; src: url(../assets/fonts/themen/special-elite-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Josefin Sans"; src: url(../assets/fonts/themen/josefin-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Archivo Narrow"; src: url(../assets/fonts/themen/archivo-narrow-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../assets/fonts/themen/jost-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Grundversion */
+[data-stil] {
+  --t-paper: #efe7d4; --t-ink: #17140f; --t-akzent: #a8261d; --t-akzent2: #17140f;
+  --t-titel: "Bodoni", "Bodoni Moda", Georgia, serif; --t-gewicht: 700; --t-gross: none; --t-sperr: 0;
+  --t-deko: "✦"; --t-grund: linear-gradient(transparent, transparent);
+}
+
+/* 1517 – Reformation: Flugschrift, Textura, Rubrizierungsrot */
+[data-stil="reformation"] {
+  --t-paper: #ede1c3; --t-ink: #1b1410; --t-akzent: #9e1b1b; --t-akzent2: #1b1410;
+  --t-titel: "Grenze Gotisch", "UnifrakturMaguntia", serif; --t-deko: "❧"; --t-grund: linear-gradient(rgba(120, 80, 30, .16), rgba(120, 80, 30, .16));
+}
+/* 1648 – Absolutismus: Barock, Königsblau und Gold */
+[data-stil="absolutismus"] {
+  --t-paper: #f3ead2; --t-ink: #142a5c; --t-akzent: #b8902e; --t-akzent2: #142a5c;
+  --t-titel: "IM Fell Double Pica", Georgia, serif; --t-gewicht: 400; --t-deko: "⚜"; --t-grund: linear-gradient(rgba(20, 42, 92, .28), rgba(20, 42, 92, .28));
+}
+/* 1789 – Französische Revolution: Trikolore, klassizistische Antiqua */
+[data-stil="franzoesische-revolution"] {
+  --t-paper: #f5f2ea; --t-ink: #14213d; --t-akzent: #c1121f; --t-akzent2: #1d3f8a;
+  --t-titel: "Libre Baskerville", Georgia, serif; --t-deko: "★"; --t-grund: linear-gradient(90deg, rgba(29, 63, 138, .22), transparent 40%, transparent 60%, rgba(193, 18, 31, .22));
+}
+/* 1799 – Napoleon: Empire – kaiserliches Grün, Gold, Purpurrot, Kapitalis */
+[data-stil="napoleon"] {
+  --t-paper: #0f3b2e; --t-ink: #e8c968; --t-akzent: #a11d2b; --t-akzent2: #d4af37;
+  --t-titel: "Cinzel", "Trajan Pro", Georgia, serif; --t-gewicht: 900; --t-gross: uppercase; --t-sperr: .06em;
+  --t-deko: "❦"; --t-grund: radial-gradient(80% 60% at 50% 30%, rgba(212, 175, 55, .16), transparent 70%), linear-gradient(rgba(15, 59, 46, .35), rgba(15, 59, 46, .35));
+}
+/* 1815 – Wiener Kongress: Zeitung & Archiv (Der Congreß-Bote) */
+[data-stil="wiener-kongress"] {
+  --t-paper: #efe7d4; --t-ink: #17140f; --t-akzent: #a8261d;
+  --t-titel: "Fraktur", "UnifrakturMaguntia", serif; --t-gewicht: 400; --t-deko: "—";
+}
+/* 1848 – Revolution: Schwarz-Rot-Gold, kräftige Renaissance-Antiqua */
+[data-stil="revolution-1848"] {
+  --t-paper: #f1ead8; --t-ink: #121212; --t-akzent: #c8102e; --t-akzent2: #d9a400;
+  --t-titel: "Alegreya", Georgia, serif; --t-gewicht: 800; --t-deko: "✶";
+  --t-grund: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(200, 16, 46, .14) 55%, rgba(217, 164, 0, .14));
+}
+/* 1871 – Kaiserreich: Fraktur, Schwarz-Weiß-Rot */
+[data-stil="kaiserreich"] {
+  --t-paper: #f2eee4; --t-ink: #101010; --t-akzent: #b01c1c; --t-akzent2: #101010;
+  --t-titel: "UnifrakturCook", "UnifrakturMaguntia", serif; --t-deko: "❖"; --t-grund: linear-gradient(rgba(176, 28, 28, .1), rgba(176, 28, 28, .1));
+}
+/* 1914 – Erster Weltkrieg: Feldgrau, Khaki, Schablonenschrift */
+[data-stil="erster-weltkrieg"] {
+  --t-paper: #d8d0b6; --t-ink: #2e3324; --t-akzent: #7a1f1f; --t-akzent2: #5d6450;
+  --t-titel: "Stardos Stencil", Impact, sans-serif; --t-gross: uppercase; --t-sperr: .04em; --t-deko: "✕";
+  --t-grund: linear-gradient(rgba(93, 100, 80, .3), rgba(93, 100, 80, .3));
+}
+/* 1919 – Weimarer Republik: Bauhaus – Rot, Gelb, Schwarz, geometrische Grotesk */
+[data-stil="weimarer-republik"] {
+  --t-paper: #f2ecdf; --t-ink: #111; --t-akzent: #d1271f; --t-akzent2: #f2b705;
+  --t-titel: "Josefin Sans", "Futura", sans-serif; --t-gross: uppercase; --t-sperr: .08em; --t-deko: "■";
+  --t-grund: linear-gradient(135deg, rgba(209, 39, 31, .16), transparent 45%, rgba(242, 183, 5, .1));
+}
+/* 1933 – Nationalsozialismus: bewusst nüchtern – Dokumente/Akten, keine Propaganda-Ästhetik */
+[data-stil="nationalsozialismus"] {
+  --t-paper: #e6e3dc; --t-ink: #1d1d1d; --t-akzent: #6b6b6b; --t-akzent2: #1d1d1d;
+  --t-titel: "Archivo Narrow", "Arial Narrow", sans-serif; --t-gross: uppercase; --t-sperr: .05em; --t-deko: "·";
+  --t-grund: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3));
+}
+/* 1949 – Geteiltes Deutschland: Beton, West-Blau und Ost-Rot, moderne Grotesk */
+[data-stil="geteiltes-deutschland"] {
+  --t-paper: #eceae6; --t-ink: #1d2733; --t-akzent: #1f4e8c; --t-akzent2: #b3202a;
+  --t-titel: "Jost", "Futura", sans-serif; --t-deko: "│";
+  --t-grund: linear-gradient(90deg, rgba(31, 78, 140, .18) 0 50%, rgba(179, 32, 42, .16) 50% 100%);
+}
+
+/* ---------- Anwendung: Leiste ---------- */
+.kl-item[data-stil] .kl-name {
+  font-family: var(--t-titel); font-weight: var(--t-gewicht); text-transform: var(--t-gross); letter-spacing: var(--t-sperr);
+}
+.kl-item[data-stil].kl-fokus .kl-innen, .kl-item[data-stil][aria-current="page"] .kl-innen, .kl-item[data-stil].kl-oeffnet .kl-innen {
+  color: var(--t-ink); background: var(--t-paper); border-color: var(--t-akzent);
+  box-shadow: inset 0 -3px 0 var(--t-akzent2), 0 3px 10px rgba(0, 0, 0, .45);
+}
+.kl-item[data-stil].kl-fokus .kl-jahr, .kl-item[data-stil][aria-current="page"] .kl-jahr { color: var(--t-akzent); }
+[data-stil="napoleon"].kl-item.kl-fokus .kl-jahr, [data-stil="napoleon"].kl-item[aria-current="page"] .kl-jahr { color: #e8c968; }
+
+/* ---------- Anwendung: Zeitstrahl ---------- */
+.zs-item[data-stil] .zs-name { font-family: var(--t-titel); font-weight: var(--t-gewicht); text-transform: var(--t-gross); letter-spacing: var(--t-sperr); }
+.zs-item[data-stil] .zs-karte { box-shadow: inset 3px 0 0 var(--t-akzent); }
+.zs-item[data-stil]:hover .zs-karte, .zs-item[data-stil]:focus-visible .zs-karte, .zs-item[data-stil].zs-item--aktuell .zs-karte {
+  background: var(--t-paper); color: var(--t-ink); border-color: var(--t-akzent);
+}
+.zs-item[data-stil]:hover .zs-jahr, .zs-item[data-stil].zs-item--aktuell .zs-jahr { color: var(--t-akzent); }
+.zs-item[data-stil]:hover .zs-zeit, .zs-item[data-stil].zs-item--aktuell .zs-zeit { color: var(--t-ink); opacity: .7; }
+[data-stil="napoleon"].zs-item:hover .zs-jahr, [data-stil="napoleon"].zs-item--aktuell .zs-jahr { color: #e8c968; }
+
+/* ---------- Anwendung: Baustellen-Seite ---------- */
+body[data-stil]::before { /* Epochen-Tönung über dem Schreibtisch */
+  background: var(--t-grund), radial-gradient(90% 70% at 50% 0%, rgba(255, 236, 200, .08), transparent 70%), radial-gradient(140% 110% at 50% 45%, #2b2722, #1a1815 62%, #110f0d);
+}
+.bs-kopf {
+  width: min(92vw, 34rem); padding: .9rem 1.2rem .8rem; text-align: center; color: var(--t-ink); background: var(--t-paper);
+  border-top: 4px double var(--t-akzent); border-bottom: 4px double var(--t-akzent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .45);
+  transform: rotate(-.6deg);
+}
+.bs-kopf-zeile { display: flex; justify-content: space-between; font: 700 .64rem "Courier Prime", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--t-akzent); }
+.bs-kopf-name {
+  margin: .35rem 0 .25rem; font-family: var(--t-titel); font-weight: var(--t-gewicht); text-transform: var(--t-gross); letter-spacing: var(--t-sperr);
+  font-size: clamp(1.7rem, 7.5vw, 2.8rem); line-height: 1.05;
+}
+.bs-kopf-name::before, .bs-kopf-name::after { content: var(--t-deko); color: var(--t-akzent2); font-size: .55em; vertical-align: .25em; margin: 0 .45em; }
+.bs-kopf-unter { font: italic 400 .82rem "Old Standard", Georgia, serif; opacity: .75; }
+[data-stil="napoleon"] .bs-kopf { border-color: #d4af37; box-shadow: inset 0 0 0 2px rgba(212, 175, 55, .55), 0 14px 34px rgba(0, 0, 0, .5); }
+[data-stil="napoleon"] .bs-kopf-zeile { color: #d4af37; }
+[data-stil="erster-weltkrieg"] .bs-kopf-unter { font-family: "Special Elite", "Courier Prime", monospace; font-style: normal; }
+[data-stil="weimarer-republik"] .bs-kopf { border-top: 6px solid var(--t-akzent); border-bottom: 6px solid #111; }
+[data-stil="geteiltes-deutschland"] .bs-kopf { border-top-color: var(--t-akzent); border-bottom-color: var(--t-akzent2); }
+.baustelle .bs-kicker { color: color-mix(in srgb, var(--t-akzent2, #b3a88f) 35%, #b3a88f); }
+/* lange Namen (z. B. NATIONALSOZIALISMUS in Versalien) dürfen getrennt werden */
+.zs-name { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }

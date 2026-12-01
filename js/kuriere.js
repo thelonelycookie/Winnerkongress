@@ -3,6 +3,7 @@ window.KURIERE = [
   {
     "id": "reformation",
     "jahr": "1517",
+    "zeitung": "Wittenberger Flugblatt",
     "thema": "Reformation & Dreißigjähriger Krieg",
     "kurz": "Reformation",
     "zeitraum": "1517–1648",
@@ -14,6 +15,7 @@ window.KURIERE = [
   {
     "id": "absolutismus",
     "jahr": "1648",
+    "zeitung": "Der Hof-Courier",
     "thema": "Absolutismus & Aufklärung",
     "kurz": "Absolutismus",
     "zeitraum": "1648–1789",
@@ -25,6 +27,7 @@ window.KURIERE = [
   {
     "id": "franzoesische-revolution",
     "jahr": "1789",
+    "zeitung": "Der Volksfreund",
     "thema": "Die Französische Revolution",
     "kurz": "Französische Revolution",
     "zeitraum": "1789–1799",
@@ -36,6 +39,7 @@ window.KURIERE = [
   {
     "id": "napoleon",
     "jahr": "1799",
+    "zeitung": "Bulletin der Großen Armee",
     "thema": "Napoleon & das Ende des Alten Reiches",
     "kurz": "Napoleon",
     "zeitraum": "1799–1815",
@@ -49,7 +53,7 @@ window.KURIERE = [
     "jahr": "1815",
     "zeitung": "Der Congreß-Bote",
     "thema": "Wiener Kongress & Deutscher Bund",
-    "kurz": "Der Congreß-Bote",
+    "kurz": "Wiener Kongress",
     "zeitraum": "1814–1866",
     "von": 1814,
     "bis": 1866,
@@ -61,6 +65,7 @@ window.KURIERE = [
   {
     "id": "revolution-1848",
     "jahr": "1848",
+    "zeitung": "Die Freie Presse",
     "thema": "Revolution 1848/49",
     "kurz": "Revolution 1848/49",
     "zeitraum": "1848–1849",
@@ -72,6 +77,7 @@ window.KURIERE = [
   {
     "id": "kaiserreich",
     "jahr": "1871",
+    "zeitung": "Der Reichs-Kurier",
     "thema": "Das Kaiserreich",
     "kurz": "Kaiserreich",
     "zeitraum": "1871–1918",
@@ -83,6 +89,7 @@ window.KURIERE = [
   {
     "id": "erster-weltkrieg",
     "jahr": "1914",
+    "zeitung": "Feldpost-Kurier",
     "thema": "Der Erste Weltkrieg",
     "kurz": "Erster Weltkrieg",
     "zeitraum": "1914–1918",
@@ -94,6 +101,7 @@ window.KURIERE = [
   {
     "id": "weimarer-republik",
     "jahr": "1919",
+    "zeitung": "Die Republik",
     "thema": "Die Weimarer Republik",
     "kurz": "Weimarer Republik",
     "zeitraum": "1918–1933",
@@ -105,8 +113,9 @@ window.KURIERE = [
   {
     "id": "nationalsozialismus",
     "jahr": "1933",
+    "zeitung": "Akte 1933–1945",
     "thema": "Der Nationalsozialismus",
-    "kurz": "Nationalsozialismus",
+    "kurz": "National­sozialismus",
     "zeitraum": "1933–1945",
     "von": 1933,
     "bis": 1945,
@@ -116,6 +125,7 @@ window.KURIERE = [
   {
     "id": "geteiltes-deutschland",
     "jahr": "1949",
+    "zeitung": "Ost & West",
     "thema": "Das geteilte Deutschland",
     "kurz": "Geteiltes Deutschland",
     "zeitraum": "1949–1990",

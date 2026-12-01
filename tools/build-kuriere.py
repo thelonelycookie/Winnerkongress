@@ -49,8 +49,9 @@ VORLAGE = '''<!DOCTYPE html>
 <link rel="stylesheet" href="../css/leiste.css">
 <link rel="stylesheet" href="../css/baustelle.css">
 <link rel="stylesheet" href="../css/zeitstrahl.css">
+<link rel="stylesheet" href="../css/themen.css">
 </head>
-<body data-kurier="{id}">
+<body data-kurier="{id}" data-stil="{id}">
 <script src="../js/kuriere.js"></script>
 <script src="../js/kurier-leiste.js"></script>
 <!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
@@ -60,6 +61,11 @@ VORLAGE = '''<!DOCTYPE html>
   <div class="bs-band bs-band--oben" aria-hidden="true"><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span></div>
   <div class="bs-buehne">
     <p class="bs-kicker">Kurier · {zeitraum}</p>
+    <header class="bs-kopf">
+      <div class="bs-kopf-zeile"><span>Nro. 1</span><span>{jahr}</span></div>
+      <p class="bs-kopf-name">{zeitung}</p>
+      <p class="bs-kopf-unter">Titelblatt in Vorbereitung</p>
+    </header>
     <div class="bs-schild-gruppe">
       <span class="bs-lampe bs-lampe--links" aria-hidden="true"></span>
       <span class="bs-lampe bs-lampe--rechts" aria-hidden="true"></span>
@@ -87,10 +93,10 @@ for k in kuriere:
     hinweis = 'Bis hier fertig gebaut ist, schau gern in die anderen Kuriere oben in der Leiste.'
     if fertig:
         hinweis = ('Bis hier fertig gebaut ist: <a href="../{}">{} ({}) lesen&nbsp;→</a>'
-                   .format(html.escape(fertig['pfad']), html.escape(fertig['zeitung']), html.escape(fertig['jahr'])))
+                   .format(html.escape(fertig['pfad']), html.escape(fertig['kurz']), html.escape(fertig['jahr'])))
     seite = VORLAGE.format(
         id=html.escape(k['id']), thema=html.escape(k['thema']), zeitraum=html.escape(k['zeitraum']),
-        jahr=html.escape(k['jahr']), warn=WARN, helm=HELM, hinweis=hinweis)
+        jahr=html.escape(k['jahr']), zeitung=html.escape(k['zeitung']), warn=WARN, helm=HELM, hinweis=hinweis)
     ziel = ROOT / k['pfad'] / 'index.html'
     ziel.parent.mkdir(parents=True, exist_ok=True)
     ziel.write_text(seite, encoding='utf-8')
