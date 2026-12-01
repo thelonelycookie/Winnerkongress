@@ -1,0 +1,97 @@
+"""Erzeugt aus kuriere.json:
+   - js/kuriere.js           (Daten für die Kurier-Leiste)
+   - <pfad>/index.html       (Baustellen-Seite für jeden Kurier mit status "baustelle")
+Start im Projektordner:  python3 tools/build-kuriere.py
+"""
+import html
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+daten = json.loads((ROOT / 'kuriere.json').read_text(encoding='utf-8'))
+kuriere = daten['kuriere']
+
+# --- Daten für die Leiste ---
+felder = ('id', 'jahr', 'zeitung', 'thema', 'kurz', 'zeitraum', 'pfad', 'status')
+schlank = [{f: k[f] for f in felder if f in k} for k in kuriere]
+(ROOT / 'js' / 'kuriere.js').write_text(
+    '/* automatisch erzeugt aus kuriere.json – nicht von Hand ändern (python3 tools/build-kuriere.py) */\n'
+    'window.KURIERE = ' + json.dumps(schlank, ensure_ascii=False, indent=2) + ';\n',
+    encoding='utf-8')
+
+fertig = next((k for k in kuriere if k['status'] == 'fertig'), None)
+
+WARN = ('<svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 4 L96 84 H4 Z" fill="#fff" stroke="#c4161c" '
+        'stroke-width="9" stroke-linejoin="round"/><rect x="45" y="30" width="10" height="30" rx="3" fill="#141210"/>'
+        '<circle cx="50" cy="70" r="6" fill="#141210"/></svg>')
+HELM = ('<svg class="bs-gebot" viewBox="0 0 100 100" role="img" aria-label="Gebotszeichen: Kopfschutz benutzen">'
+        '<defs><clipPath id="kreis"><circle cx="50" cy="50" r="43"/></clipPath></defs>'
+        '<circle cx="50" cy="50" r="49" fill="#fff"/><circle cx="50" cy="50" r="44" fill="#1d5ba8"/>'
+        '<g clip-path="url(#kreis)" fill="#fff">'
+        '<path d="M22 100 Q22 76 50 76 Q78 76 78 100 Z"/>'
+        '<ellipse cx="50" cy="61" rx="13" ry="15"/>'
+        '<path d="M29 50 Q29 25 50 25 Q71 25 71 50 Z" stroke="#1d5ba8" stroke-width="2.5"/>'
+        '<rect x="24" y="49" width="52" height="6" rx="2" stroke="#1d5ba8" stroke-width="2.5"/>'
+        '<rect x="47.5" y="27" width="5" height="22" fill="#1d5ba8" opacity=".55"/>'
+        '</g></svg>')
+
+VORLAGE = '''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baustelle: {thema} – Kuriere für den Geschichtskurs</title>
+<meta name="description" content="Hier entsteht der Kurier zum Thema {thema} ({zeitraum}).">
+<meta name="theme-color" content="#181613">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/leiste.css">
+<link rel="stylesheet" href="../css/baustelle.css">
+</head>
+<body data-kurier="{id}">
+<script src="../js/kuriere.js"></script>
+<script src="../js/kurier-leiste.js"></script>
+<!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
+<main class="baustelle">
+  <div class="bs-band bs-band--oben" aria-hidden="true"><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span></div>
+  <div class="bs-buehne">
+    <p class="bs-kicker">Kurier · {jahr}</p>
+    <div class="bs-schild-gruppe">
+      <span class="bs-lampe bs-lampe--links" aria-hidden="true"></span>
+      <span class="bs-lampe bs-lampe--rechts" aria-hidden="true"></span>
+      <article class="bs-schild">
+        <div class="bs-warn">{warn}<p class="bs-achtung">Achtung</p></div>
+        <h1 class="bs-baustelle">Baustelle</h1>
+        <div class="bs-trenner" aria-hidden="true"></div>
+        <p class="bs-text">Hier entsteht der Kurier zum Thema</p>
+        <p class="bs-thema">{thema}</p>
+        <p class="bs-zeit">{zeitraum}</p>
+        <div class="bs-gebot-reihe">{helm}<p class="bs-helmpflicht">Helmpflicht!</p></div>
+        <p class="bs-klein">Betreten der Baustelle verboten · Eltern haften für ihre Kinder</p>
+      </article>
+      <div class="bs-pfosten" aria-hidden="true"><i></i><i></i></div>
+    </div>
+    <p class="bs-hinweis">{hinweis}</p>
+  </div>
+  <div class="bs-band bs-band--unten" aria-hidden="true"><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span></div>
+  <p class="bs-fuss">Kuriere für den Geschichtskurs</p>
+</main>
+</body>
+</html>
+'''
+
+for k in kuriere:
+    if k['status'] != 'baustelle':
+        continue
+    hinweis = 'Bis hier fertig gebaut ist, schau gern in die anderen Kuriere oben in der Leiste.'
+    if fertig:
+        hinweis = ('Bis hier fertig gebaut ist: <a href="../{}">{} ({}) lesen&nbsp;→</a>'
+                   .format(html.escape(fertig['pfad']), html.escape(fertig['zeitung']), html.escape(fertig['jahr'])))
+    seite = VORLAGE.format(
+        id=html.escape(k['id']), thema=html.escape(k['thema']), zeitraum=html.escape(k['zeitraum']),
+        jahr=html.escape(k['jahr']), warn=WARN, helm=HELM, hinweis=hinweis)
+    ziel = ROOT / k['pfad'] / 'index.html'
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(seite, encoding='utf-8')
+    print('Baustelle:', ziel.relative_to(ROOT))
+print('Leistendaten: js/kuriere.js (' + str(len(kuriere)) + ' Kuriere)')

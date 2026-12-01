@@ -17,6 +17,33 @@ sich bei jedem neuen Commit automatisch.)
 Die Seite besteht nur aus statischen Dateien. Sie braucht keine Installation und kein Internet,
 weil alle Schriften und Bilder im Projekt liegen.
 
+## Kuriere für den Geschichtskurs
+
+Die Seite ist der erste von mehreren **Kurieren**, je eine Zeitung pro Thema im Stil ihrer Zeit.
+Oben liegt eine wischbare **Kurier-Leiste**. Noch nicht gebaute Themen sind **Baustellen**
+(„Achtung Baustelle – Helmpflicht!“).
+
+| Kurier | Adresse | Stand |
+|---|---|---|
+| 1815 · Der Congreß-Bote (Wiener Kongress & Deutscher Bund) | `/` | fertig |
+| 1848 · Revolution 1848/49 | `/revolution-1848/` | Baustelle |
+| 1871 · Kaiserreich | `/kaiserreich/` | Baustelle |
+| 1914 · Erster Weltkrieg | `/erster-weltkrieg/` | Baustelle |
+| 1919 · Weimarer Republik | `/weimarer-republik/` | Baustelle |
+| 1933 · Nationalsozialismus | `/nationalsozialismus/` | Baustelle |
+| 1949 · Geteiltes Deutschland | `/geteiltes-deutschland/` | Baustelle |
+
+**Themen ändern oder ergänzen:** Nur die Datei `kuriere.json` bearbeiten, dann
+
+```bash
+python3 tools/build-kuriere.py
+```
+
+ausführen. Das Skript erzeugt die Daten für die Leiste (`js/kuriere.js`) und für jedes Thema mit
+`"status": "baustelle"` eine Baustellen-Seite im passenden Ordner. Ist ein Kurier fertig gebaut,
+bekommt er `"status": "fertig"` und eine eigene Seite in seinem Ordner, die `css/leiste.css`,
+`js/kuriere.js` und `js/kurier-leiste.js` einbindet und im `<body>` `data-kurier="<id>"` trägt.
+
 ## Seite starten
 
 Im Projektordner:
@@ -55,6 +82,9 @@ tailscale funnel --bg 8000
 | `index.html` | die ganze Seite |
 | `css/style.css` | Gestaltung |
 | `js/main.js` | Scroll-Animationen (GSAP + ScrollTrigger in `js/vendor/`) |
+| `kuriere.json` | Liste aller Kuriere (einzige Quelle für Leiste und Baustellen) |
+| `js/kurier-leiste.js`, `css/leiste.css` | wischbare Kurier-Leiste oben |
+| `css/baustelle.css`, `<thema>/index.html` | Baustellen-Seiten (erzeugt von `tools/build-kuriere.py`) |
 | `assets/img/`, `assets/fonts/` | Bilder und Schriften |
 | `summary/zusammenfassung.html` | Vorlage der PDF-Zusammenfassung |
 | `downloads/Zusammenfassung-Wiener-Kongress.pdf` | die fertige PDF |
