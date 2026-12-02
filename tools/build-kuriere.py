@@ -20,6 +20,19 @@ schlank = [{f: k[f] for f in felder if f in k} for k in kuriere]
     'window.KURIERE = ' + json.dumps(schlank, ensure_ascii=False, indent=2) + ';\n',
     encoding='utf-8')
 
+# --- Begriffsbuch ---
+begriffe = json.loads((ROOT / 'begriffe.json').read_text(encoding='utf-8'))
+ids = {k['id'] for k in kuriere}
+bids = {b['id'] for b in begriffe}
+for b in begriffe:
+    assert set(b['kuriere']) <= ids, b['id'] + ': unbekannter Kurier'
+    assert set(b['siehe']) <= bids, b['id'] + ': unbekannter Verweis'
+begriffe.sort(key=lambda b: b['wort'].lower().replace('ä', 'a').replace('ö', 'o').replace('ü', 'u'))
+(ROOT / 'js' / 'begriffe.js').write_text(
+    '/* automatisch erzeugt aus begriffe.json – nicht von Hand ändern (python3 tools/build-kuriere.py) */\n'
+    'window.BEGRIFFE = ' + json.dumps(begriffe, ensure_ascii=False, indent=1) + ';\n',
+    encoding='utf-8')
+
 fertig = next((k for k in kuriere if k['status'] == 'fertig'), None)
 
 WARN = ('<svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 4 L96 84 H4 Z" fill="#fff" stroke="#c4161c" '
@@ -76,18 +89,18 @@ VORLAGE = '''<!DOCTYPE html>
 <meta name="description" content="Hier entsteht der Kurier zum Thema {thema} ({zeitraum}).">
 <meta name="theme-color" content="#181613">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css?v=8">
-<link rel="stylesheet" href="../css/leiste.css?v=8">
-<link rel="stylesheet" href="../css/baustelle.css?v=8">
-<link rel="stylesheet" href="../css/zeitstrahl.css?v=8">
-<link rel="stylesheet" href="../css/themen.css?v=8">
+<link rel="stylesheet" href="../css/style.css?v=11">
+<link rel="stylesheet" href="../css/leiste.css?v=11">
+<link rel="stylesheet" href="../css/baustelle.css?v=11">
+<link rel="stylesheet" href="../css/zeitstrahl.css?v=11">
+<link rel="stylesheet" href="../css/themen.css?v=11">
 </head>
 <body data-kurier="{id}" data-stil="{id}" data-art="{art}">
-<script src="../js/kuriere.js?v=8"></script>
-<script src="../js/kurier-leiste.js?v=8"></script>
+<script src="../js/kuriere.js?v=11"></script>
+<script src="../js/kurier-leiste.js?v=11"></script>
 <!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
 <section id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl aller Kuriere"></section>
-<script src="../js/zeitstrahl.js?v=8"></script>
+<script src="../js/zeitstrahl.js?v=11"></script>
 {titel}<main class="baustelle">
   <div class="bs-band bs-band--oben" aria-hidden="true"><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span></div>
   <div class="bs-buehne">
