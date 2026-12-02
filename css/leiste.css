@@ -92,5 +92,5 @@
 .kl-extras:focus-visible { outline: 2px solid #e8c46a; outline-offset: -3px; }
 .kl-item--extra .kl-innen { font-style: italic; }
 .kl-item--extra .kl-jahr { color: #e08a5a; }
-.kl-item--extra .kl-innen::after { content: "good to know"; margin-left: .3rem; padding: 0 .2rem; border: 1px solid #c9703f; color: #e08a5a; font: 700 .5rem/1.4 "Courier Prime", monospace; text-transform: uppercase; font-style: normal; }
+.kl-item--extra .kl-innen::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #c9703f; flex: none; }
 @media (max-width: 480px) { .kl-extras { padding: 0 .5rem; font-size: .62rem; } .kl-extras small { display: none; } }
