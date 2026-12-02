@@ -1,6 +1,34 @@
 /* automatisch erzeugt aus kuriere.json – nicht von Hand ändern (python3 tools/build-kuriere.py) */
 window.KURIERE = [
   {
+    "id": "buchdruck",
+    "jahr": "1450",
+    "zeitung": "Gutenbergs Druckbogen",
+    "thema": "Gutenberg & der Buchdruck",
+    "kurz": "Buchdruck",
+    "zeitraum": "1450–1500",
+    "von": 1450,
+    "bis": 1500,
+    "pfad": "buchdruck/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "buchdruck gutenberg mainz bibel"
+  },
+  {
+    "id": "entdeckungen",
+    "jahr": "1492",
+    "zeitung": "Die Neue Welt",
+    "thema": "Kolumbus & die Entdeckungen",
+    "kurz": "Entdeckungen",
+    "zeitraum": "1492–1522",
+    "von": 1492,
+    "bis": 1522,
+    "pfad": "entdeckungen/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "kolumbus amerika magellan seefahrt"
+  },
+  {
     "id": "reformation",
     "jahr": "1517",
     "zeitung": "Wittenberger Flugblatt",
@@ -10,7 +38,8 @@ window.KURIERE = [
     "von": 1517,
     "bis": 1555,
     "pfad": "reformation/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "dreissigjaehriger-krieg",
@@ -22,7 +51,8 @@ window.KURIERE = [
     "von": 1618,
     "bis": 1648,
     "pfad": "dreissigjaehriger-krieg/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "absolutismus",
@@ -34,7 +64,8 @@ window.KURIERE = [
     "von": 1648,
     "bis": 1740,
     "pfad": "absolutismus/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "aufklaerung",
@@ -46,7 +77,22 @@ window.KURIERE = [
     "von": 1740,
     "bis": 1789,
     "pfad": "aufklaerung/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
+  },
+  {
+    "id": "industrielle-revolution",
+    "jahr": "1769",
+    "zeitung": "The Steam Gazette",
+    "thema": "Die Industrielle Revolution in England",
+    "kurz": "Industrielle Revolution",
+    "zeitraum": "1769–1850",
+    "von": 1769,
+    "bis": 1850,
+    "pfad": "industrielle-revolution/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "england dampfmaschine watt spinnmaschine fabrik"
   },
   {
     "id": "amerikanische-revolution",
@@ -58,7 +104,8 @@ window.KURIERE = [
     "von": 1776,
     "bis": 1789,
     "pfad": "amerikanische-revolution/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "franzoesische-revolution",
@@ -70,7 +117,8 @@ window.KURIERE = [
     "von": 1789,
     "bis": 1799,
     "pfad": "franzoesische-revolution/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "napoleon",
@@ -82,7 +130,8 @@ window.KURIERE = [
     "von": 1799,
     "bis": 1815,
     "pfad": "napoleon/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "wiener-kongress",
@@ -96,7 +145,8 @@ window.KURIERE = [
     "pfad": "",
     "status": "fertig",
     "karte": "assets/img/karte-europa-1815.webp",
-    "karte_titel": "Europa nach dem Wiener Kongress, 1815"
+    "karte_titel": "Europa nach dem Wiener Kongress, 1815",
+    "art": "kurs"
   },
   {
     "id": "vormaerz",
@@ -110,7 +160,8 @@ window.KURIERE = [
     "pfad": "vormaerz/",
     "status": "fertig",
     "karte": "assets/img/karte-zollverein.webp",
-    "karte_titel": "Der Deutsche Zollverein mit seinen Eisenbahnen"
+    "karte_titel": "Der Deutsche Zollverein mit seinen Eisenbahnen",
+    "art": "kurs"
   },
   {
     "id": "revolution-1848",
@@ -122,7 +173,8 @@ window.KURIERE = [
     "von": 1848,
     "bis": 1849,
     "pfad": "revolution-1848/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "kaiserreich",
@@ -134,7 +186,8 @@ window.KURIERE = [
     "von": 1871,
     "bis": 1918,
     "pfad": "kaiserreich/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "imperialismus",
@@ -146,7 +199,8 @@ window.KURIERE = [
     "von": 1884,
     "bis": 1914,
     "pfad": "imperialismus/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "erster-weltkrieg",
@@ -158,7 +212,22 @@ window.KURIERE = [
     "von": 1914,
     "bis": 1918,
     "pfad": "erster-weltkrieg/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
+  },
+  {
+    "id": "russische-revolution",
+    "jahr": "1917",
+    "zeitung": "Prawda-Extrablatt",
+    "thema": "Die Russische Revolution",
+    "kurz": "Russische Revolution",
+    "zeitraum": "1917–1922",
+    "von": 1917,
+    "bis": 1922,
+    "pfad": "russische-revolution/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "lenin bolschewiki oktoberrevolution sowjetunion zar"
   },
   {
     "id": "weimarer-republik",
@@ -170,7 +239,8 @@ window.KURIERE = [
     "von": 1918,
     "bis": 1933,
     "pfad": "weimarer-republik/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   },
   {
     "id": "nationalsozialismus",
@@ -182,7 +252,22 @@ window.KURIERE = [
     "von": 1933,
     "bis": 1945,
     "pfad": "nationalsozialismus/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
+  },
+  {
+    "id": "spanischer-buergerkrieg",
+    "jahr": "1936",
+    "zeitung": "Frente",
+    "thema": "Der Spanische Bürgerkrieg",
+    "kurz": "Spanischer Bürgerkrieg",
+    "zeitraum": "1936–1939",
+    "von": 1936,
+    "bis": 1939,
+    "pfad": "spanischer-buergerkrieg/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "franco guernica spanien"
   },
   {
     "id": "zweiter-weltkrieg",
@@ -194,7 +279,22 @@ window.KURIERE = [
     "von": 1939,
     "bis": 1945,
     "pfad": "zweiter-weltkrieg/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
+  },
+  {
+    "id": "weisse-rose",
+    "jahr": "1942",
+    "zeitung": "Flugblatt der Weißen Rose",
+    "thema": "Die Weiße Rose",
+    "kurz": "Weiße Rose",
+    "zeitraum": "1942–1943",
+    "von": 1942,
+    "bis": 1943,
+    "pfad": "weisse-rose/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "widerstand scholl münchen flugblatt"
   },
   {
     "id": "geteiltes-deutschland",
@@ -206,7 +306,134 @@ window.KURIERE = [
     "von": 1949,
     "bis": 1990,
     "pfad": "geteiltes-deutschland/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
+  },
+  {
+    "id": "koreakrieg",
+    "jahr": "1950",
+    "zeitung": "Pusan Dispatch",
+    "thema": "Der Koreakrieg",
+    "kurz": "Koreakrieg",
+    "zeitraum": "1950–1953",
+    "von": 1950,
+    "bis": 1953,
+    "pfad": "koreakrieg/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "korea kalter krieg 38. breitengrad"
+  },
+  {
+    "id": "vietnamkrieg",
+    "jahr": "1955",
+    "zeitung": "Saigon Report",
+    "thema": "Der Vietnamkrieg",
+    "kurz": "Vietnamkrieg",
+    "zeitraum": "1955–1975",
+    "von": 1955,
+    "bis": 1975,
+    "pfad": "vietnamkrieg/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "vietnam usa vietcong"
+  },
+  {
+    "id": "kubakrise",
+    "jahr": "1962",
+    "zeitung": "13 Tage",
+    "thema": "Die Kubakrise",
+    "kurz": "Kubakrise",
+    "zeitraum": "1962",
+    "von": 1962,
+    "bis": 1962,
+    "pfad": "kubakrise/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "kuba raketen kennedy chruschtschow atomkrieg"
+  },
+  {
+    "id": "achtundsechzig",
+    "jahr": "1968",
+    "zeitung": "Der Flugblatt-Bote",
+    "thema": "Die 68er-Bewegung",
+    "kurz": "68er",
+    "zeitraum": "1967–1969",
+    "von": 1967,
+    "bis": 1969,
+    "pfad": "achtundsechzig/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "studenten protest dutschke"
+  },
+  {
+    "id": "prager-fruehling",
+    "jahr": "1968",
+    "zeitung": "Prager Frühling",
+    "thema": "Der Prager Frühling",
+    "kurz": "Prager Frühling",
+    "zeitraum": "1968",
+    "von": 1968,
+    "bis": 1968,
+    "pfad": "prager-fruehling/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "tschechoslowakei dubček panzer"
+  },
+  {
+    "id": "mondlandung",
+    "jahr": "1969",
+    "zeitung": "Apollo-Extrablatt",
+    "thema": "Die Mondlandung",
+    "kurz": "Mondlandung",
+    "zeitraum": "1969",
+    "von": 1969,
+    "bis": 1969,
+    "pfad": "mondlandung/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "apollo 11 armstrong weltraum nasa"
+  },
+  {
+    "id": "raf",
+    "jahr": "1970",
+    "zeitung": "Akte RAF",
+    "thema": "Die RAF und der Deutsche Herbst",
+    "kurz": "RAF",
+    "zeitraum": "1970–1977",
+    "von": 1970,
+    "bis": 1977,
+    "pfad": "raf/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "terror baader meinhof deutscher herbst"
+  },
+  {
+    "id": "solidarnosc",
+    "jahr": "1980",
+    "zeitung": "Solidarność",
+    "thema": "Solidarność in Polen",
+    "kurz": "Solidarność",
+    "zeitraum": "1980–1989",
+    "von": 1980,
+    "bis": 1989,
+    "pfad": "solidarnosc/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "polen danzig wałęsa gewerkschaft"
+  },
+  {
+    "id": "tschernobyl",
+    "jahr": "1986",
+    "zeitung": "Die Wolke",
+    "thema": "Tschernobyl",
+    "kurz": "Tschernobyl",
+    "zeitraum": "1986",
+    "von": 1986,
+    "bis": 1986,
+    "pfad": "tschernobyl/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "reaktor atom ukraine katastrophe"
   },
   {
     "id": "mauerfall",
@@ -218,6 +445,7 @@ window.KURIERE = [
     "von": 1989,
     "bis": 1990,
     "pfad": "mauerfall/",
-    "status": "baustelle"
+    "status": "baustelle",
+    "art": "kurs"
   }
 ];

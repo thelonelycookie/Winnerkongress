@@ -4,7 +4,14 @@
    <body data-kurier="…">. Ohne JavaScript fehlt nur die Leiste. */
 (function () {
   'use strict';
-  const liste = window.KURIERE || [];
+  const alle = window.KURIERE || [];
+  // Extras („nur good to know“) erscheinen erst nach dem Umschalten – oder wenn man gerade eines liest
+  const hier = alle.find((k) => k.id === document.body.dataset.kurier);
+  let mitExtras = false;
+  try { mitExtras = localStorage.getItem('kl-extras') === '1'; } catch (e) { /* privat */ }
+  if (hier && hier.art === 'extra') mitExtras = true;
+  const anzahlExtras = alle.filter((k) => k.art === 'extra').length;
+  const liste = mitExtras ? alle : alle.filter((k) => k.art !== 'extra');
   const skript = document.currentScript;
   if (!liste.length || !skript) return;
 
@@ -23,16 +30,30 @@
 
   liste.forEach((k) => {
     const a = document.createElement('a');
-    a.className = 'kl-item';
+    a.className = 'kl-item' + (k.art === 'extra' ? ' kl-item--extra' : '');
     a.dataset.id = k.id;
     a.dataset.stil = k.id;
+    if (k.art === 'extra') a.dataset.art = 'extra';
     a.href = new URL(k.pfad, basis).href;
     a.innerHTML = '<span class="kl-innen"><span class="kl-jahr">' + esc(k.jahr) + '</span><span class="kl-name">' + esc(k.kurz || k.thema) + '</span></span>';
-    a.title = k.thema + ' (' + k.zeitraum + ')';
+    a.title = k.thema + ' (' + k.zeitraum + ')' + (k.art === 'extra' ? ' – nur good to know' : '');
     if (k.id === aktuell) a.setAttribute('aria-current', 'page');
     track.appendChild(a);
   });
 
+  if (anzahlExtras) {
+    const t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'kl-extras';
+    t.setAttribute('aria-pressed', String(mitExtras));
+    t.title = mitExtras ? 'Extra-Themen ausblenden' : 'Extra-Themen („nur good to know“) einblenden';
+    t.innerHTML = mitExtras ? '− Extras' : '+ Extras <small>' + anzahlExtras + '</small>';
+    t.addEventListener('click', () => {
+      try { localStorage.setItem('kl-extras', mitExtras ? '0' : '1'); } catch (e) { /* privat */ }
+      location.reload();
+    });
+    nav.appendChild(t);
+  }
   document.body.prepend(nav);
   document.body.classList.add('hat-kurier-leiste');
   const items = [...track.children];
