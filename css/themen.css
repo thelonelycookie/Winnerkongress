@@ -180,3 +180,11 @@ body[data-stil]::before { /* Epochen-Tönung über dem Schreibtisch */
   --t-titel: "Special Elite", "Courier Prime", monospace; --t-gewicht: 400; --t-gross: none; --t-sperr: 0; --t-deko: "✎";
   --t-grund: repeating-linear-gradient(0deg, transparent 0 22px, rgba(70, 110, 170, .12) 22px 23px);
 }
+
+/* Quellenangabe Kursbuch je Szene */
+section.scene { position: relative; }
+.kb-quelle { position: absolute; right: 1rem; bottom: .55rem; margin: 0; z-index: 2;
+  font: 600 .68rem/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 55%, transparent); pointer-events: none; }
+.kb-quelle::before { content: "📖 "; text-transform: none; }
+@media print { .kb-quelle { position: static; color: inherit; } }
