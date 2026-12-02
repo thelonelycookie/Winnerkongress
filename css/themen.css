@@ -173,3 +173,10 @@ body[data-stil]::before { /* Epochen-Tönung über dem Schreibtisch */
   --t-titel: "Jost", "Futura", sans-serif; --t-gross: uppercase; --t-sperr: .04em; --t-deko: "!";
   --t-grund: linear-gradient(135deg, rgba(224, 168, 0, .16), transparent 50%, rgba(200, 16, 46, .1));
 }
+
+/* Extra-Themen („nur good to know“): gemeinsamer Stil – Notizzettel, Schreibmaschine, Kupfer */
+[data-art="extra"] {
+  --t-paper: #f1ead9; --t-ink: #2a2622; --t-akzent: #c9703f; --t-akzent2: #2a2622;
+  --t-titel: "Special Elite", "Courier Prime", monospace; --t-gewicht: 400; --t-gross: none; --t-sperr: 0; --t-deko: "✎";
+  --t-grund: repeating-linear-gradient(0deg, transparent 0 22px, rgba(70, 110, 170, .12) 22px 23px);
+}

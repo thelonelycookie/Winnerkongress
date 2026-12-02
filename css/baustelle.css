@@ -103,3 +103,5 @@
 [data-stil="zweiter-weltkrieg"] .tb-blatt .fp-figure img, [data-stil="nationalsozialismus"] .tb-blatt .fp-figure img { filter: grayscale(1); }
 @keyframes tb-kommt { from { opacity: 0; transform: translateY(40px) rotate(-2deg); } to { opacity: 1; transform: rotate(-.5deg); } }
 @media (prefers-reduced-motion: reduce) { .tb-blatt { animation: none; } }
+/* Extra-Themen: Stempel „nur good to know“ */
+.bs-extra { display: table; margin: .7rem auto 0; color: #c9703f; font-size: .78rem; transform: rotate(-3deg); }

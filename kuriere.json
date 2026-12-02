@@ -2,6 +2,34 @@
   "_hinweis": "Einzige Quelle für Leiste und Zeitstrahl. „kurz“ = Name in der Leiste, „von“/„bis“ = Lage auf dem Zeitstrahl, Reihenfolge chronologisch. Nach Änderungen: python3 tools/build-kuriere.py",
   "kuriere": [
     {
+      "id": "buchdruck",
+      "jahr": "1450",
+      "zeitung": "Gutenbergs Druckbogen",
+      "thema": "Gutenberg & der Buchdruck",
+      "kurz": "Buchdruck",
+      "zeitraum": "1450–1500",
+      "von": 1450,
+      "bis": 1500,
+      "pfad": "buchdruck/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "buchdruck gutenberg mainz bibel"
+    },
+    {
+      "id": "entdeckungen",
+      "jahr": "1492",
+      "zeitung": "Die Neue Welt",
+      "thema": "Kolumbus & die Entdeckungen",
+      "kurz": "Entdeckungen",
+      "zeitraum": "1492–1522",
+      "von": 1492,
+      "bis": 1522,
+      "pfad": "entdeckungen/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "kolumbus amerika magellan seefahrt"
+    },
+    {
       "id": "reformation",
       "jahr": "1517",
       "zeitung": "Wittenberger Flugblatt",
@@ -24,7 +52,8 @@
           "Für Geld sollen Sünden vergeben werden: Gegen diesen Ablasshandel schreibt der Theologe Martin Luther seine Thesen. Dank des Buchdrucks lesen sie bald Tausende.",
           "Aus dem Streit wird eine Bewegung. Fürsten, Städte und Bauern stellen sich gegen Papst und Kaiser – bis zum Augsburger Religionsfrieden 1555."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "dreissigjaehriger-krieg",
@@ -49,7 +78,8 @@
           "Was als Streit zwischen katholischen und evangelischen Fürsten beginnt, wird ein Machtkampf der Großmächte. Söldnerheere ziehen plündernd durchs Land.",
           "Ganze Landstriche verlieren ein Drittel ihrer Menschen. Erst der Westfälische Frieden von 1648 ordnet das Reich neu."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "absolutismus",
@@ -74,7 +104,8 @@
           "Der „Sonnenkönig“ Ludwig XIV. macht Versailles zur Bühne seiner Macht. Adel, Heer und Beamte gehorchen nur ihm.",
           "Fürsten in ganz Europa eifern ihm nach – mit Schlössern, stehenden Heeren und einer Wirtschaft im Dienst des Staates."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "aufklaerung",
@@ -99,7 +130,22 @@
           "Immanuel Kant fragt: Was ist Aufklärung? Seine Antwort: der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit.",
           "In Preußen regiert Friedrich II. als aufgeklärter Herrscher – mit Religionsfreiheit und Reformen, aber ohne Mitsprache des Volkes."
         ]
-      }
+      },
+      "art": "kurs"
+    },
+    {
+      "id": "industrielle-revolution",
+      "jahr": "1769",
+      "zeitung": "The Steam Gazette",
+      "thema": "Die Industrielle Revolution in England",
+      "kurz": "Industrielle Revolution",
+      "zeitraum": "1769–1850",
+      "von": 1769,
+      "bis": 1850,
+      "pfad": "industrielle-revolution/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "england dampfmaschine watt spinnmaschine fabrik"
     },
     {
       "id": "amerikanische-revolution",
@@ -124,7 +170,8 @@
           "„Keine Steuern ohne Vertretung!“ – aus dem Streit um Abgaben wird ein Krieg gegen das Mutterland.",
           "Die Unabhängigkeitserklärung verspricht Leben, Freiheit und das Streben nach Glück. 1787 folgt die erste moderne Verfassung."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "franzoesische-revolution",
@@ -149,7 +196,8 @@
           "Der Staat ist pleite, das Brot teuer. Die Vertreter des dritten Standes erklären sich zur Nationalversammlung.",
           "Bald gelten die Menschen- und Bürgerrechte, der König verliert erst die Macht und dann den Kopf."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "napoleon",
@@ -174,7 +222,8 @@
           "Napoleon Bonaparte beendet die Revolution und bringt ihre Gesetze in halb Europa – den Code civil.",
           "1806 legt Kaiser Franz II. die deutsche Kaiserkrone nieder. Erst die Völkerschlacht bei Leipzig 1813 bricht Napoleons Macht."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "wiener-kongress",
@@ -188,7 +237,8 @@
       "pfad": "",
       "status": "fertig",
       "karte": "assets/img/karte-europa-1815.webp",
-      "karte_titel": "Europa nach dem Wiener Kongress, 1815"
+      "karte_titel": "Europa nach dem Wiener Kongress, 1815",
+      "art": "kurs"
     },
     {
       "id": "vormaerz",
@@ -202,7 +252,8 @@
       "pfad": "vormaerz/",
       "status": "fertig",
       "karte": "assets/img/karte-zollverein.webp",
-      "karte_titel": "Der Deutsche Zollverein mit seinen Eisenbahnen"
+      "karte_titel": "Der Deutsche Zollverein mit seinen Eisenbahnen",
+      "art": "kurs"
     },
     {
       "id": "revolution-1848",
@@ -227,7 +278,8 @@
           "Einheit und Freiheit – diesmal soll es gelingen. Die Abgeordneten schreiben Grundrechte und eine Reichsverfassung.",
           "Doch der preußische König lehnt 1849 die Kaiserkrone ab. Die Revolution scheitert, ihre Ideen bleiben."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "kaiserreich",
@@ -252,7 +304,8 @@
           "Otto von Bismarck einigt Deutschland „von oben“ – durch drei Kriege, nicht durch das Volk.",
           "Das Reich wird Industriemacht. Doch Militär, Kaiser und Kanzler bestimmen, der Reichstag hat wenig zu sagen."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "imperialismus",
@@ -277,7 +330,8 @@
           "Auf der Berliner Kongokonferenz legen die Großmächte Regeln für die Aufteilung Afrikas fest. Auch Deutschland will einen „Platz an der Sonne“.",
           "Kolonien sollen Rohstoffe, Absatzmärkte und Ansehen bringen. Für die Kolonisierten bedeutet es Gewalt, bis zum Völkermord an Herero und Nama."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "erster-weltkrieg",
@@ -302,7 +356,22 @@
           "Nach dem Attentat von Sarajevo stehen sich im August 1914 die Großmächte gegenüber. Bald erstarrt die Front in Schützengräben.",
           "Maschinengewehre, Giftgas und Granaten fordern Millionen Tote. Im November 1918 ist der Krieg verloren – und das Kaiserreich am Ende."
         ]
-      }
+      },
+      "art": "kurs"
+    },
+    {
+      "id": "russische-revolution",
+      "jahr": "1917",
+      "zeitung": "Prawda-Extrablatt",
+      "thema": "Die Russische Revolution",
+      "kurz": "Russische Revolution",
+      "zeitraum": "1917–1922",
+      "von": 1917,
+      "bis": 1922,
+      "pfad": "russische-revolution/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "lenin bolschewiki oktoberrevolution sowjetunion zar"
     },
     {
       "id": "weimarer-republik",
@@ -327,7 +396,8 @@
           "Die Weimarer Verfassung bringt das Wahlrecht für Frauen und Grundrechte für alle.",
           "Doch Versailler Vertrag, Inflation 1923 und Weltwirtschaftskrise 1929 schwächen die Republik. Ihre Feinde werden stärker."
         ]
-      }
+      },
+      "art": "kurs"
     },
     {
       "id": "nationalsozialismus",
@@ -352,7 +422,22 @@
           "Mit der Reichstagsbrandverordnung und dem Ermächtigungsgesetz zerstören die Nationalsozialisten die Demokratie in wenigen Monaten.",
           "Es folgen Gleichschaltung, Terror und die Verfolgung von Jüdinnen und Juden und allen, die nicht ins Weltbild der NS-Diktatur passen."
         ]
-      }
+      },
+      "art": "kurs"
+    },
+    {
+      "id": "spanischer-buergerkrieg",
+      "jahr": "1936",
+      "zeitung": "Frente",
+      "thema": "Der Spanische Bürgerkrieg",
+      "kurz": "Spanischer Bürgerkrieg",
+      "zeitraum": "1936–1939",
+      "von": 1936,
+      "bis": 1939,
+      "pfad": "spanischer-buergerkrieg/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "franco guernica spanien"
     },
     {
       "id": "zweiter-weltkrieg",
@@ -377,7 +462,22 @@
           "Mit dem Überfall auf Polen am 1. September 1939 beginnt der Krieg. 1941 folgt der Angriff auf die Sowjetunion als Vernichtungskrieg.",
           "In Ghettos und Vernichtungslagern wie Auschwitz ermorden die Nationalsozialisten die europäischen Juden. Am 8. Mai 1945 kapituliert Deutschland."
         ]
-      }
+      },
+      "art": "kurs"
+    },
+    {
+      "id": "weisse-rose",
+      "jahr": "1942",
+      "zeitung": "Flugblatt der Weißen Rose",
+      "thema": "Die Weiße Rose",
+      "kurz": "Weiße Rose",
+      "zeitraum": "1942–1943",
+      "von": 1942,
+      "bis": 1943,
+      "pfad": "weisse-rose/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "widerstand scholl münchen flugblatt"
     },
     {
       "id": "geteiltes-deutschland",
@@ -402,7 +502,134 @@
           "1949 entstehen Bundesrepublik und DDR. Der Westen wird Demokratie mit Marktwirtschaft, der Osten Diktatur der SED.",
           "Weil Millionen aus der DDR fliehen, lässt die SED-Führung die Mauer bauen. Sie wird zum Symbol des Kalten Krieges."
         ]
-      }
+      },
+      "art": "kurs"
+    },
+    {
+      "id": "koreakrieg",
+      "jahr": "1950",
+      "zeitung": "Pusan Dispatch",
+      "thema": "Der Koreakrieg",
+      "kurz": "Koreakrieg",
+      "zeitraum": "1950–1953",
+      "von": 1950,
+      "bis": 1953,
+      "pfad": "koreakrieg/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "korea kalter krieg 38. breitengrad"
+    },
+    {
+      "id": "vietnamkrieg",
+      "jahr": "1955",
+      "zeitung": "Saigon Report",
+      "thema": "Der Vietnamkrieg",
+      "kurz": "Vietnamkrieg",
+      "zeitraum": "1955–1975",
+      "von": 1955,
+      "bis": 1975,
+      "pfad": "vietnamkrieg/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "vietnam usa vietcong"
+    },
+    {
+      "id": "kubakrise",
+      "jahr": "1962",
+      "zeitung": "13 Tage",
+      "thema": "Die Kubakrise",
+      "kurz": "Kubakrise",
+      "zeitraum": "1962",
+      "von": 1962,
+      "bis": 1962,
+      "pfad": "kubakrise/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "kuba raketen kennedy chruschtschow atomkrieg"
+    },
+    {
+      "id": "achtundsechzig",
+      "jahr": "1968",
+      "zeitung": "Der Flugblatt-Bote",
+      "thema": "Die 68er-Bewegung",
+      "kurz": "68er",
+      "zeitraum": "1967–1969",
+      "von": 1967,
+      "bis": 1969,
+      "pfad": "achtundsechzig/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "studenten protest dutschke"
+    },
+    {
+      "id": "prager-fruehling",
+      "jahr": "1968",
+      "zeitung": "Prager Frühling",
+      "thema": "Der Prager Frühling",
+      "kurz": "Prager Frühling",
+      "zeitraum": "1968",
+      "von": 1968,
+      "bis": 1968,
+      "pfad": "prager-fruehling/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "tschechoslowakei dubček panzer"
+    },
+    {
+      "id": "mondlandung",
+      "jahr": "1969",
+      "zeitung": "Apollo-Extrablatt",
+      "thema": "Die Mondlandung",
+      "kurz": "Mondlandung",
+      "zeitraum": "1969",
+      "von": 1969,
+      "bis": 1969,
+      "pfad": "mondlandung/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "apollo 11 armstrong weltraum nasa"
+    },
+    {
+      "id": "raf",
+      "jahr": "1970",
+      "zeitung": "Akte RAF",
+      "thema": "Die RAF und der Deutsche Herbst",
+      "kurz": "RAF",
+      "zeitraum": "1970–1977",
+      "von": 1970,
+      "bis": 1977,
+      "pfad": "raf/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "terror baader meinhof deutscher herbst"
+    },
+    {
+      "id": "solidarnosc",
+      "jahr": "1980",
+      "zeitung": "Solidarność",
+      "thema": "Solidarność in Polen",
+      "kurz": "Solidarność",
+      "zeitraum": "1980–1989",
+      "von": 1980,
+      "bis": 1989,
+      "pfad": "solidarnosc/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "polen danzig wałęsa gewerkschaft"
+    },
+    {
+      "id": "tschernobyl",
+      "jahr": "1986",
+      "zeitung": "Die Wolke",
+      "thema": "Tschernobyl",
+      "kurz": "Tschernobyl",
+      "zeitraum": "1986",
+      "von": 1986,
+      "bis": 1986,
+      "pfad": "tschernobyl/",
+      "status": "baustelle",
+      "art": "extra",
+      "stichworte": "reaktor atom ukraine katastrophe"
     },
     {
       "id": "mauerfall",
@@ -427,7 +654,8 @@
           "„Wir sind das Volk!“ rufen Hunderttausende bei den Montagsdemonstrationen. Am 9. November öffnet die DDR die Grenze.",
           "Am 3. Oktober 1990 tritt die DDR der Bundesrepublik bei – die deutsche Einheit."
         ]
-      }
+      },
+      "art": "kurs"
     }
   ]
 }

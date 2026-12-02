@@ -12,7 +12,7 @@ daten = json.loads((ROOT / 'kuriere.json').read_text(encoding='utf-8'))
 kuriere = daten['kuriere']
 
 # --- Daten für die Leiste ---
-felder = ('id', 'jahr', 'zeitung', 'thema', 'kurz', 'zeitraum', 'von', 'bis', 'pfad', 'status', 'karte', 'karte_titel')
+felder = ('id', 'jahr', 'zeitung', 'thema', 'kurz', 'zeitraum', 'von', 'bis', 'pfad', 'status', 'karte', 'karte_titel', 'art', 'stichworte')
 assert all(a['von'] <= b['von'] for a, b in zip(kuriere, kuriere[1:])), 'kuriere.json ist nicht chronologisch sortiert'
 schlank = [{f: k[f] for f in felder if f in k} for k in kuriere]
 (ROOT / 'js' / 'kuriere.js').write_text(
@@ -36,28 +36,7 @@ HELM = ('<svg class="bs-gebot" viewBox="0 0 100 100" role="img" aria-label="Gebo
         '<rect x="47.5" y="27" width="5" height="22" fill="#1d5ba8" opacity=".55"/>'
         '</g></svg>')
 
-VORLAGE = '''<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Baustelle: {thema} – Kuriere für den Geschichtskurs</title>
-<meta name="description" content="Hier entsteht der Kurier zum Thema {thema} ({zeitraum}).">
-<meta name="theme-color" content="#181613">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css?v=4">
-<link rel="stylesheet" href="../css/leiste.css?v=4">
-<link rel="stylesheet" href="../css/baustelle.css?v=4">
-<link rel="stylesheet" href="../css/zeitstrahl.css?v=4">
-<link rel="stylesheet" href="../css/themen.css?v=4">
-</head>
-<body data-kurier="{id}" data-stil="{id}">
-<script src="../js/kuriere.js?v=4"></script>
-<script src="../js/kurier-leiste.js?v=4"></script>
-<!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
-<section id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl aller Kuriere"></section>
-<script src="../js/zeitstrahl.js?v=4"></script>
-<section id="titel" class="desk hero tb-hero">
+TITEL = '''<section id="titel" class="desk hero tb-hero">
   <article class="frontpage paper tb-blatt">
     <header class="fp-head">
       <div class="fp-meta"><span>Nro. 1</span><span>{jahr}</span><span>Preis: {preis}</span></div>
@@ -77,11 +56,42 @@ VORLAGE = '''<!DOCTYPE html>
     </div>
   </article>
 </section>
-<main class="baustelle">
+'''
+
+KOPF = '''    <header class="bs-kopf">
+      <div class="bs-kopf-zeile"><span>Nro. 1</span><span>{jahr}</span></div>
+      <p class="bs-kopf-name">{zeitung}</p>
+      <p class="bs-kopf-unter">Titelblatt in Vorbereitung</p>
+      {extra}
+    </header>
+'''
+
+VORLAGE = '''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baustelle: {thema} – Kuriere für den Geschichtskurs</title>
+<meta name="description" content="Hier entsteht der Kurier zum Thema {thema} ({zeitraum}).">
+<meta name="theme-color" content="#181613">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css?v=5">
+<link rel="stylesheet" href="../css/leiste.css?v=5">
+<link rel="stylesheet" href="../css/baustelle.css?v=5">
+<link rel="stylesheet" href="../css/zeitstrahl.css?v=5">
+<link rel="stylesheet" href="../css/themen.css?v=5">
+</head>
+<body data-kurier="{id}" data-stil="{id}" data-art="{art}">
+<script src="../js/kuriere.js?v=5"></script>
+<script src="../js/kurier-leiste.js?v=5"></script>
+<!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
+<section id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl aller Kuriere"></section>
+<script src="../js/zeitstrahl.js?v=5"></script>
+{titel}<main class="baustelle">
   <div class="bs-band bs-band--oben" aria-hidden="true"><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span></div>
   <div class="bs-buehne">
-    <p class="bs-kicker">Kurier · {zeitraum}</p>
-    <div class="bs-schild-gruppe">
+    <p class="bs-kicker">{kicker} · {zeitraum}</p>
+{kopf}    <div class="bs-schild-gruppe">
       <span class="bs-lampe bs-lampe--links" aria-hidden="true"></span>
       <span class="bs-lampe bs-lampe--rechts" aria-hidden="true"></span>
       <article class="bs-schild">
@@ -109,14 +119,22 @@ for k in kuriere:
     if fertig:
         hinweis = ('Bis hier fertig gebaut ist: <a href="../{}">{} ({}) lesen&nbsp;→</a>'
                    .format(html.escape(fertig['pfad']), html.escape(fertig['kurz']), html.escape(fertig['jahr'])))
-    t = k['titelblatt']
-    from PIL import Image
-    bw, bh = Image.open(ROOT / t['bild']).size
     e = html.escape
-    seite = VORLAGE.format(
-        preis=e(t['preis']), ort=e(t['ort']), schlagzeile=e(t['schlagzeile']), unterzeile=e(t['unterzeile']),
-        bild=e(t['bild']), bw=bw, bh=bh, bild_alt=e(t['bild_alt']), bildunterschrift=e(t['bildunterschrift']),
-        initiale=e(t['spalten'][0][0]), spalte1=e(t['spalten'][0][1:]), spalte2=e(t['spalten'][1]),
+    istExtra = k.get('art') == 'extra'
+    stempel = '<span class="stamp bs-extra">nur good to know</span>' if istExtra else ''
+    t = k.get('titelblatt')
+    if t:
+        from PIL import Image
+        bw, bh = Image.open(ROOT / t['bild']).size
+        titel = TITEL.format(jahr=e(k['jahr']), zeitung=e(k['zeitung']), thema=e(k['thema']),
+            preis=e(t['preis']), ort=e(t['ort']), schlagzeile=e(t['schlagzeile']), unterzeile=e(t['unterzeile']),
+            bild=e(t['bild']), bw=bw, bh=bh, bild_alt=e(t['bild_alt']), bildunterschrift=e(t['bildunterschrift']),
+            initiale=e(t['spalten'][0][0]), spalte1=e(t['spalten'][0][1:]), spalte2=e(t['spalten'][1]))
+        kopf = ''
+    else:
+        titel = ''
+        kopf = KOPF.format(jahr=e(k['jahr']), zeitung=e(k['zeitung']), extra=stempel)
+    seite = VORLAGE.format(art='extra' if istExtra else 'kurs', titel=titel, kopf=kopf, kicker='Extra' if istExtra else 'Kurier',
         id=html.escape(k['id']), thema=html.escape(k['thema']), zeitraum=html.escape(k['zeitraum']),
         jahr=html.escape(k['jahr']), zeitung=html.escape(k['zeitung']), warn=WARN, helm=HELM, hinweis=hinweis)
     ziel = ROOT / k['pfad'] / 'index.html'

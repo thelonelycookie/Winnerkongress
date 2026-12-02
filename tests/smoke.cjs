@@ -136,7 +136,8 @@ async function run(browser, base, name, ctxOpts, K) {
       check(errors.length === 0, `${tag} keine Konsolenfehler ${errors.join(' | ')}`);
       check(foreign.length === 0, `${tag} keine fremden Hosts ${foreign.join(' ')}`);
       const items = page.locator('.kurier-leiste a.kl-item');
-      check(await items.count() === kuriere.length, `${tag} Leiste zeigt alle ${kuriere.length} Kuriere`);
+      const soll = kuriere.filter((x) => x.art !== 'extra' || k.art === 'extra').length;
+      check(await items.count() === soll, `${tag} Leiste zeigt ${soll} Kuriere (Extras nur auf Wunsch)`);
       check(await page.locator('.kurier-leiste .kl-helm, .kurier-leiste .kl-item--bau').count() === 0, `${tag} Baustellen sehen in der Leiste aus wie fertige Kuriere`);
       const mitte = await page.evaluate(() => {
         const t = document.querySelector('.kurier-leiste .kl-track'); const a = t.querySelector('[aria-current]');
