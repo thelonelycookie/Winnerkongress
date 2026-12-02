@@ -118,3 +118,9 @@ Wer im System „Bewegung reduzieren“ eingestellt hat, sieht die Seite ohne An
 
 Lehrbuch Geschichte, Kapitel 2 „Die europäische Friedensordnung des Wiener Systems“, S. 64–67,
 ergänzt durch eigene Recherche. Bildnachweise in [`CREDITS.md`](CREDITS.md).
+
+## Begriffsbuch
+Begriffe stehen in `begriffe.json` (Wort, Zeit, Erklärung, Kursbuch-Seiten, Kuriere, „siehe auch“).
+`python3 tools/build-kuriere.py` erzeugt daraus `js/begriffe.js`; `python3 tools/begriffe-markieren.py`
+setzt in den fertigen Kurieren beim ersten Vorkommen eine Stecknadel (`<span class="bg" data-b="…">`).
+Ein Tipp auf die Nadel schwenkt zum Buch (`js/begriffsbuch.js`, `css/begriffsbuch.css`).

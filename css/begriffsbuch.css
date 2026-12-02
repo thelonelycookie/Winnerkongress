@@ -1,0 +1,95 @@
+/* Begriffsbuch: Stecknadeln, rote Fäden und das Buch rechts neben dem Kurier */
+.bg { cursor: pointer; text-decoration: underline dotted rgba(178, 34, 34, .55); text-underline-offset: .18em; text-decoration-thickness: 1.5px; white-space: nowrap; }
+.bg:hover { text-decoration-color: #b22222; }
+.bg-nadel { position: relative; display: inline-block; width: 1.05em; height: 1.05em; margin: 0 0 0 .12em; padding: 0; vertical-align: .32em;
+  border: 0; background: none; cursor: pointer; }
+.bg-nadel::before { content: ""; position: absolute; left: 50%; top: 52%; width: 1.5px; height: 42%; background: linear-gradient(#8a8f96, #4a4e54);
+  transform: translateX(-50%) rotate(18deg); transform-origin: top; }
+.bg-nadel::after { content: ""; position: absolute; left: 50%; top: 8%; width: .52em; height: .52em; border-radius: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #ff8a80, #c62828 55%, #7f1010); box-shadow: 0 1px 2px rgba(0,0,0,.45); transition: transform .2s; }
+.bg-nadel:hover::after, .bg-nadel:focus-visible::after { transform: translateX(-50%) scale(1.3); }
+.bg-nadel:focus-visible { outline: 2px solid #c62828; outline-offset: 2px; border-radius: 50%; }
+.bg-nadel::before, .bg-nadel::after { pointer-events: none; }
+
+.bg-faeden { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; overflow: visible; }
+.bg-faeden path { fill: none; stroke: #b3261e; stroke-width: 1; stroke-linecap: round; opacity: .38; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+html.bb-offen .bg-faeden { display: none; }
+
+/* ---------- Schicht mit Tisch und Buch ---------- */
+.bb-schicht { position: fixed; inset: 0; z-index: 1000; overscroll-behavior: contain; touch-action: none; color: #2a2118;
+  background: radial-gradient(ellipse at 50% 40%, #6b4a2f 0%, #4a321f 55%, #2c1d12 100%); }
+.bb-schicht[hidden] { display: none; }
+.bb-schicht::before { content: ""; position: absolute; inset: 0; opacity: .35; pointer-events: none;
+  background: repeating-linear-gradient(92deg, transparent 0 22px, rgba(0,0,0,.08) 22px 24px, transparent 24px 61px, rgba(255,255,255,.04) 61px 62px); }
+.bb-faden { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+.bb-faden path { fill: none; stroke: #c62828; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.bb-tisch { position: relative; z-index: 2; height: 100%; display: grid; place-items: center; grid-template-rows: auto 1fr auto; gap: .6rem;
+  padding: max(.8rem, env(safe-area-inset-top)) 1rem max(.8rem, env(safe-area-inset-bottom)); perspective: 1800px; }
+.bb-zurueck { justify-self: start; font: 600 .85rem/1 system-ui, sans-serif; color: #f3e6cf; background: rgba(0,0,0,.3); border: 1px solid rgba(243,230,207,.35);
+  border-radius: 99px; padding: .55rem .9rem; cursor: pointer; }
+.bb-zurueck:hover { background: rgba(0,0,0,.5); }
+
+.bb-buch { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(980px, 100%); height: min(620px, 100%);
+  transform-style: preserve-3d; filter: drop-shadow(0 22px 30px rgba(0,0,0,.55)); }
+.bb-buch::before { content: ""; position: absolute; inset: -10px -12px -14px; border-radius: 8px; background: #5a1f1a;
+  background-image: linear-gradient(90deg, rgba(0,0,0,.25), transparent 6%, transparent 94%, rgba(0,0,0,.25)); z-index: -1; }
+.bb-seite { position: relative; overflow: hidden; background: #f4ead5;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(90deg, rgba(120,90,50,.08), transparent 12%); }
+.bb-seite--l { border-radius: 4px 0 0 4px; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(270deg, rgba(90,60,30,.22), transparent 9%); }
+.bb-seite--r { border-radius: 0 4px 4px 0; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(90deg, rgba(90,60,30,.22), transparent 9%); }
+.bb-inhalt { height: 100%; display: flex; flex-direction: column; padding: clamp(1rem, 3.2vw, 2.4rem) clamp(1rem, 3.4vw, 2.6rem) clamp(.8rem, 2vw, 1.4rem); }
+.bb-oese { position: absolute; left: 10px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: radial-gradient(circle, #3b2a17 30%, #c9a35a 35%, #8a6a2c 75%); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.bb-blatt { display: none; position: absolute; top: 0; bottom: 0; width: 50%; background: #efe3c9; z-index: 4; backface-visibility: visible;
+  box-shadow: 0 0 30px rgba(0,0,0,.25); }
+
+.bb-kopf { margin: 0 0 1.2rem; font: 600 .66rem/1 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a6a3c;
+  border-bottom: 1px solid rgba(138,106,60,.35); padding-bottom: .5rem; }
+.bb-wort { margin: 0; font: 700 clamp(1.6rem, 3.4vw, 2.5rem)/1.05 "Playfair Display", Georgia, serif; color: #2a1a10; hyphens: auto; }
+.bb-zeit { margin: .35rem 0 1rem; font: italic 1rem/1.3 Georgia, serif; color: #8a3b2a; }
+.bb-text { margin: 0; font: clamp(.95rem, 1.45vw, 1.08rem)/1.6 Georgia, "Times New Roman", serif; hyphens: auto; }
+.bb-text::first-letter { float: left; font: 700 3.1em/.8 "Playfair Display", Georgia, serif; margin: .08em .1em 0 0; color: #8a3b2a; }
+.bb-text.bb-text--klammer::first-letter { float: none; font: inherit; margin: 0; color: inherit; }
+.bb-fuss { margin: auto 0 0; padding-top: .8rem; display: flex; justify-content: space-between; gap: 1rem; font: .74rem/1.3 system-ui, sans-serif; color: #7a6248; }
+.bb-nr { font: italic .9rem/1 Georgia, serif; }
+.bb-inhalt h3 { margin: 0 0 .5rem; font: 700 .78rem/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8a3b2a; }
+.bb-kuriere { list-style: none; margin: 0 0 1.4rem; padding: 0; font: 1rem/1.35 Georgia, serif; }
+.bb-kuriere li { padding: .45rem 0; border-bottom: 1px dotted rgba(90,60,30,.3); }
+.bb-kuriere small { color: #7a6248; }
+.bb-kuriere a { color: inherit; text-decoration: none; }
+.bb-kuriere a::after { content: " →"; color: #c62828; }
+.bb-kuriere a:hover b { text-decoration: underline; }
+.bb-kuriere em { font-size: .85em; color: #8a6a3c; }
+.bb-bald { opacity: .55; }
+.bb-siehe { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.bb-siehe button, .bb-reg button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+.bb-siehe button { font: 1rem/1.2 Georgia, serif; padding: .3rem .6rem; border: 1px solid rgba(138,59,42,.4); border-radius: 3px; }
+.bb-siehe button:hover { background: rgba(138,59,42,.1); }
+.bb-reg { list-style: none; margin: .6rem 0 0; padding: 0; font: .95rem/1.2 Georgia, serif; }
+.bb-reg button { display: flex; width: 100%; gap: .4rem; padding: .28rem 0; text-align: left; }
+.bb-reg i { flex: 1; border-bottom: 1px dotted rgba(90,60,30,.45); margin-bottom: .3em; }
+.bb-reg button:hover span:first-child { color: #8a3b2a; text-decoration: underline; }
+
+.bb-nav { display: flex; gap: .6rem; align-items: center; }
+.bb-nav button { font: 600 .85rem/1 system-ui, sans-serif; color: #f3e6cf; background: rgba(0,0,0,.3); border: 1px solid rgba(243,230,207,.35);
+  border-radius: 99px; padding: .55rem 1rem; cursor: pointer; }
+.bb-nav .bb-blaettern { font-size: 1.3rem; padding: .3rem .9rem .4rem; }
+.bb-nav button:hover { background: rgba(0,0,0,.5); }
+
+/* Handy: eine Seite, beide Teile untereinander */
+@media (max-width: 699px) {
+  .bb-buch { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100%; }
+  .bb-seite--l { border-radius: 4px 4px 0 0; background-image: none; }
+  .bb-seite--r { border-radius: 0 0 4px 4px; background-image: linear-gradient(180deg, rgba(90,60,30,.15), transparent 14px); }
+  .bb-seite--l .bb-fuss { display: none; }
+  .bb-seite--r .bb-kopf { display: none; }
+  .bb-inhalt { padding: 1rem 1.1rem; }
+  .bb-kopf { margin-bottom: .7rem; }
+  .bb-text { font-size: .95rem; line-height: 1.5; }
+  .bb-kuriere { margin-bottom: .8rem; font-size: .92rem; }
+  .bb-kuriere li { padding: .3rem 0; }
+  .bb-oese { left: 6px; top: 2.2rem; }
+  .bb-reg { font-size: .85rem; }
+  .bb-reg button { padding: .18rem 0; }
+}
+@media print { .bg-nadel, .bg-faeden, .bb-schicht { display: none !important; } .bg { text-decoration: none; } }
