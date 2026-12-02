@@ -1,6 +1,21 @@
 /* automatisch erzeugt aus kuriere.json – nicht von Hand ändern (python3 tools/build-kuriere.py) */
 window.KURIERE = [
   {
+    "id": "schwarzer-tod",
+    "jahr": "1347",
+    "zeitung": "Der Pestbote",
+    "thema": "Der Schwarze Tod",
+    "kurz": "Pest",
+    "zeitraum": "1347–1351",
+    "von": 1347,
+    "bis": 1351,
+    "pfad": "schwarzer-tod/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "pest seuche mittelalter",
+    "kurztext": "Die Pest tötet in wenigen Jahren rund ein Drittel der Menschen in Europa. Juden werden zu Unrecht beschuldigt und verfolgt."
+  },
+  {
     "id": "buchdruck",
     "jahr": "1450",
     "zeitung": "Gutenbergs Druckbogen",
@@ -12,7 +27,8 @@ window.KURIERE = [
     "pfad": "buchdruck/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "buchdruck gutenberg mainz bibel"
+    "stichworte": "buchdruck gutenberg mainz bibel",
+    "kurztext": "Johannes Gutenberg druckt in Mainz mit beweglichen Lettern. Bücher und Flugschriften werden billig – ohne ihn hätte sich die Reformation kaum so schnell verbreitet."
   },
   {
     "id": "entdeckungen",
@@ -26,7 +42,23 @@ window.KURIERE = [
     "pfad": "entdeckungen/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "kolumbus amerika magellan seefahrt"
+    "stichworte": "kolumbus amerika magellan seefahrt",
+    "kurztext": "Kolumbus landet 1492 in Amerika, Magellans Flotte umsegelt die Welt. Europa beginnt, andere Kontinente zu erobern und auszubeuten."
+  },
+  {
+    "id": "sklavenhandel",
+    "jahr": "1500",
+    "zeitung": "Die Middle Passage",
+    "thema": "Der atlantische Sklavenhandel",
+    "kurz": "Sklavenhandel",
+    "zeitraum": "1500–1888",
+    "von": 1500,
+    "bis": 1888,
+    "pfad": "sklavenhandel/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "sklaverei afrika amerika plantagen",
+    "kurztext": "Über zwölf Millionen Afrikanerinnen und Afrikaner werden nach Amerika verschleppt. Erst im 19. Jahrhundert wird die Sklaverei abgeschafft."
   },
   {
     "id": "reformation",
@@ -40,6 +72,36 @@ window.KURIERE = [
     "pfad": "reformation/",
     "status": "baustelle",
     "art": "kurs"
+  },
+  {
+    "id": "bauernkrieg",
+    "jahr": "1524",
+    "zeitung": "Die zwölf Artikel",
+    "thema": "Der Deutsche Bauernkrieg",
+    "kurz": "Bauernkrieg",
+    "zeitraum": "1524–1526",
+    "von": 1524,
+    "bis": 1526,
+    "pfad": "bauernkrieg/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "bauern müntzer aufstand",
+    "kurztext": "Bauern fordern mit den „Zwölf Artikeln“ mehr Rechte. Die Fürsten schlagen den Aufstand blutig nieder, Luther stellt sich gegen die Bauern."
+  },
+  {
+    "id": "hexenverfolgung",
+    "jahr": "1560",
+    "zeitung": "Das Malefiz-Protokoll",
+    "thema": "Die Hexenverfolgung",
+    "kurz": "Hexenverfolgung",
+    "zeitraum": "1560–1660",
+    "von": 1560,
+    "bis": 1660,
+    "pfad": "hexenverfolgung/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "hexen prozesse folter",
+    "kurztext": "Zehntausende Menschen, meist Frauen, werden als „Hexen“ angeklagt, gefoltert und verbrannt – besonders viele im Heiligen Römischen Reich."
   },
   {
     "id": "dreissigjaehriger-krieg",
@@ -68,6 +130,21 @@ window.KURIERE = [
     "art": "kurs"
   },
   {
+    "id": "belagerung-wiens",
+    "jahr": "1683",
+    "zeitung": "Wiener Türken-Zeitung",
+    "thema": "Die Belagerung Wiens",
+    "kurz": "Belagerung Wiens",
+    "zeitraum": "1683",
+    "von": 1683,
+    "bis": 1683,
+    "pfad": "belagerung-wiens/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "osmanen türken wien",
+    "kurztext": "Ein osmanisches Heer belagert Wien. Ein Entsatzheer siegt am Kahlenberg – danach weicht das Osmanische Reich auf dem Balkan zurück."
+  },
+  {
     "id": "aufklaerung",
     "jahr": "1740",
     "zeitung": "Berlinische Monatsschrift",
@@ -92,7 +169,8 @@ window.KURIERE = [
     "pfad": "industrielle-revolution/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "england dampfmaschine watt spinnmaschine fabrik"
+    "stichworte": "england dampfmaschine watt spinnmaschine fabrik",
+    "kurztext": "In England treiben Dampfmaschinen Spinnereien und Bergwerke an. Aus Werkstätten werden Fabriken – das Vorbild für ganz Europa."
   },
   {
     "id": "amerikanische-revolution",
@@ -121,6 +199,21 @@ window.KURIERE = [
     "art": "kurs"
   },
   {
+    "id": "haitianische-revolution",
+    "jahr": "1791",
+    "zeitung": "La Liberté de Saint-Domingue",
+    "thema": "Die Haitianische Revolution",
+    "kurz": "Haiti",
+    "zeitraum": "1791–1804",
+    "von": 1791,
+    "bis": 1804,
+    "pfad": "haitianische-revolution/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "haiti sklaven toussaint louverture",
+    "kurztext": "Versklavte Menschen erheben sich gegen die französischen Plantagenbesitzer. Haiti wird 1804 der erste Staat, der aus einem Sklavenaufstand entsteht."
+  },
+  {
     "id": "napoleon",
     "jahr": "1799",
     "zeitung": "Bulletin der Großen Armee",
@@ -132,6 +225,21 @@ window.KURIERE = [
     "pfad": "napoleon/",
     "status": "baustelle",
     "art": "kurs"
+  },
+  {
+    "id": "lateinamerika",
+    "jahr": "1810",
+    "zeitung": "El Libertador",
+    "thema": "Die Unabhängigkeit Lateinamerikas",
+    "kurz": "Lateinamerika",
+    "zeitraum": "1810–1825",
+    "von": 1810,
+    "bis": 1825,
+    "pfad": "lateinamerika/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "bolívar spanien südamerika",
+    "kurztext": "Simón Bolívar und andere führen die Kolonien Südamerikas in die Unabhängigkeit von Spanien und Portugal."
   },
   {
     "id": "wiener-kongress",
@@ -177,6 +285,36 @@ window.KURIERE = [
     "art": "kurs"
   },
   {
+    "id": "us-buergerkrieg",
+    "jahr": "1861",
+    "zeitung": "The Union Gazette",
+    "thema": "Der Amerikanische Bürgerkrieg",
+    "kurz": "US-Bürgerkrieg",
+    "zeitraum": "1861–1865",
+    "von": 1861,
+    "bis": 1865,
+    "pfad": "us-buergerkrieg/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "lincoln sklaverei nordstaaten südstaaten",
+    "kurztext": "Die Südstaaten wollen die Sklaverei behalten und spalten sich ab. Der Norden unter Lincoln siegt, die Sklaverei wird abgeschafft."
+  },
+  {
+    "id": "meiji",
+    "jahr": "1868",
+    "zeitung": "Tōkyō Shimbun",
+    "thema": "Die Meiji-Restauration in Japan",
+    "kurz": "Meiji-Japan",
+    "zeitraum": "1868–1912",
+    "von": 1868,
+    "bis": 1912,
+    "pfad": "meiji/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "japan kaiser modernisierung",
+    "kurztext": "Japan öffnet sich und modernisiert sich im Eiltempo nach westlichem Vorbild – bald ist es selbst eine Kolonialmacht."
+  },
+  {
     "id": "kaiserreich",
     "jahr": "1871",
     "zeitung": "Der Reichs-Kurier",
@@ -203,6 +341,21 @@ window.KURIERE = [
     "art": "kurs"
   },
   {
+    "id": "titanic",
+    "jahr": "1912",
+    "zeitung": "The Atlantic Wireless",
+    "thema": "Der Untergang der Titanic",
+    "kurz": "Titanic",
+    "zeitraum": "1912",
+    "von": 1912,
+    "bis": 1912,
+    "pfad": "titanic/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "schiff eisberg",
+    "kurztext": "Das größte Schiff der Welt sinkt auf seiner ersten Fahrt. Über 1.500 Menschen sterben – vor allem Passagiere der dritten Klasse."
+  },
+  {
     "id": "erster-weltkrieg",
     "jahr": "1914",
     "zeitung": "Feldpost-Kurier",
@@ -227,7 +380,8 @@ window.KURIERE = [
     "pfad": "russische-revolution/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "lenin bolschewiki oktoberrevolution sowjetunion zar"
+    "stichworte": "lenin bolschewiki oktoberrevolution sowjetunion zar",
+    "kurztext": "1917 stürzt der Zar, im Oktober übernehmen Lenins Bolschewiki die Macht. Nach einem blutigen Bürgerkrieg entsteht 1922 die Sowjetunion."
   },
   {
     "id": "weimarer-republik",
@@ -241,6 +395,51 @@ window.KURIERE = [
     "pfad": "weimarer-republik/",
     "status": "baustelle",
     "art": "kurs"
+  },
+  {
+    "id": "spanische-grippe",
+    "jahr": "1918",
+    "zeitung": "Das Seuchen-Bulletin",
+    "thema": "Die Spanische Grippe",
+    "kurz": "Spanische Grippe",
+    "zeitraum": "1918–1920",
+    "von": 1918,
+    "bis": 1920,
+    "pfad": "spanische-grippe/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "grippe pandemie seuche",
+    "kurztext": "Eine Grippe-Pandemie tötet weltweit mehr Menschen als der Erste Weltkrieg – Schätzungen reichen bis zu 50 Millionen."
+  },
+  {
+    "id": "goldene-zwanziger",
+    "jahr": "1924",
+    "zeitung": "Die Berliner Revue",
+    "thema": "Die Goldenen Zwanziger",
+    "kurz": "Goldene Zwanziger",
+    "zeitraum": "1924–1929",
+    "von": 1924,
+    "bis": 1929,
+    "pfad": "goldene-zwanziger/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "berlin kultur kino jazz bauhaus",
+    "kurztext": "Nach der Inflation blüht in Berlin die Kultur: Kino, Jazz, Kabarett und Bauhaus. Ein Aufschwung auf geborgtem Geld."
+  },
+  {
+    "id": "boersencrash",
+    "jahr": "1929",
+    "zeitung": "Wall Street Extra",
+    "thema": "Der Börsencrash 1929",
+    "kurz": "Börsencrash",
+    "zeitraum": "1929–1933",
+    "von": 1929,
+    "bis": 1933,
+    "pfad": "boersencrash/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "weltwirtschaftskrise new york börse arbeitslos",
+    "kurztext": "Am „Schwarzen Donnerstag“ stürzen in New York die Kurse. Die Weltwirtschaftskrise trifft Deutschland mit Millionen Arbeitslosen."
   },
   {
     "id": "nationalsozialismus",
@@ -267,7 +466,23 @@ window.KURIERE = [
     "pfad": "spanischer-buergerkrieg/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "franco guernica spanien"
+    "stichworte": "franco guernica spanien",
+    "kurztext": "Generäle um Franco putschen gegen die Republik. Hitler und Mussolini helfen Franco – die Bombardierung von Guernica wird zum Symbol."
+  },
+  {
+    "id": "grosser-terror",
+    "jahr": "1936",
+    "zeitung": "Akte Moskau",
+    "thema": "Stalins Großer Terror",
+    "kurz": "Großer Terror",
+    "zeitraum": "1936–1938",
+    "von": 1936,
+    "bis": 1938,
+    "pfad": "grosser-terror/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "stalin gulag säuberungen sowjetunion",
+    "kurztext": "Stalin lässt angebliche Feinde verhaften, foltern und erschießen. Hunderttausende sterben, Millionen kommen in Arbeitslager (Gulag)."
   },
   {
     "id": "zweiter-weltkrieg",
@@ -294,7 +509,113 @@ window.KURIERE = [
     "pfad": "weisse-rose/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "widerstand scholl münchen flugblatt"
+    "stichworte": "widerstand scholl münchen flugblatt",
+    "kurztext": "Münchner Studierende um Hans und Sophie Scholl verteilen Flugblätter gegen das NS-Regime. Sie werden 1943 entdeckt und hingerichtet."
+  },
+  {
+    "id": "hiroshima",
+    "jahr": "1945",
+    "zeitung": "Akte Hiroshima",
+    "thema": "Die Atombomben auf Hiroshima und Nagasaki",
+    "kurz": "Hiroshima",
+    "zeitraum": "1945",
+    "von": 1945,
+    "bis": 1945,
+    "pfad": "hiroshima/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "atombombe japan nagasaki",
+    "kurztext": "Die USA werfen im August 1945 zwei Atombomben auf Japan. Über 100.000 Menschen sterben sofort, Japan kapituliert."
+  },
+  {
+    "id": "nuernberger-prozesse",
+    "jahr": "1945",
+    "zeitung": "Das Tribunal",
+    "thema": "Die Nürnberger Prozesse",
+    "kurz": "Nürnberger Prozesse",
+    "zeitraum": "1945–1946",
+    "von": 1945,
+    "bis": 1946,
+    "pfad": "nuernberger-prozesse/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "kriegsverbrecher gericht nürnberg",
+    "kurztext": "Die Siegermächte stellen führende Nationalsozialisten vor Gericht – erstmals müssen sich Politiker für Kriegsverbrechen verantworten."
+  },
+  {
+    "id": "vereinte-nationen",
+    "jahr": "1945",
+    "zeitung": "The United Nations Herald",
+    "thema": "Die Gründung der Vereinten Nationen",
+    "kurz": "Vereinte Nationen",
+    "zeitraum": "1945",
+    "von": 1945,
+    "bis": 1945,
+    "pfad": "vereinte-nationen/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "uno un sicherheitsrat",
+    "kurztext": "51 Staaten gründen in San Francisco die UNO. Sie soll den Frieden sichern – mit einem Sicherheitsrat wie einst das Wiener System."
+  },
+  {
+    "id": "indien",
+    "jahr": "1947",
+    "zeitung": "The Freedom Post",
+    "thema": "Die Unabhängigkeit Indiens",
+    "kurz": "Indien",
+    "zeitraum": "1947",
+    "von": 1947,
+    "bis": 1947,
+    "pfad": "indien/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "gandhi indien pakistan gewaltfrei",
+    "kurztext": "Mit gewaltfreiem Widerstand, angeführt von Gandhi, erkämpft Indien die Unabhängigkeit von Großbritannien – und wird geteilt."
+  },
+  {
+    "id": "israel",
+    "jahr": "1948",
+    "zeitung": "Die Staatsgründung",
+    "thema": "Die Gründung Israels",
+    "kurz": "Israel",
+    "zeitraum": "1948",
+    "von": 1948,
+    "bis": 1948,
+    "pfad": "israel/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "israel palästina nahost",
+    "kurztext": "Drei Jahre nach dem Holocaust wird der Staat Israel gegründet. Der Konflikt mit den arabischen Nachbarn und den Palästinensern beginnt."
+  },
+  {
+    "id": "luftbruecke",
+    "jahr": "1948",
+    "zeitung": "Der Rosinenbomber",
+    "thema": "Die Berliner Luftbrücke",
+    "kurz": "Luftbrücke",
+    "zeitraum": "1948–1949",
+    "von": 1948,
+    "bis": 1949,
+    "pfad": "luftbruecke/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "berlin blockade rosinenbomber",
+    "kurztext": "Die Sowjetunion sperrt die Wege nach West-Berlin. Fast ein Jahr lang versorgen amerikanische und britische Flugzeuge die Stadt aus der Luft."
+  },
+  {
+    "id": "apartheid",
+    "jahr": "1948",
+    "zeitung": "Free Mandela",
+    "thema": "Apartheid in Südafrika",
+    "kurz": "Apartheid",
+    "zeitraum": "1948–1994",
+    "von": 1948,
+    "bis": 1994,
+    "pfad": "apartheid/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "südafrika mandela rassentrennung",
+    "kurztext": "Südafrika trennt Menschen per Gesetz nach Hautfarbe. Nach 27 Jahren Haft wird Nelson Mandela 1994 der erste schwarze Präsident."
   },
   {
     "id": "geteiltes-deutschland",
@@ -321,7 +642,38 @@ window.KURIERE = [
     "pfad": "koreakrieg/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "korea kalter krieg 38. breitengrad"
+    "stichworte": "korea kalter krieg 38. breitengrad",
+    "kurztext": "Nordkorea greift 1950 den Süden an. USA und UN kämpfen für den Süden, China für den Norden. Das Land bleibt bis heute geteilt."
+  },
+  {
+    "id": "17-juni-1953",
+    "jahr": "1953",
+    "zeitung": "Der Aufstand",
+    "thema": "Der Volksaufstand vom 17. Juni 1953",
+    "kurz": "17. Juni 1953",
+    "zeitraum": "1953",
+    "von": 1953,
+    "bis": 1953,
+    "pfad": "17-juni-1953/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "ddr aufstand arbeiter panzer",
+    "kurztext": "Arbeiter in der DDR streiken gegen höhere Arbeitsnormen und fordern freie Wahlen. Sowjetische Panzer schlagen den Aufstand nieder."
+  },
+  {
+    "id": "wunder-von-bern",
+    "jahr": "1954",
+    "zeitung": "Das Sportblatt",
+    "thema": "Das Wunder von Bern",
+    "kurz": "Wunder von Bern",
+    "zeitraum": "1954",
+    "von": 1954,
+    "bis": 1954,
+    "pfad": "wunder-von-bern/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "fußball weltmeister",
+    "kurztext": "Die Bundesrepublik wird überraschend Fußball-Weltmeister. Für viele ein Gefühl von „Wir sind wieder wer“."
   },
   {
     "id": "vietnamkrieg",
@@ -335,7 +687,53 @@ window.KURIERE = [
     "pfad": "vietnamkrieg/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "vietnam usa vietcong"
+    "stichworte": "vietnam usa vietcong",
+    "kurztext": "Die USA kämpfen gegen das kommunistische Nordvietnam und verlieren. Fernsehbilder vom Krieg lösen weltweit Proteste aus."
+  },
+  {
+    "id": "buergerrechtsbewegung",
+    "jahr": "1955",
+    "zeitung": "The Freedom Times",
+    "thema": "Die Bürgerrechtsbewegung in den USA",
+    "kurz": "Bürgerrechte USA",
+    "zeitraum": "1955–1968",
+    "von": 1955,
+    "bis": 1968,
+    "pfad": "buergerrechtsbewegung/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "martin luther king rosa parks rassismus",
+    "kurztext": "Rosa Parks, Martin Luther King und viele andere kämpfen gewaltfrei gegen die Rassentrennung – „I have a dream“."
+  },
+  {
+    "id": "ungarn-1956",
+    "jahr": "1956",
+    "zeitung": "Budapester Freiheitsblatt",
+    "thema": "Der Ungarn-Aufstand 1956",
+    "kurz": "Ungarn 1956",
+    "zeitraum": "1956",
+    "von": 1956,
+    "bis": 1956,
+    "pfad": "ungarn-1956/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "ungarn budapest aufstand sowjetunion",
+    "kurztext": "Ungarn will den Warschauer Pakt verlassen. Die Sowjetunion schlägt den Aufstand mit Panzern nieder."
+  },
+  {
+    "id": "afrikanisches-jahr",
+    "jahr": "1960",
+    "zeitung": "Uhuru",
+    "thema": "Die Dekolonisierung Afrikas",
+    "kurz": "Dekolonisierung",
+    "zeitraum": "1957–1975",
+    "von": 1957,
+    "bis": 1975,
+    "pfad": "afrikanisches-jahr/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "afrika unabhängigkeit kolonien",
+    "kurztext": "Allein 1960 werden 17 afrikanische Staaten unabhängig. Die Kolonialreiche zerfallen, doch viele Grenzen und Probleme bleiben."
   },
   {
     "id": "kubakrise",
@@ -349,7 +747,8 @@ window.KURIERE = [
     "pfad": "kubakrise/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "kuba raketen kennedy chruschtschow atomkrieg"
+    "stichworte": "kuba raketen kennedy chruschtschow atomkrieg",
+    "kurztext": "Die Sowjetunion stationiert Atomraketen auf Kuba. 13 Tage lang steht die Welt am Rand eines Atomkriegs, dann lenken beide Seiten ein."
   },
   {
     "id": "achtundsechzig",
@@ -363,7 +762,8 @@ window.KURIERE = [
     "pfad": "achtundsechzig/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "studenten protest dutschke"
+    "stichworte": "studenten protest dutschke",
+    "kurztext": "Studierende protestieren gegen Vietnamkrieg, alte Nazis in Ämtern und verkrustete Autoritäten. Die Gesellschaft der Bundesrepublik wird lockerer und offener."
   },
   {
     "id": "prager-fruehling",
@@ -377,7 +777,8 @@ window.KURIERE = [
     "pfad": "prager-fruehling/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "tschechoslowakei dubček panzer"
+    "stichworte": "tschechoslowakei dubček panzer",
+    "kurztext": "Die Tschechoslowakei versucht einen „Sozialismus mit menschlichem Antlitz“. Im August 1968 beenden Panzer des Warschauer Pakts das Experiment."
   },
   {
     "id": "mondlandung",
@@ -391,7 +792,8 @@ window.KURIERE = [
     "pfad": "mondlandung/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "apollo 11 armstrong weltraum nasa"
+    "stichworte": "apollo 11 armstrong weltraum nasa",
+    "kurztext": "Am 21. Juli 1969 betritt Neil Armstrong als erster Mensch den Mond – ein Sieg der USA im Wettlauf ins All gegen die Sowjetunion."
   },
   {
     "id": "raf",
@@ -405,7 +807,38 @@ window.KURIERE = [
     "pfad": "raf/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "terror baader meinhof deutscher herbst"
+    "stichworte": "terror baader meinhof deutscher herbst",
+    "kurztext": "Die Rote Armee Fraktion verübt Anschläge und Morde. Im „Deutschen Herbst“ 1977 gerät die Bundesrepublik in ihre schwerste innere Krise."
+  },
+  {
+    "id": "kniefall",
+    "jahr": "1970",
+    "zeitung": "Warschauer Bericht",
+    "thema": "Willy Brandts Kniefall und die Ostpolitik",
+    "kurz": "Kniefall",
+    "zeitraum": "1970",
+    "von": 1970,
+    "bis": 1970,
+    "pfad": "kniefall/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "brandt warschau ostpolitik",
+    "kurztext": "Bundeskanzler Willy Brandt kniet in Warschau am Denkmal des Ghetto-Aufstands nieder – eine Geste der Versöhnung mit dem Osten."
+  },
+  {
+    "id": "olympia-1972",
+    "jahr": "1972",
+    "zeitung": "Die Spiele",
+    "thema": "Das Olympia-Attentat von München",
+    "kurz": "Olympia 1972",
+    "zeitraum": "1972",
+    "von": 1972,
+    "bis": 1972,
+    "pfad": "olympia-1972/",
+    "status": "baustelle",
+    "art": "extra",
+    "stichworte": "münchen olympia anschlag israel",
+    "kurztext": "Palästinensische Terroristen überfallen bei den Olympischen Spielen in München die israelische Mannschaft. Elf Sportler sterben."
   },
   {
     "id": "solidarnosc",
@@ -419,7 +852,8 @@ window.KURIERE = [
     "pfad": "solidarnosc/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "polen danzig wałęsa gewerkschaft"
+    "stichworte": "polen danzig wałęsa gewerkschaft",
+    "kurztext": "In Danzig gründen Arbeiter um Lech Wałęsa die erste freie Gewerkschaft im Ostblock. Trotz Kriegsrecht ebnet sie den Weg zum Ende des Kommunismus."
   },
   {
     "id": "tschernobyl",
@@ -433,7 +867,8 @@ window.KURIERE = [
     "pfad": "tschernobyl/",
     "status": "baustelle",
     "art": "extra",
-    "stichworte": "reaktor atom ukraine katastrophe"
+    "stichworte": "reaktor atom ukraine katastrophe",
+    "kurztext": "Im ukrainischen Kernkraftwerk explodiert ein Reaktor. Eine radioaktive Wolke zieht über Europa – auch nach Deutschland."
   },
   {
     "id": "mauerfall",
