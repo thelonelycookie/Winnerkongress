@@ -105,3 +105,4 @@
 @media (prefers-reduced-motion: reduce) { .tb-blatt { animation: none; } }
 /* Extra-Themen: Stempel „nur good to know“ */
 .bs-extra { display: table; margin: .7rem auto 0; color: #c9703f; font-size: .78rem; transform: rotate(-3deg); }
+.bs-kurztext { max-width: 34rem; margin: -1rem auto 0; text-align: center; color: #d9cfb8; font: italic 400 1.05rem/1.5 "Old Standard", Georgia, serif; }

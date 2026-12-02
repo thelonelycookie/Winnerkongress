@@ -137,3 +137,20 @@
 .zs-kompakt .zs-station--extra .zs-name { font: italic 400 .74rem "Old Standard", Georgia, serif; color: #e08a5a; }
 .zs-kompakt .zs-item--aktuell .zs-karte { background: none; color: #e8c46a; }
 .zs-kompakt .zs-item:hover .zs-name { color: #e8c46a; }
+
+/* Kurs oben (Karten in Reihen), Extras unten (schräge Beschriftung) */
+.zs-band:not(.zs-kompakt) { height: calc(var(--stufen, 1) * var(--stufe-h) + 16rem); min-height: 22rem; }
+.zs-band:not(.zs-kompakt) .zs-achse, .zs-band:not(.zs-kompakt) .zs-ticks span { top: calc(var(--stufen, 1) * var(--stufe-h) + 3.2rem); }
+.zs-band:not(.zs-kompakt) .zs-ticks span { margin-top: .45rem; }
+.zs-band:not(.zs-kompakt) .zs-station { top: 0; bottom: auto; height: calc(var(--stufen, 1) * var(--stufe-h) + 3.2rem); }
+.zs-band:not(.zs-kompakt) .zs-station--unten { top: calc(var(--stufen, 1) * var(--stufe-h) + 3.2rem); bottom: 0; height: auto; }
+.zs-station--mini .zs-item::before { height: .9rem; }
+.zs-station--mini .zs-karte { background: none; border: 0; padding: 0; margin: 0; box-shadow: none; display: block; max-width: none;
+  white-space: nowrap; transform-origin: 0 0; transform: translate(4px, 2px) rotate(50deg); }
+.zs-station--mini .zs-jahr { display: inline; font-size: .66rem; color: #c9703f; margin-right: .3rem; }
+.zs-station--mini .zs-zeit, .zs-station--mini .zs-extra { display: none; }
+.zs-station--mini .zs-name { display: inline; font: italic 400 .8rem "Old Standard", Georgia, serif; color: #e08a5a; }
+.zs-station--mini .zs-item:hover .zs-name, .zs-station--mini .zs-item:focus-visible .zs-name { color: #f2c08f; text-decoration: underline; }
+.zs-station--mini.zs-station--treffer .zs-name { color: #e8c46a; font-weight: 700; }
+.zs-station--mini .zs-item--aktuell .zs-karte { background: none; }
+.zs-station--mini .zs-item--aktuell .zs-name { color: #e8c46a; font-weight: 700; }

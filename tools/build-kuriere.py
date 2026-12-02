@@ -12,7 +12,7 @@ daten = json.loads((ROOT / 'kuriere.json').read_text(encoding='utf-8'))
 kuriere = daten['kuriere']
 
 # --- Daten für die Leiste ---
-felder = ('id', 'jahr', 'zeitung', 'thema', 'kurz', 'zeitraum', 'von', 'bis', 'pfad', 'status', 'karte', 'karte_titel', 'art', 'stichworte')
+felder = ('id', 'jahr', 'zeitung', 'thema', 'kurz', 'zeitraum', 'von', 'bis', 'pfad', 'status', 'karte', 'karte_titel', 'art', 'stichworte', 'kurztext')
 assert all(a['von'] <= b['von'] for a, b in zip(kuriere, kuriere[1:])), 'kuriere.json ist nicht chronologisch sortiert'
 schlank = [{f: k[f] for f in felder if f in k} for k in kuriere]
 (ROOT / 'js' / 'kuriere.js').write_text(
@@ -64,6 +64,7 @@ KOPF = '''    <header class="bs-kopf">
       <p class="bs-kopf-unter">Titelblatt in Vorbereitung</p>
       {extra}
     </header>
+    {kurztext}
 '''
 
 VORLAGE = '''<!DOCTYPE html>
@@ -75,18 +76,18 @@ VORLAGE = '''<!DOCTYPE html>
 <meta name="description" content="Hier entsteht der Kurier zum Thema {thema} ({zeitraum}).">
 <meta name="theme-color" content="#181613">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css?v=5">
-<link rel="stylesheet" href="../css/leiste.css?v=5">
-<link rel="stylesheet" href="../css/baustelle.css?v=5">
-<link rel="stylesheet" href="../css/zeitstrahl.css?v=5">
-<link rel="stylesheet" href="../css/themen.css?v=5">
+<link rel="stylesheet" href="../css/style.css?v=6">
+<link rel="stylesheet" href="../css/leiste.css?v=6">
+<link rel="stylesheet" href="../css/baustelle.css?v=6">
+<link rel="stylesheet" href="../css/zeitstrahl.css?v=6">
+<link rel="stylesheet" href="../css/themen.css?v=6">
 </head>
 <body data-kurier="{id}" data-stil="{id}" data-art="{art}">
-<script src="../js/kuriere.js?v=5"></script>
-<script src="../js/kurier-leiste.js?v=5"></script>
+<script src="../js/kuriere.js?v=6"></script>
+<script src="../js/kurier-leiste.js?v=6"></script>
 <!-- automatisch erzeugt aus kuriere.json (python3 tools/build-kuriere.py) -->
 <section id="zeitstrahl" class="zeitstrahl" aria-label="Zeitstrahl aller Kuriere"></section>
-<script src="../js/zeitstrahl.js?v=5"></script>
+<script src="../js/zeitstrahl.js?v=6"></script>
 {titel}<main class="baustelle">
   <div class="bs-band bs-band--oben" aria-hidden="true"><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span><span>Betreten verboten</span><span>Achtung Baustelle</span></div>
   <div class="bs-buehne">
@@ -133,7 +134,7 @@ for k in kuriere:
         kopf = ''
     else:
         titel = ''
-        kopf = KOPF.format(jahr=e(k['jahr']), zeitung=e(k['zeitung']), extra=stempel)
+        kopf = KOPF.format(jahr=e(k['jahr']), zeitung=e(k['zeitung']), extra=stempel, kurztext=('<p class="bs-kurztext">' + e(k['kurztext']) + '</p>') if k.get('kurztext') else '')
     seite = VORLAGE.format(art='extra' if istExtra else 'kurs', titel=titel, kopf=kopf, kicker='Extra' if istExtra else 'Kurier',
         id=html.escape(k['id']), thema=html.escape(k['thema']), zeitraum=html.escape(k['zeitraum']),
         jahr=html.escape(k['jahr']), zeitung=html.escape(k['zeitung']), warn=WARN, helm=HELM, hinweis=hinweis)

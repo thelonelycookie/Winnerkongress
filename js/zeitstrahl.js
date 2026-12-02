@@ -16,7 +16,8 @@
   const MIN = Math.floor(Math.min(...alle.map((k) => k.von)) / 10) * 10 - 10;
   const MAX = Math.ceil(Math.max(...alle.map((k) => k.bis)) / 10) * 10 + 10;
   const EPOCHEN = [
-    ['Frühe Neuzeit', MIN, 1789], ['Das lange 19. Jahrhundert', 1789, 1914],
+    ...(MIN < 1440 ? [['Spätmittelalter', MIN, 1450]] : []),
+    ['Frühe Neuzeit', Math.max(MIN, 1450), 1789], ['Das lange 19. Jahrhundert', 1789, 1914],
     ['Zeitalter der Weltkriege', 1914, 1945], ['Kalter Krieg & Einheit', 1945, MAX],
   ];
 
@@ -60,12 +61,12 @@
     const extra = k.art === 'extra';
     li.className = 'zs-station' + (extra ? ' zs-station--extra' : '');
     li.innerHTML = '<a class="zs-item' + (k.id === aktuellId ? ' zs-item--aktuell' : '') + '" data-stil="' + esc(k.id) + '"' + (extra ? ' data-art="extra"' : '') + ' data-von="' + k.von +
-      '" data-id="' + esc(k.id) + '" href="' + esc(new URL(k.pfad, basis).href) + '"' + (k.id === aktuellId ? ' aria-current="page"' : '') + '>' +
+      '" data-id="' + esc(k.id) + '" title="' + esc(k.kurztext || k.thema) + '" href="' + esc(new URL(k.pfad, basis).href) + '"' + (k.id === aktuellId ? ' aria-current="page"' : '') + '>' +
       '<span class="zs-punkt" aria-hidden="true"></span>' +
       '<span class="zs-karte"><span class="zs-jahr">' + esc(k.jahr) + '</span><span class="zs-name">' + esc(k.kurz || k.thema) + '</span>' +
       '<span class="zs-zeit">' + esc(k.zeitraum) + '</span>' + (extra ? '<span class="zs-extra">nur good to know</span>' : '') + '</span></a>';
     linie.appendChild(li);
-    const text = [k.thema, k.kurz, k.jahr, k.zeitraum, k.zeitung, k.stichworte || ''].join(' ').toLowerCase();
+    const text = [k.thema, k.kurz, k.jahr, k.zeitraum, k.zeitung, k.stichworte || '', k.kurztext || ''].join(' ').toLowerCase();
     return { k, li, extra, text };
   });
   EPOCHEN.forEach(([n]) => { const d = document.createElement('div'); d.className = 'zs-epoche'; d.innerHTML = '<span>' + esc(n) + '</span>'; epochenEl.appendChild(d); });
@@ -103,22 +104,23 @@
       band.style.setProperty('--stufen', 1);
       return;
     }
-    // Stationen in Reihen verteilen, damit sich nichts überlappt (oben/unten abwechselnd)
+    // Kursthemen als Karten über der Linie (in Reihen, damit nichts überlappt),
+    // Extras („nur good to know“) als schräge Beschriftung darunter
     const ende = [];
     let reihen = 1;
     sichtbar.forEach((st) => {
       const x = xVon(st.k.von);
-      const w = st.extra ? 132 : 150;
+      st.li.style.left = x.toFixed(1) + 'px';
+      st.li.classList.toggle('zs-station--unten', st.extra);
+      st.li.classList.toggle('zs-station--mini', st.extra);
+      if (st.extra) { st.li.style.setProperty('--reihe', 0); return; }
       let r = 0;
       while (ende[r] !== undefined && ende[r] + 8 > x) r++;
-      ende[r] = x + w;
+      ende[r] = x + 150;
       reihen = Math.max(reihen, r + 1);
-      st.li.style.left = x.toFixed(1) + 'px';
-      st.li.style.setProperty('--reihe', Math.floor(r / 2));
-      st.li.classList.toggle('zs-station--unten', r % 2 === 1);
+      st.li.style.setProperty('--reihe', r);
     });
-    const stufen = Math.ceil(reihen / 2);
-    band.style.setProperty('--stufen', stufen);
+    band.style.setProperty('--stufen', reihen);
   }
 
   function zoomen(neu, fokusX) {
