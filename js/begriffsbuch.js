@@ -73,14 +73,15 @@
     <div class="bb-tisch">
       <button type="button" class="bb-zurueck">← zurück zum Kurier</button>
       <div class="bb-buch">
-        <div class="bb-seite bb-seite--l"><div class="bb-inhalt"></div><span class="bb-oese" aria-hidden="true"></span></div>
+        <span class="bb-oese" aria-hidden="true"></span>
+        <div class="bb-seite bb-seite--l"><div class="bb-inhalt"></div></div>
         <div class="bb-seite bb-seite--r"><div class="bb-inhalt"></div></div>
         <div class="bb-blatt" aria-hidden="true"></div>
       </div>
       <div class="bb-nav">
-        <button type="button" class="bb-blaettern" data-dir="-1" aria-label="Vorheriger Begriff">‹</button>
+        <button type="button" class="bb-blaettern" data-dir="-1" aria-label="Zurückblättern">‹</button>
         <button type="button" class="bb-register-knopf">Register</button>
-        <button type="button" class="bb-blaettern" data-dir="1" aria-label="Nächster Begriff">›</button>
+        <button type="button" class="bb-blaettern" data-dir="1" aria-label="Weiterblättern">›</button>
       </div>
     </div>`;
   document.body.append(schicht);
@@ -96,10 +97,14 @@
     if (k.status === 'fertig') return `<li><a href="${new URL(k.pfad, BASIS).href}">${name}</a></li>`;
     return `<li class="bb-bald">${name} <em>– in Arbeit</em></li>`;
   }
-  let aktuell = 0, registerOffen = false;
+  let aktuell = 0, registerOffen = false, seite = 0;
+  const buch = $('.bb-buch');
+  const einzeln = () => innerWidth < 700;
+  function seiteSetzen(s) { seite = s; buch.classList.toggle('bb-zeigt-r', s === 1); }
   function zeigen(i) {
     aktuell = (i + LISTE.length) % LISTE.length;
     registerOffen = false;
+    seiteSetzen(0);
     const b = LISTE[aktuell];
     links.innerHTML = `
       <p class="bb-kopf">Begriffsbuch · Kurs Geschichte</p>
@@ -116,6 +121,7 @@
   }
   function register() {
     registerOffen = true;
+    seiteSetzen(0);
     const haelfte = Math.ceil(LISTE.length / 2);
     const liste = (teil) => `<ol class="bb-reg">${teil.map((b) => `<li><button type="button" data-b="${b.id}"><span>${esc(b.wort)}</span><i></i><span>${NACH_ID.get(b.id) * 2 + 1}</span></button></li>`).join('')}</ol>`;
     links.innerHTML = `<p class="bb-kopf">Begriffsbuch · Kurs Geschichte</p><h2 class="bb-wort">Register</h2>${liste(LISTE.slice(0, haelfte))}`;
@@ -127,17 +133,31 @@
     gsap.killTweensOf(blatt);
     const vorwaerts = dir > 0;
     gsap.timeline()
-      .set(blatt, { display: 'block', left: vorwaerts ? '50%' : '0%', transformOrigin: vorwaerts ? 'left center' : 'right center', rotationY: 0, autoAlpha: 1 })
-      .to(blatt, { rotationY: vorwaerts ? -180 : 180, duration: 0.6, ease: 'power2.inOut' })
+      .set(blatt, einzeln()
+        ? { display: 'block', left: 0, width: '100%', transformOrigin: 'left center', rotationY: vorwaerts ? 0 : -90, autoAlpha: 1 }
+        : { display: 'block', left: vorwaerts ? '50%' : '0%', width: '50%', transformOrigin: vorwaerts ? 'left center' : 'right center', rotationY: 0, autoAlpha: 1 })
+      .to(blatt, einzeln()
+        ? { keyframes: vorwaerts ? [{ rotationY: -90, duration: 0.3 }, { autoAlpha: 0, duration: 0.25 }] : [{ rotationY: 0, duration: 0.3 }, { autoAlpha: 0, duration: 0.25 }], ease: 'power2.inOut' }
+        : { rotationY: vorwaerts ? -180 : 180, duration: 0.6, ease: 'power2.inOut' })
       .add(fn, 0.3)
       .set(blatt, { display: 'none' });
   }
 
+  function schritt(d) {
+    if (einzeln()) {
+      if (d > 0 && seite === 0) return blaettern(() => seiteSetzen(1), 1);
+      if (d < 0 && seite === 1) return blaettern(() => seiteSetzen(0), -1);
+    }
+    blaettern(() => {
+      if (registerOffen) zeigen(d > 0 ? 0 : LISTE.length - 1); else zeigen(aktuell + d);
+      if (d < 0 && einzeln()) seiteSetzen(1);
+    }, d);
+  }
   schicht.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) { if (e.target === schicht || e.target.classList.contains('bb-tisch')) schliessen(); return; }
     if (b.classList.contains('bb-zurueck')) schliessen();
-    else if (b.dataset.dir) { const d = +b.dataset.dir; blaettern(() => zeigen(registerOffen ? (d > 0 ? 0 : LISTE.length - 1) : aktuell + d), d); }
+    else if (b.dataset.dir) schritt(+b.dataset.dir);
     else if (b.classList.contains('bb-register-knopf')) blaettern(registerOffen ? () => zeigen(aktuell) : register, registerOffen ? 1 : -1);
     else if (b.dataset.b) { const z = NACH_ID.get(b.dataset.b); blaettern(() => zeigen(z), z >= aktuell ? 1 : -1); }
   });
@@ -148,15 +168,15 @@
   schicht.addEventListener('touchend', (e) => {
     if (wischX == null) return;
     const dx = e.changedTouches[0].clientX - wischX; wischX = null;
-    if (Math.abs(dx) > 50) { const d = dx < 0 ? 1 : -1; blaettern(() => zeigen(aktuell + d), d); }
+    if (Math.abs(dx) > 50) schritt(dx < 0 ? 1 : -1);
   });
   schicht.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
   addEventListener('keydown', (e) => {
     if (!offen) return;
     if ([' ', 'PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp'].includes(e.key) && !e.target.closest('button, a')) e.preventDefault();
     if (e.key === 'Escape') schliessen();
-    else if (e.key === 'ArrowRight') blaettern(() => zeigen(aktuell + 1), 1);
-    else if (e.key === 'ArrowLeft') blaettern(() => zeigen(aktuell - 1), -1);
+    else if (e.key === 'ArrowRight') schritt(1);
+    else if (e.key === 'ArrowLeft') schritt(-1);
     else if (e.key === 'Tab') {              /* Fokus bleibt im Buch */
       const f = [...schicht.querySelectorAll('button, a[href]')].filter((x) => x.offsetParent);
       const i = f.indexOf(document.activeElement);
@@ -166,12 +186,16 @@
   });
 
   /* ---------- Kameraschwenk ---------- */
+  const zug = { locker: 0 };                 /* 1 = Faden hängt durch, 0 = gespannt */
   function fadenSpannen() {
     if (!quelle) return;
+    const s = schicht.getBoundingClientRect();
     const a = quelle.getBoundingClientRect(), z = oese.getBoundingClientRect();
-    let x1 = a.left + a.width / 2, y1 = a.top + a.height * 0.35;
-    if (x1 > z.left) { x1 = -10; y1 = z.top + z.height / 2 + 30; }   /* ohne Schwenk: Faden kommt von links */
-    fadenPfad.setAttribute('d', `M${x1},${y1} L${z.left + z.width / 2},${z.top + z.height / 2}`);
+    let x1 = a.left + a.width / 2 - s.left, y1 = a.top + a.height * 0.35 - s.top;
+    const x2 = z.left + z.width / 2 - s.left, y2 = z.top + z.height / 2 - s.top;
+    if (a.left > z.left && s.left === 0) { x1 = -10; y1 = y2 + 30; }   /* ohne Schwenk: Faden kommt von links */
+    const durch = zug.locker * Math.min(160, Math.abs(x2 - x1) * 0.18);
+    fadenPfad.setAttribute('d', `M${x1},${y1} Q${(x1 + x2) / 2},${Math.max(y1, y2) + durch} ${x2},${y2}`);
   }
   function seiteVorbereiten() {
     /* Alles außer dem Buch wird verschoben. Was darin fest angeheftet ist (gepinnte Szenen),
@@ -191,7 +215,8 @@
     });
   }
   function seiteZuruecksetzen() {
-    verschoben.forEach((t) => { t.style.transform = ''; t.style.willChange = ''; });
+    verschoben.forEach((t) => { t.style.transform = ''; t.style.willChange = ''; t.style.transformOrigin = ''; });
+    if (window.gsap) gsap.set(schicht, { clearProps: 'transform' });
     korrigiert.forEach(([e, top, left]) => { e.style.top = top; e.style.left = left; });
     verschoben = []; korrigiert = [];
   }
@@ -207,10 +232,19 @@
     if (ruhig() || !window.gsap) { if (window.gsap) gsap.set(schicht, { x: 0 }); fertig(); return; }
     seiteVorbereiten();
     const w = innerWidth;
+    gsap.set(schicht, { x: w });
+    zug.locker = 1;
+    fadenSpannen();
     gsap.timeline({ onUpdate: fadenSpannen, onComplete: fertig })
-      .fromTo(verschoben, { x: 0 }, { x: -w, duration: 0.95, ease: 'power3.inOut', force3D: true })
-      .fromTo(schicht, { x: w }, { x: 0, duration: 0.95, ease: 'power3.inOut' }, 0)
-      .fromTo('.bb-buch', { rotationY: -24, scale: 0.92 }, { rotationY: 0, scale: 1, duration: 0.7, ease: 'power2.out' }, 0.45);
+      .fromTo(nadel, { scale: 1 }, { scale: 1.6, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.out' }, 0)
+      .to(zug, { locker: 0, duration: 0.4, ease: 'power3.in' }, 0)                    /* Faden strafft sich */
+      .to(verschoben, { x: 14, duration: 0.25, ease: 'power2.out', force3D: true }, 0.15) /* kurzer Ruck */
+      .to(verschoben, { x: -w, scale: 0.94, duration: 0.95, ease: 'power3.inOut', transformOrigin: (i, e) => `50% ${innerHeight / 2 - e.getBoundingClientRect().top}px` }, 0.4)
+      .to(schicht, { x: 0, duration: 0.95, ease: 'power3.inOut' }, 0.4)
+      .fromTo(buch, { rotationY: -32, scale: 0.86 }, { rotationY: 0, scale: 1, duration: 0.8, ease: 'back.out(1.4)' }, 0.85)
+      .fromTo(blatt, { display: 'block', left: einzeln() ? 0 : '50%', width: einzeln() ? '100%' : '50%', transformOrigin: 'left center', rotationY: 0, autoAlpha: 1 },
+        { rotationY: einzeln() ? -90 : -180, duration: 0.55, ease: 'power2.inOut' }, 1.05)
+      .set(blatt, { display: 'none' });
   }
   function schliessen() {
     if (!offen) return;
@@ -227,8 +261,11 @@
     if (ruhig() || !window.gsap || !verschoben.length) { ende(); return; }
     const w = innerWidth;
     gsap.timeline({ onUpdate: fadenSpannen, onComplete: ende })
-      .to(verschoben, { x: 0, duration: 0.85, ease: 'power3.inOut' })
-      .to(schicht, { x: w, duration: 0.85, ease: 'power3.inOut' }, 0);
+      .to(buch, { rotationY: -20, scale: 0.92, duration: 0.4, ease: 'power2.in' }, 0)
+      .to(verschoben, { x: 0, scale: 1, duration: 0.85, ease: 'power3.inOut' }, 0.15)
+      .to(schicht, { x: w, duration: 0.85, ease: 'power3.inOut' }, 0.15)
+      .to(zug, { locker: 1, duration: 0.6, ease: 'power2.out' }, 0.5)
+      .set(buch, { rotationY: 0, scale: 1 });
   }
-  addEventListener('resize', () => { if (offen) fadenSpannen(); });
+  addEventListener('resize', () => { if (offen) { if (!einzeln()) seiteSetzen(0); fadenSpannen(); } });
 })();
