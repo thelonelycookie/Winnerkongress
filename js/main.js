@@ -93,12 +93,24 @@
     const resizeStacks = () => sizers.forEach((f) => f());
     ScrollTrigger.addEventListener('refreshInit', resizeStacks);
 
+
+    /* Zu hohe Szenen leicht verkleinern, damit sie trotzdem angeheftet bleiben (niedrige Laptop-Bildschirme) */
+    function einpassen(section) {
+      const inner = section.querySelector('.scene-inner');
+      if (!inner) return;
+      inner.style.zoom = '';
+      const cs = getComputedStyle(section);
+      const platz = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const r = platz / inner.getBoundingClientRect().height;
+      if (r < 1 && r >= 0.6) inner.style.zoom = String(Math.floor(r * 100) / 100);
+    }
     /* Szene: pinnen, wenn der Inhalt auf den Bildschirm passt – sonst beim Erreichen abspielen */
     function scene(section, length, build) {
+      einpassen(section);
       const inner = $('.scene-inner', section);
       // passt, wenn Inhalt + Innenabstand der Szene in den Bildschirm passen
       const cs = getComputedStyle(section);
-      const fits = inner.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) <= vh() + 1;
+      const fits = inner.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) <= vh() + 1;
       const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1 }, paused: true });
       build(tl, fits);
       if (fits) bind(section, tl, length);

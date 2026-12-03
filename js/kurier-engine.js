@@ -95,9 +95,21 @@
         function fits(section) {
           const inner = $('.scene-inner', section);
           const cs = getComputedStyle(section);
-          return inner.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) <= vh() + 1;
+          return inner.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) <= vh() + 1;
+        }
+
+        /* Zu hohe Szenen leicht verkleinern, damit sie trotzdem angeheftet bleiben (niedrige Laptop-Bildschirme) */
+        function einpassen(section) {
+          const inner = section.querySelector('.scene-inner');
+          if (!inner) return;
+          inner.style.zoom = '';
+          const cs = getComputedStyle(section);
+          const platz = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          const r = platz / inner.getBoundingClientRect().height;
+          if (r < 1 && r >= 0.6) inner.style.zoom = String(Math.floor(r * 100) / 100);
         }
         function scene(section, length, fn) {
+          einpassen(section);
           const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1 }, paused: true });
           head(section);
           fn(tl);
