@@ -139,8 +139,9 @@
       .to(blatt, einzeln()
         ? { keyframes: vorwaerts ? [{ rotationY: -90, duration: 0.3 }, { autoAlpha: 0, duration: 0.25 }] : [{ rotationY: 0, duration: 0.3 }, { autoAlpha: 0, duration: 0.25 }], ease: 'power2.inOut' }
         : { rotationY: vorwaerts ? -180 : 180, duration: 0.6, ease: 'power2.inOut' })
-      .add(fn, 0.3)
-      .set(blatt, { display: 'none' });
+      .add(() => { fn(); gsap.set(schicht.querySelectorAll('.bb-inhalt > *'), { autoAlpha: 0 }); }, 0.3)
+      .set(blatt, { display: 'none' })
+      .add(() => gsap.fromTo(schicht.querySelectorAll('.bb-inhalt > *'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out' }));
   }
 
   function schritt(d) {
@@ -244,7 +245,9 @@
       .fromTo(buch, { rotationY: -32, scale: 0.86 }, { rotationY: 0, scale: 1, duration: 0.8, ease: 'back.out(1.4)' }, 0.85)
       .fromTo(blatt, { display: 'block', left: einzeln() ? 0 : '50%', width: einzeln() ? '100%' : '50%', transformOrigin: 'left center', rotationY: 0, autoAlpha: 1 },
         { rotationY: einzeln() ? -90 : -180, duration: 0.55, ease: 'power2.inOut' }, 1.05)
-      .set(blatt, { display: 'none' });
+      .set(blatt, { display: 'none' })
+      /* Erklärung erst, wenn die Seite aufgeschlagen ist */
+      .fromTo(schicht.querySelectorAll('.bb-inhalt > *'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.08, ease: 'power2.out', immediateRender: true }, 1.45);
   }
   function schliessen() {
     if (!offen) return;
