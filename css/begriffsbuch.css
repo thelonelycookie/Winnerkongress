@@ -38,7 +38,7 @@ html.bb-offen .bg-faeden { display: none; }
 .bb-seite--l { border-radius: 4px 0 0 4px; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(270deg, rgba(90,60,30,.22), transparent 9%); }
 .bb-seite--r { border-radius: 0 4px 4px 0; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(90deg, rgba(90,60,30,.22), transparent 9%); }
 .bb-inhalt { height: 100%; display: flex; flex-direction: column; padding: clamp(1rem, 3.2vw, 2.4rem) clamp(1rem, 3.4vw, 2.6rem) clamp(.8rem, 2vw, 1.4rem); }
-.bb-oese { position: absolute; left: 10px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+.bb-oese { position: absolute; z-index: 5; left: 10px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
   background: radial-gradient(circle, #3b2a17 30%, #c9a35a 35%, #8a6a2c 75%); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
 .bb-blatt { display: none; position: absolute; top: 0; bottom: 0; width: 50%; background: #efe3c9; z-index: 4; backface-visibility: visible;
   box-shadow: 0 0 30px rgba(0,0,0,.25); }
@@ -76,20 +76,22 @@ html.bb-offen .bg-faeden { display: none; }
 .bb-nav .bb-blaettern { font-size: 1.3rem; padding: .3rem .9rem .4rem; }
 .bb-nav button:hover { background: rgba(0,0,0,.5); }
 
-/* Handy: eine Seite, beide Teile untereinander */
+/* Handy: einzelne A4-Blätter (1 : 1,414) zum Durchblättern */
 @media (max-width: 699px) {
-  .bb-buch { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100%; }
-  .bb-seite--l { border-radius: 4px 4px 0 0; background-image: none; }
-  .bb-seite--r { border-radius: 0 0 4px 4px; background-image: linear-gradient(180deg, rgba(90,60,30,.15), transparent 14px); }
-  .bb-seite--l .bb-fuss { display: none; }
-  .bb-seite--r .bb-kopf { display: none; }
-  .bb-inhalt { padding: 1rem 1.1rem; }
-  .bb-kopf { margin-bottom: .7rem; }
-  .bb-text { font-size: .95rem; line-height: 1.5; }
-  .bb-kuriere { margin-bottom: .8rem; font-size: .92rem; }
-  .bb-kuriere li { padding: .3rem 0; }
-  .bb-oese { left: 6px; top: 2.2rem; }
-  .bb-reg { font-size: .85rem; }
-  .bb-reg button { padding: .18rem 0; }
+  .bb-tisch { padding-left: .6rem; padding-right: .6rem; }
+  .bb-buch { grid-template-columns: 1fr; width: min(100%, calc((100dvh - 9rem) / 1.414)); height: auto; aspect-ratio: 1 / 1.414; align-self: center; }
+  .bb-buch::before { inset: -5px -6px -7px; }
+  .bb-seite--r { display: none; }
+  .bb-buch.bb-zeigt-r .bb-seite--l { display: none; }
+  .bb-buch.bb-zeigt-r .bb-seite--r { display: block; }
+  .bb-seite--l, .bb-seite--r { border-radius: 3px; background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 60%), linear-gradient(90deg, rgba(90,60,30,.18), transparent 7%); }
+  .bb-blatt { border-radius: 3px; }
+  .bb-inhalt { padding: 1.1rem 1.15rem .8rem; }
+  .bb-kopf { margin-bottom: .8rem; }
+  .bb-wort { font-size: 1.7rem; }
+  .bb-text { font-size: .93rem; line-height: 1.5; }
+  .bb-kuriere { font-size: .92rem; margin-bottom: 1rem; }
+  .bb-reg { font-size: .9rem; }
+  .bb-oese { left: 4px; top: 3rem; }
 }
 @media print { .bg-nadel, .bg-faeden, .bb-schicht { display: none !important; } .bg { text-decoration: none; } }
