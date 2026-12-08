@@ -10,7 +10,7 @@ Von **Malte Liebscher**. Der Kurier zum Wiener Kongress ist gemeinsam mit **Greg
 
 **Online ansehen:** https://thelonelycookie.github.io/Winnerkongress/
 (Läuft über GitHub Pages direkt aus diesem Repo. Einmalig einschalten: Repo auf GitHub öffnen,
-dann **Settings → Pages → Source: „Deploy from a branch“ → Branch: `claude/youthful-albattani-f4tvvj`,
+dann **Settings → Pages → Source: „Deploy from a branch“ → Branch: `main`,
 Ordner `/ (root)` → Save**. Nach 1–2 Minuten ist die Seite unter dem Link erreichbar und aktualisiert
 sich bei jedem neuen Commit automatisch.)
 
