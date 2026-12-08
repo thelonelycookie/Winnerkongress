@@ -22,7 +22,7 @@ const KURIERE = {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
   await page.setViewportSize({ width: 794, height: 1123 });
-  await page.screenshot({ path: args[0] || path.join(root, '.superpowers', 'pdf-preview-' + id + '.png') });
+  await page.screenshot({ path: args[0] || path.join(root, 'tmp', 'pdf-preview-' + id + '.png') });
   const hoch = await page.evaluate(() => document.body.scrollHeight - document.body.clientHeight);
   await browser.close();
   console.log('PDF geschrieben:', out, hoch > 0 ? `(ACHTUNG: Inhalt ${hoch}px zu lang)` : '');
